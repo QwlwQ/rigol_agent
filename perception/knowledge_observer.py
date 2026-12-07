@@ -5,6 +5,7 @@ from pathlib import Path
 
 from knowledge.retrieval.knowledge_retriever import KnowledgeRetriever
 from models.observation import Observation, ObservationComponent, ScreenRecognition
+from knowledge.retrieval.observation_targets import ObservationPlan, ObservationTarget
 
 
 class KnowledgeDrivenObserver:
@@ -21,8 +22,19 @@ class KnowledgeDrivenObserver:
     def plan(self, query: str, *, limit: int = 5):
         return self.retriever.observation_plan(query, limit=limit)
 
-    def observe(self, image: str | Path, query: str, *, state: str = "any", limit: int = 5, context: str = "") -> Observation:
+    def observe(
+        self,
+        image: str | Path,
+        query: str,
+        *,
+        state: str = "any",
+        limit: int = 5,
+        context: str = "",
+        targets: list[str] | None = None,
+    ) -> Observation:
         plan = self.plan(query, limit=limit)
+        if targets:
+            plan = self._plan_from_targets(plan, targets)
         path = Path(image)
         # The locator validates existence and reads the original dimensions;
         # this read keeps the observation object useful with fake locators too.
@@ -31,7 +43,15 @@ class KnowledgeDrivenObserver:
         reasons: list[str] = []
         screen_result = self._recognize_screen(path, context=context)
         for target in plan.targets:
-            result = self.locator.locate(path, target.target, state=state if state != "any" else target.state, context=self._context(plan, target, context))
+            target_context = self._context(plan, target, context)
+            if screen_result is not None:
+                target_context += f"\n当前图片的界面状态识别为：{screen_result.screen_state}。请根据该状态选择目标，不要把面板标题当作主界面入口按钮。"
+            result = self.locator.locate(
+                path,
+                target.target,
+                state=state if state != "any" else target.state,
+                context=target_context,
+            )
             if getattr(result, "image_size", None):
                 image_size = tuple(result.image_size)
             for candidate in result.candidates:
@@ -59,29 +79,76 @@ class KnowledgeDrivenObserver:
             },
         )
 
+    @staticmethod
+    def _plan_from_targets(plan: ObservationPlan, targets: list[str]) -> ObservationPlan:
+        existing = {item.target.casefold(): item for item in plan.targets}
+        selected: list[ObservationTarget] = []
+        for name in targets:
+            key = str(name).casefold()
+            if key in {item.target.casefold() for item in selected}:
+                continue
+            selected.append(existing.get(key) or ObservationTarget(
+                target=str(name),
+                description="DeepSeek 操作计划中的目标组件。",
+                source_record_ids=[record.id for record in plan.records],
+            ))
+        return ObservationPlan(query=plan.query, records=plan.records, targets=selected)
+
     def observe_step(self, image: str | Path, step, *, state: str = "any") -> Observation:
         """Observe exactly one planned step target on the latest image."""
         path = Path(image)
-        # Preconditions describe how the LLM should interpret the observation;
-        # they must not hide an already-satisfied state from the VLM.  Initial
-        # step observations therefore remain unconstrained unless the caller
-        # explicitly asks for a verification state.
-        result = self.locator.locate(path, step.target, state=state, context=getattr(step, "visual_target_description", getattr(step, "instruction", "")))
-        image_size = tuple(result.image_size)
-        components = [ObservationComponent(
-            target=candidate.target,
-            bbox=candidate.bbox,
-            observed_state=candidate.observed_state or "unknown",
-            confidence=candidate.confidence,
-            evidence=candidate.evidence,
-        ) for candidate in result.candidates]
+        targets = [(step.target, state, getattr(step, "visual_target_description", getattr(step, "instruction", "")))]
+        seen = {step.target.casefold()}
+        for expected in getattr(step, "preconditions", []):
+            if expected.target.casefold() == "screen" or expected.target.casefold() in seen:
+                continue
+            targets.append((
+                expected.target,
+                expected.observed_state or "any",
+                f"验证前置状态：{expected.target} 应为 {expected.observed_state or 'any'}",
+            ))
+            seen.add(expected.target.casefold())
+
+        image_size = self._image_size(path)
         screen_result = self._recognize_screen(path, context=getattr(step, "instruction", ""))
+        components: list[ObservationComponent] = []
+        reasons: list[str] = []
+        for target, target_state, target_context in targets:
+            # Preconditions describe how the observer should interpret the
+            # image, but they must not hide an already-satisfied current step.
+            if target.casefold() == step.target.casefold():
+                expected_state = next(
+                    (
+                        expectation.observed_state
+                        for expectation in getattr(step, "preconditions", [])
+                        if expectation.target.casefold() == target.casefold()
+                        and expectation.observed_state
+                    ),
+                    None,
+                )
+                if expected_state:
+                    target_context += (
+                        f"\n当前步骤的执行前置状态要求为 {expected_state}，"
+                        "但必须根据当前图片报告实际状态。比较所有通道卡片后，"
+                        "不要把无法选中或没有波形直接当成 unknown。"
+                    )
+            result = self.locator.locate(path, target, state=target_state, context=target_context)
+            image_size = tuple(result.image_size)
+            components.extend(ObservationComponent(
+                target=candidate.target,
+                bbox=candidate.bbox,
+                observed_state=candidate.observed_state or "unknown",
+                confidence=candidate.confidence,
+                evidence=candidate.evidence,
+            ) for candidate in result.candidates)
+            if not result.found and result.reason:
+                reasons.append(f"{target}: {result.reason}")
         return Observation(
             image=str(image), image_size=image_size,
             screen_state=screen_result.screen_state if screen_result else self._screen_state_for_target(step.target), components=components,
-            required_observations=[step.target],
+            required_observations=[target for target, _, _ in targets],
             confidence=min((item.confidence for item in components), default=None),
-            reason=result.reason,
+            reason="；".join(reasons) if reasons else None,
             metadata={"screen_evidence": screen_result.model_dump(mode="json") if screen_result else {}},
         )
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Inspect one image: screen state plus one or more requested components.
+"""Inspect one image or one live ROS2 frame.
 
-This is a read-only Phase 3 smoke test.  It never clicks or connects to ROS2.
+This is a read-only Phase 3 smoke test. It never clicks or publishes commands.
 """
 import argparse
 import json
@@ -24,25 +24,33 @@ from perception.component_locator import ComponentLocator
 from perception.knowledge_observer import KnowledgeDrivenObserver
 from perception.vlm_client import Qwen3VLClient, VisionClientError
 from knowledge.retrieval.knowledge_retriever import KnowledgeRetriever
+from scripts.perception_output import single_result_path
 
 
 def main():
     parser = argparse.ArgumentParser(description="识别示波器当前界面、状态并框选指定组件")
     image_group = parser.add_mutually_exclusive_group(required=True)
     image_group.add_argument("--image", help="已有图片路径")
-    image_group.add_argument("--live", action="store_true", help="从 /vision_srv/camera/rgb_screen 捕获一帧")
+    image_group.add_argument("--live", action="store_true", help="从所选实时视觉话题捕获一帧")
     parser.add_argument("--target", action="append", help="组件目标，可重复指定")
     parser.add_argument("--query", help="自然语言目标，例如：测量 CH2 的峰峰值")
     parser.add_argument("--state", choices=["any", "on", "off"], default="any")
-    parser.add_argument("--output", default="data/perception_results/inspect.json")
+    parser.add_argument(
+        "--source",
+        choices=["screen", "board", "rgb_raw"],
+        default="screen",
+        help="实时视觉输入：screen 触摸屏，board 物理面板，rgb_raw 原始 RGB",
+    )
+    parser.add_argument("--output", type=Path, help="指定结果 JSON 路径，默认按运行时间创建目录")
     args = parser.parse_args()
     if not args.target and not args.query:
         parser.error("至少需要 --target 或 --query")
     load_dotenv()
+    frame = None
     try:
         if args.live:
-            from integration.vision_frame_source import Ros2VisionFrameSource
-            frame = Ros2VisionFrameSource().capture()
+            from integration.vision_frame_source import VISION_TOPICS, Ros2VisionFrameSource
+            frame = Ros2VisionFrameSource(topic=VISION_TOPICS[args.source]).capture()
             image = frame.path
         else:
             image = Path(args.image)
@@ -84,8 +92,11 @@ def main():
             requested = args.target
         payload = result.model_dump(mode="json")
         payload["requested"] = requested
+        if frame is not None:
+            payload["vision_source"] = frame.source
+            payload["vision_topic"] = frame.topic
         payload["inference_ms"] = round((time.perf_counter() - started) * 1000, 2)
-        output = Path(args.output)
+        output = single_result_path(args.output, "inspect", "inspect.json")
         output.parent.mkdir(parents=True, exist_ok=True)
         with Image.open(image) as source:
             annotated = source.convert("RGB")

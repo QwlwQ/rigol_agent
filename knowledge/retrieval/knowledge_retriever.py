@@ -61,9 +61,19 @@ class KnowledgeRetriever:
         plan = self.observation_plan(query, record_type="operation", limit=limit)
         operations = [record for record in plan.records if record.record_type == "operation"]
         supplements = [record for record in plan.records if record.record_type != "operation"]
+        query_text = query.casefold()
+        if re.search(r"打开|开启|启用|turn\s+on|enable", query_text):
+            focused = [record for record in operations if re.search(r"打开|开启|启用|turn\s+on|enable", record.name, re.I)]
+            if focused:
+                operations = focused
+                supplements = [record for record in supplements if re.search(r"打开|开启|启用|turn\s+on|enable", record.name, re.I)]
+        elif re.search(r"关闭|停用|禁用|turn\s+off|disable", query_text):
+            focused = [record for record in operations if re.search(r"关闭|停用|禁用|turn\s+off|disable", record.name, re.I)]
+            if focused:
+                operations = focused
+                supplements = [record for record in supplements if re.search(r"关闭|停用|禁用|turn\s+off|disable", record.name, re.I)]
         # Keep the operation path, then include the most relevant function or
         # parameter definition instead of unrelated source/channel matches.
-        query_text = query.casefold()
         supplements.sort(key=lambda record: (
             0 if any(term in f"{record.id} {record.name} {record.description} {record.data}".casefold() for term in re.findall(r"峰峰值|频率|周期|延迟|相位|最大值|最小值|幅度值", query_text)) else 1,
             -(record.confidence or 0),

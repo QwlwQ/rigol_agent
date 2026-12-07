@@ -1,0 +1,4 @@
+Log file created at: 2026/11/22 14:25:45
+Running on machine: RIGOL-DEMO
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+E1122 14:25:45.311158 135494 MVCAMAPI.cpp:352] CameraInit Failed, err:-18,Version:2.1.0.25,FriendlyName:MV-SUA133GC#0,SN:046101023275

@@ -69,16 +69,37 @@ def build_observation_plan(query: str, records: Iterable[KnowledgeRecord]) -> Ob
             add(value, record.description)
 
     text = str(query or "")
+    channel_range = re.search(
+        r"(?:CH\s*)?([1-4])\s*(?:到|至|[-~])\s*(?:CH\s*)?([1-4])",
+        text,
+        flags=re.I,
+    )
     channels = re.findall(r"\bCH\s*([1-4])\b|通道\s*([1-4])|第\s*([一二三四1-4])\s*通道", text, flags=re.I)
     chinese_channels = {"一": "1", "二": "2", "三": "3", "四": "4"}
+    if re.search(r"(?:四个|4个|所有|全部)\s*(?:模拟)?通道|所有模拟通道", text, flags=re.I):
+        for number in range(1, 5):
+            add(f"CH{number}", "示波器模拟通道控制卡片")
+    if channel_range:
+        start, end = (int(channel_range.group(1)), int(channel_range.group(2)))
+        step = 1 if start <= end else -1
+        for number in range(start, end + step, step):
+            add(f"CH{number}", "示波器模拟通道控制卡片")
     for match in channels:
         channel = next((item for item in match if item), "")
         channel = chinese_channels.get(channel, channel)
         add(f"CH{channel}", "示波器模拟通道控制卡片")
+    physical_vertical_targets = False
+    screen_vertical_controls = bool(re.search(r"触摸屏|屏幕|菜单|点击|touch\s*screen|menu", text, flags=re.I))
+    if re.search(r"垂直\s*(?:档位|SCALE)|vertical\s*scale|垂直档位", text, flags=re.I):
+        add("VerticalScaleControl" if screen_vertical_controls else "VerticalScale", "通道垂直菜单中的档位设置项" if screen_vertical_controls else "前面板标识为 垂直 SCALE 的通道垂直档位旋钮")
+        physical_vertical_targets = True
+    if re.search(r"垂直\s*(?:偏移|POSITION)|vertical\s*position|垂直档位.{0,8}偏移|垂直.{0,8}偏移", text, flags=re.I):
+        add("VerticalPositionControl" if screen_vertical_controls else "VerticalPosition", "通道垂直菜单中的偏移设置项" if screen_vertical_controls else "前面板标识为 垂直 POSITION 的通道垂直偏移旋钮")
+        physical_vertical_targets = True
     if re.search(r"测量|measure|measurement", text, flags=re.I):
         add("Measure", "测量面板入口或测量按钮")
     category = None
-    if re.search(r"垂直|vertical", text, flags=re.I):
+    if not physical_vertical_targets and re.search(r"垂直|vertical", text, flags=re.I):
         category = "Vertical"
     elif re.search(r"水平|horizontal", text, flags=re.I):
         category = "Horizontal"

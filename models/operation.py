@@ -53,4 +53,6 @@ class OperationPlan(BaseModel):
     knowledge: list[KnowledgeSummary] = Field(default_factory=list)
     requires_manual_completion: bool = False
     notes: list[str] = Field(default_factory=list)
+    clarification_required: bool = False
+    clarification_question: str | None = None
 

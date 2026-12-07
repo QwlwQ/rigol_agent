@@ -1,556 +1,370 @@
-# Rigol Visual Agent：Phase 3 知识驱动操作与视觉观察
+# Phase 3 知识驱动视觉操作
 
-Phase 1 的单图定位和 Phase 2 的说明书解析、知识提取已经完成，本文只记录 Phase 3 如何消费这些既有产出。前置阶段的详细过程分别见 `docs/PHASE1_TEST_COMMANDS.md` 和 `docs/PHASE2_MANUAL_KNOWLEDGE.md`。
+## 1. 当前目标
 
-## 1. Phase 3 范围和输入
-
-Phase 3 的输入是：
+Phase 3 的正式入口接收一条自然语言任务，完成说明书检索、任务规划、视觉定位、机械臂点击和动作后的状态确认。
 
 ```text
-用户自然语言目标
-+ data/knowledge/DHO804/manual_extracted/knowledge_records.jsonl
-+ 当前示波器图片
+用户任务
+  -> 检索说明书 JSONL
+  -> DeepSeek 生成 OperationPlan
+  -> Qwen3-VL 获取当前图像并定位当前步骤
+  -> ROS2 发送一次屏幕点击
+  -> 机械臂完成目标动作并返回 movement_status=1
+  -> Qwen3-VL 获取新图像确认预期状态
+  -> 进入下一步，或根据反馈重试、重规划
 ```
 
-Phase 3 的输出是：
+当前仓库已经接入真实视觉话题和正式机械臂点击链路。四通道开启只是当前的闭环验收任务，不能把它写成固定的通道专用逻辑。
+
+## 2. 计划、观察和工具的职责
+
+### 2.1 计划
+
+DeepSeek 读取用户任务和说明书检索摘要，生成 `OperationPlan`。计划包含目标、动作顺序、前置状态和动作后的预期状态，不包含图片坐标。
+
+例如，任务“先后打开模拟通道 CH1 到 CH4”应形成四个有序步骤。
 
 ```text
-LLM 操作计划
-→ 每一步的观察目标、前置状态和预期变化
-→ Qwen3-VL 界面状态和组件 bbox
-→ observed_state、confidence、evidence
-→ 可供点击适配器转换的原图坐标
+CH1  click  预期 CH1=on
+CH2  click  预期 CH2=on
+CH3  click  预期 CH3=on
+CH4  click  预期 CH4=on
 ```
 
-当前阶段完成识别、规划和点击坐标准备；真实相机采集、ROS2 和机械臂执行仍由设备侧回调接入。
+DeepSeek 可能根据当前反馈调整步骤顺序、前置条件或目标。它不能替代动作后的视觉确认。
 
-## 2. 知识检索的两种用途
+### 2.2 观察
 
-### 2.1 人工检查原始记录
+Qwen3-VL 只处理当前图像和当前步骤，返回组件 bbox、状态和置信度。每次点击前和点击后都获取新帧，上一帧的 bbox 不会直接用于下一步。
 
-默认输出精简摘要：
+读取任务会进入观察路径，例如“查看四个模拟通道的位置和状态”。观察路径会调用 Qwen3-VL 并输出结果，不发送机械臂点击。
 
-```bash
-python3 scripts/search_knowledge.py \
-  "测量 CH2 的峰峰值" \
-  --type operation \
-  --limit 5
-```
+### 2.3 工具
 
-需要完整原始文本、表格和图片证据时使用：
+- 说明书检索工具提供操作步骤和术语依据。
+- DeepSeek 负责任务拆解和反馈后的重规划。
+- Qwen3-VL 负责图像中的组件定位和状态判断。
+- `Ros2ClickExecutor` 向 `/vision_srv/click_task` 发布一次点击并等待动作完成。
+- `Phase3Loop` 负责单步执行、动作后验证、重试和重规划。
 
-```bash
-python3 scripts/search_knowledge.py \
-  "测量 CH2 的峰峰值" \
-  --type operation \
-  --limit 5 \
-  --full
-```
+这些工具不从 `visual_knowledge.yaml` 读取固定 bbox。视觉知识只提供别名、状态描述和识别约束。
 
-完整记录只用于人工审查，不应直接拼进每次 LLM prompt。
+## 3. 视觉输入
 
-### 2.2 生成 Agent 观察目标
+| 名称 | ROS2 话题 | 用途 |
+| --- | --- | --- |
+| `screen` | `/vision_srv/camera/rgb_screen` | 视觉端处理后的触摸屏图像，供屏幕组件定位和点击使用 |
+| `rgbd_screen` | `/vision_srv/camera/rgbd_screen` | RGB-D 屏幕图像，供视觉端和机械臂目标转换链路使用 |
+| `board` | `/vision_srv/camera/board` | 物理面板图像，供物理按键和旋钮识别使用 |
+| `rgb_raw` | `/vision_srv/camera/rgb_cam_raw` | 整机 RGB 原始图像，供 Qt 检查相机视角使用 |
 
-```bash
-python3 scripts/search_knowledge.py \
-  "测量 CH2 的峰峰值" \
-  --type operation \
-  --limit 5 \
-  --plan
-```
+当前 Agent 的屏幕点击使用 `rgb_screen`。机械臂目标转换还需要 RGB-D 图像、手眼矩阵和持续的末端位姿，因此只有 `rgbd_screen` 有帧时不能开始屏幕点击。
 
-计划会把用户目标转换为：
+视觉端负责屏幕检测、裁切、透视校正和输出尺寸处理。Agent 不重复裁切。
+
+屏幕帧的目标尺寸是 `1290×810`。Qwen3-VL 当前按 `normalized_1000` 返回坐标，客户端在 `perception/vlm_client.py` 中换算回当前输入帧的像素坐标。点击适配器再把当前帧坐标转换为 `1290×810` 的机械臂视觉坐标。
+
+检查框选结果时必须同时查看原始输入帧、`image_size`、`coordinate_mode` 和带框图片。不能用知识文件中的布局描述代替当前图像定位。
+
+## 4. Qt 和视觉端
+
+当前 Qt 客户端使用以下状态接口。
 
 ```text
-CH2
-Measure
-Vertical
-Peak-to-Peak
+/vision_srv/send_image_status
+/vision_srv/send_screen_image_status
+/vision_srv/send_board_image_status
 ```
 
-每个目标包含逻辑名称、初始状态 `any`、视觉描述和说明书来源 ID。
+旧接口 `/vision_srv/send_screen_image` 不属于当前客户端接口，不要使用。
 
-中文目标会先转换为统一逻辑名称，例如：
+Qt 页面中确认以下内容。
+
+- RGB 原始画面完整包含示波器。
+- RGB-D 原始画面可以看到屏幕和深度相机范围。
+- RGB 屏幕图像已打开。
+- RGB-D 屏幕图像已打开。
+- 需要识别物理面板时再打开 board 图像。
+- RGB 屏幕状态中的 `split_success` 为 `true`。
+
+可以在已有 ROS2 终端中查看状态，不需要新增检查终端。
+
+```zsh
+ros2 topic echo /vision_srv/rgb_screen_status --once
+ros2 topic echo /vision_srv/rgbd_screen_status --once
+ros2 topic hz /vision_srv/camera/rgb_screen
+ros2 topic hz /vision_srv/camera/rgbd_screen
+```
+
+Agent 端 HTTP 客户端已经设置 `trust_env=False`，不会读取系统的 HTTP、HTTPS 或 SOCKS 代理变量。启动 Agent 不需要再执行 `unset ALL_PROXY` 一类命令。ROS2、Qt 和视觉节点仍使用各自的环境设置。
+
+## 5. 正式启动顺序
+
+在本机图形桌面打开一个终端，执行以下命令即可依次打开六个独立的 GNOME Terminal 窗口。每个窗口运行一个程序，可以分别看日志或按 Ctrl+C 结束。
+
+```zsh
+cd /home/cjailab/Desktop/rigol_agent
+./scripts/start_phase3.sh
+```
+
+| 使用场景 | 项目根目录下的命令 | 终端 6 输入示例 |
+|---|---|---|
+| 观察组件及坐标转换 | `./scripts/start_phase3.sh` | `CH2` |
+| 正式测试机械臂点击 | `./scripts/start_phase3.sh --execute` | `打开模拟通道 CH2` |
+| 只启动视觉、数据流、视频流和 Qt | `./scripts/start_phase3.sh --vision-only` | 仅开终端 1～4 |
+
+切换观察和执行模式时，等当前任务结束，在终端 6 的输入提示处输入 `q`，然后在启动器所在终端运行目标模式的命令。启动器复用终端 1～5，只补开新的终端 6。两种六窗口模式都会启动 Piper 控制端；真实执行模式下，确认 Qt 画面和机械臂就绪后再输入任务。
+
+各窗口使用 `zsh -f`，ROS 环境通过对应工作空间的 `setup.zsh` 加载。启动器检测到上一个程序进程后才打开下一个窗口。
+
+做 CH1～CH4 等视觉测试时，运行 `./scripts/start_phase3.sh --vision-only` 只开终端 1～4。之后再运行完整命令即可补开终端 5 和 6。各窗口对应的手动命令见下文。
+
+必须按以下顺序启动。终端编号就是实际使用的终端。
 
 ```text
-通道2 / 第二通道 → CH2
-幅度值 → Amplitude
-峰峰值 → Peak-to-Peak
-测量 → Measure
+终端 1  视觉节点
+  -> 终端 2  rosbridge
+  -> 终端 3  视频流
+  -> 终端 4  Qt 客户端
+  -> 终端 5  机械臂正式控制
+  -> 终端 6  屏幕坐标诊断（默认）或任务 Agent（--execute）
 ```
 
-逻辑目标的别名和视觉描述由设备视觉知识文件维护：
+在 Qt 中确认 RGB 和屏幕裁切画面正常后，在终端 6 按所选模式输入组件名或任务。
+
+### 5.1 终端 1 视觉节点
+
+```zsh
+zsh -f
+source /opt/ros/humble/setup.zsh
+source /home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/setup.zsh
+export LD_LIBRARY_PATH=/home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/vision_test/lib/vision_test:/home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/vision_test_msgs/lib:/usr/local/lib:$LD_LIBRARY_PATH
+/home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/vision_test/lib/vision_test/vision_test_module
+```
+
+如果 ROS2 中已经存在 `/image_publisher`、`/command_receiver` 等视觉节点，不要重复启动第二个 `vision_test` 实例。相机只能由一个视觉进程占用。
+
+### 5.2 终端 2 rosbridge 数据流
+
+```zsh
+zsh -f
+source /opt/ros/humble/setup.zsh
+source /home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/setup.zsh
+ros2 launch rosbridge_server rosbridge_websocket_launch.xml port:=9090
+```
+
+### 5.3 终端 3 视频流
+
+```zsh
+zsh -f
+source /opt/ros/humble/setup.zsh
+source /home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/setup.zsh
+ros2 run web_video_server web_video_server --ros-args -p port:=9091
+```
+
+### 5.4 终端 4 Qt 客户端
+
+```zsh
+/home/cjailab/Desktop/RIGOL/RIGOL_AITestClient-deploy/build/ai_test_client
+```
+
+Qt 只用于查看和调整视觉端画面。Agent 的 bbox 来自 Qwen3-VL 对当前 `rgb_screen` 或 `board` 帧的识别。
+
+### 5.5 终端 5 机械臂正式控制
+
+```zsh
+zsh -f
+source /opt/ros/humble/setup.zsh
+source /home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/setup.zsh
+source /home/cjailab/grasp_demo/install/setup.zsh
+ros2 launch grasp piper_control.launch.py can_port:=can0
+```
+
+终端 5 需要先 source `ws_siasun-1.3`，因为 `grasp` 的相机目标转换节点使用其中的 `vision_test_msgs` 消息定义和类型支持库，再 source `grasp_demo` 启动新型号 Piper 链路。这里只复用消息和接口，不启动 `ws_siasun` 中旧的 Duco、`aivt` 或 `robot_control` 节点。
+
+这条命令启动正式 Piper、MoveIt、手眼目标转换和动作反馈节点。启动命令只指定 CAN 端口，不增加独立的使能、自动回零、位姿桥接或归位命令。
+
+正式控制程序的现有行为如下。
+
+- Piper 驱动按启动配置完成设备初始化。
+- 每次收到一个有效视觉目标时记录动作开始位姿。
+- 机械臂到达目标后按现有程序返回该动作开始位姿。
+- 返回完成后发布 `/vision_srv/movement_status=1`。
+- 相机目标转换使用配置文件中的触控笔 offset，不再要求额外的 `tool_offset_configured` 使能参数。
+- 手眼矩阵、末端位姿新鲜度、目标距离和相邻目标位移仍由控制节点检查，这些是目标转换和运动安全条件。
+
+等待机械臂到达动作开始位置后，再确认 Qt 中的 RGB 和屏幕裁切画面正常。
+
+如果修改了 `/home/cjailab/grasp_demo/src/grasp` 的源码，需要先重新构建 `grasp` 包，再使用上面的 `install` 工作空间启动。
+
+### 5.6 终端 6 屏幕坐标诊断（默认）
+
+一键启动时这个窗口运行以下命令，只采集画面和调用 Qwen-VL 定位组件。
+
+```zsh
+zsh -f
+source /opt/ros/humble/setup.zsh
+source /home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/setup.zsh
+cd /home/cjailab/Desktop/rigol_agent
+python3 scripts/trace_screen_point.py
+```
+
+每次输入一个组件名，例如 `CH1`。查看本次结果后，可继续输入 `CH2` 或输入 `q` 结束。每个组件都会重新取帧，结果单独保存。定位成功后先看 `coordinate_flow.png`，需要核对精确坐标、图像来源时看 `trace.json`。直接查看正式视觉节点见第 6.1 节；诊断脚本的图例见第 6.2 节。
+
+### 终端 6 任务 Agent（真实执行）
+
+启动器加 `--execute` 会在终端 6 运行下面的命令。手动启动时使用同一工作目录及 zsh 环境。
+
+```zsh
+python3 scripts/interactive_agent.py --source auto
+```
+
+输入任务后，Agent 会显示 DeepSeek 计划，然后按步骤调用 Qwen3-VL。设置任务每一步都会等待机械臂完成，再重新识别当前画面。终端会显示当前轮次、步骤、识别阶段、bbox、置信度和机械臂反馈等待时间。任务完成或失败后回到输入提示，可以继续输入新任务。输入 `q`、`quit` 或 `exit` 结束。
+
+交互 Agent 每次启动后，在首个任务开始时按本机时间创建运行目录，例如 `data/perception_results/2026-11-27_14-30-05_interactive/`。同一终端连续输入的任务依次保存到 `task_001/`、`task_002/`，终端会打印当前任务的保存路径。只读观察和闭环观察都将 JSON 与对应的 `_annotated.jpg` 放在同一个任务目录中。
+
+每次闭环观察完成时立即保存。视觉帧源会连续获取少量候选帧，按边缘清晰度选择其中最好的一帧再交给 Qwen3-VL。文件名包含轮次、步骤、尝试次数和 `before` 或 `after` 阶段。JSON 保存当前图像、目标组件、状态、置信度、bbox 和 `vision_sharpness`。标注图会在框旁显示目标名称、感知状态和置信度。即使闭环失败，已经完成的观察也会保存，便于判断是没有找到目标、状态没有改变，还是机械臂反馈超时。原始帧仍保存在 `data/vision_frames`，用于追溯视觉端输出。
+
+只检查相机和框选结果时使用观察模式。
+
+```zsh
+python3 scripts/interactive_agent.py --source auto --observe-only
+```
+
+`--source auto` 会根据任务选择视觉输入。屏幕、菜单和触摸屏任务使用 `screen`。物理按键和旋钮任务使用 `board`。当前物理面板执行器尚未接入，因此物理按键和旋钮任务可以观察，旋钮旋转、插拔和接线仍需要人工完成。
+
+## 6. 一次点击的实际链路
 
 ```text
-data/knowledge/DHO804/visual_knowledge.yaml
+当前帧
+  -> Qwen3-VL bbox
+  -> bbox 中心点
+  -> /vision_srv/click_task
+  -> vision_test 生成 /vision_srv/movement_info
+  -> camera_target_transform_node 生成 /target_pose
+  -> moveit_pose_goal_node
+  -> Piper
+  -> /vision_srv/movement_status=1
 ```
 
-发现同义词、中文标签、组件布局描述、状态规则或界面识别提示不准确时，优先修改这个 YAML。文件还可以维护 `screen_states`、`operations` 和通用 `prompt_rules`；其中 `operations` 会注入 LLM 操作计划 prompt。`knowledge/visual_knowledge.py` 负责加载配置，`perception/target_knowledge.py` 负责目标视觉描述。只有新增一种自然语言意图或操作类型时，才需要同步修改目标解析或操作规划代码。
+Agent 对每个目标只发布一次 `ClickTask`，其中 `is_used_cord=true`。它不持续发布相同位姿，因此不会因为点击消息频率造成机械臂来回抖动。
 
-## 3. LLM 操作计划
+### 6.1 直接查看正式视觉节点的输出
 
-Phase 3 将“需要观察什么”和“需要怎么操作”分开。
+**看两路现场裁切。** 在项目目录运行 `./scripts/start_phase3.sh --vision-only` 启动视觉端与 Qt。Qt 连上 rosbridge 后，打开工作面板的图像“连接”（`/vision_srv/send_image_status`）。普通预览会在各路裁切成功后发布工业相机的 `/vision_srv/camera/rgb_screen` 和 D435i 彩色相机的 `/vision_srv/camera/rgbd_screen`。要在 Qt 并排查看，进入 **屏幕重投影参数设置**，点击 **屏幕分割重投影显示**（`/vision_srv/send_screen_image_status`），该页的两个视频框显示这两个话题。
 
-### 3.1 LLM 负责的内容
+如需定位缺图原因，在已加载 ROS 的 zsh 中逐条执行。检查按钮时先运行第一行，随后点击 Qt 按钮；后两行读取实际图像消息中的宽度。
 
-LLM 或 `OperationPlanner` 负责：
-
-- 理解用户目标；
-- 从说明书知识中选择相关操作；
-- 规划操作顺序；
-- 指定每一步要观察的逻辑组件；
-- 指定前置状态；
-- 指定操作后的预期状态变化；
-- 判断动作是点击还是需要人工完成。
-
-LLM 不生成图片坐标。
-
-### 3.2 操作计划示例
-
-```bash
-python3 scripts/plan_operation.py "测量 CH2 的峰峰值"
+```zsh
+source /opt/ros/humble/setup.zsh
+source /home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/setup.zsh
+ros2 topic echo /vision_srv/send_screen_image_status --once
+timeout 5s ros2 topic echo /vision_srv/camera/rgb_screen --once --field width
+timeout 5s ros2 topic echo /vision_srv/camera/rgbd_screen --once --field width
 ```
 
-计划的核心步骤为：
+若只收到 RGB，先看 `/vision_srv/camera/rgbd_cam_raw` 是否有新帧，再看 `/vision_srv/rgbd_screen_status` 是否有新消息以及 `split_success` 的值。终端 1 若打印 `Using calibrated RGB-D screen fallback`，该轮使用了预设四边形，此时分割仍可报告成功。应对照实际屏幕边界。等待超时只表示该时段未收到消息。
 
-```text
-1. 观察 CH2；如果 CH2=off，点击 CH2；期望 CH2=on
-2. 观察 Measure；点击后期望进入 measurement_panel
-3. 观察 Vertical；点击后期望进入 measurement_vertical
-4. 观察 Peak-to-Peak；点击后期望测量项启用
+**对照同一个物理点。** 示波器和相机静止时，选 CH2 高亮卡片的同一个角，再选屏幕另一侧的清晰交点。在两张节点裁切图中读取各点原始像素，核对图像尺寸，比较对应点的 x、y 差值。工作面板和重投影页的控件缩放会改变显示尺寸。需要读像素时可通过本机视频服务器直接取这两个 ROS 话题的快照，用图像查看器按原图坐标读取；两次快照时间不同。
+
+```zsh
+snapshot_dir=$(mktemp -d)
+for topic in rgb_screen rgbd_screen; do
+    curl --noproxy localhost -fsS --max-time 6 "http://localhost:9091/snapshot?topic=/vision_srv/camera/$topic&type=png" -o "$snapshot_dir/$topic.png"
+done
+file "$snapshot_dir"/*.png
+echo "$snapshot_dir"
 ```
 
-结构位于 `models/operation.py`，每个 `OperationStep` 包含：
+**看执行时真正采用的点。** 空闲状态下开启工作面板图像“连接”后，`ros2 topic echo /vision_srv/detected_components --once` 可读原生 NanoDet 的 `screen_center`、`rgbd_pixel`、`depth_valid` 和 `camera_point`，这一分支的 Y 补偿为 −8 px。正式坐标点击使用 `ClickTask.is_used_cord=true` 分支，Y 补偿为 −15 px。它直接用 D435i 裁切矩阵的逆矩阵，把补偿后的屏幕点映到 D435i 彩色原图，按对齐深度取三维点。工业相机原图上的反投影点仅用于辅助对照。
 
-```text
-target
-action
-instruction
-condition
-preconditions
-expected_changes
-knowledge_record_ids
+2026-12-01 现场只读样例（原生预览消息，时间戳 `1796109001.581680297`）：`CH2_select` 的 `screen_center=(325,760)`、`rgbd_pixel=(438,626)`、`depth_valid=true`、`camera_point=(-0.07238,0.09068,0.31400) m`。可在相机和屏幕静止时，分别在 `rgb_screen` 与 `rgbd_cam_raw` 两张原尺寸快照上查看这两个像素落在卡片何处。对于新采样请使用新消息中的数值。
+
+在下一次计划内的真实点击**之前**运行以下命令，点击结束后按 Ctrl+C。它只记录 ROS 消息，可用 `ros2 bag info <记录目录>` 查看各话题消息数。第 6 窗口的只读诊断本身不会产生这些点击和运动消息。
+
+```zsh
+ros2 bag record /vision_srv/click_task /vision_srv/movement_info /vision_srv/srv_info
 ```
 
-如果配置了文本 LLM，`agent.llm.LLMClient.plan_operation` 会让 LLM 根据精简知识摘要修正操作草案。默认 `scripts/plan_operation.py` 使用本地草案模式，不会发起网络请求。当前操作计划只描述点击、观察和人工完成，不生成图片坐标。
+`click_task.pt` 是视觉端收到的整数屏幕点；有效深度与屏幕平面检查通过后，`movement_info.pos` 是视觉端发出的相机系 XYZ（米）。现有“已定位屏幕坐标”日志打印的是输入点。坐标点击分支中的逆映射像素 `result_pts[0]` 没有写入 `net_result_pts`，而 Qt 的 `camera/localize` 红十字来自后者，因此不能据此核实该次点击的原图像素。若需要精确核实，观测位置在视觉节点 `CommandHandler::handleClick()` 中 `perspectiveTransform` 与 `get3DPointProcess` 所在处；可在此记录同次输入、补偿点、逆映射像素和 XYZ。
 
-## 4. 单步 VLM 识别
+代码入口见 [Qt 显示开关](/home/cjailab/Desktop/RIGOL/RIGOL_AITestClient-deploy/mainwindow.cpp:2677)、[两路裁切与矩阵缓存](/home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/src/vision_test/src/base/VisionModule.cpp:179)、[正式坐标点击](/home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/src/vision_test/src/module/utils/command_handler.cpp:472) 和[原生预览与红十字绘制](/home/cjailab/Desktop/RIGOL/ws_siasun-1.3/ws_siasun-1.3/src/vision_test/src/module/utils/command_handler.cpp:1011)。
 
-每一步都重新获取当前图片，只向 VLM 发送当前目标和当前图片：
+### 6.2 用 Agent 诊断脚本辅助核对（只读复算）
 
-```text
-当前图片 + 当前步骤目标描述
-  → Qwen3-VL
-  → 当前组件 bbox
-  → observed_state
-  → confidence
-  → evidence
+在 Qt 中打开屏幕图像发送，保持页面与相机静止。从项目根目录直接执行下列命令。脚本按需在自身进程中加载本机的视觉工作空间。若自定义消息包不可用，脚本仍通过标准 ROS 图像消息采集画面，并在结果中记录裁切参数的来源。
+
+```zsh
+python3 scripts/trace_screen_point.py --target CH2
 ```
 
-`KnowledgeDrivenObserver.observe_step(image, step)` 是单步接口。点击后不能复用旧图片或旧坐标，必须重新调用。`scripts/inspect_agent.py` 是不执行动作的整图识别入口。
+也可省略 `--target` 在终端输入组件名。脚本从现场抓图，调用当前配置的 Qwen-VL，并在 `data/perception_results/<时间>_screen_trace/` 保存本次结果。它只订阅 ROS 话题，不发送点击或运动指令。
 
-## 5. 用真实图片做只读试验
+优先看 `target_comparison.png`。脚本在 D435i 屏幕图上单独调用一次 VLM，仅传入图片和目标名称。如果得到唯一候选框，图中用紫色标出该框及中心，青色表示 Agent 的整数点击点，黄色表示应用 Y 方向 −15 像素补偿后的位置。图下的 dx、dy 表示点击点减去紫色中心的像素差（右、下为正），同时列出两点各自是否落在框内。该差值包含两次模型框选的不确定性。缺少唯一参考框时，原因记录在 `trace.json`。
 
-假设图片是：
+要逐像素核对视觉端实际发布的裁切，请看 `inputs/rgb_screen.png` 和 `inputs/rgbd_screen.png`。收到 D435i 屏幕帧且工业图定位成功时，脚本生成带标注的 `02_rgbd_screen_live.png`。缺少该话题时，脚本记录缺帧并跳过这张图和 D435i 独立定位。历史目录中的 `02_rgbd_screen_reconstructed.png` 来自旧脚本的本地复算。`03_rgb_raw.png` 和 `04_rgbd_raw.png` 中的反投影标记仍是诊断脚本估算的位置。
 
-```text
-/home/ubuntu/RIGOL/datasets/images/000061.jpg
-```
+`trace.json` 保存各帧的话题、发布时间差、模型回复、解析后的像素框、点击点、实际采用的参数和复算矩阵。原图与屏幕图按发布时间近似配对，复算结果可能与视觉节点内部该帧的矩阵有差异。实时裁切参数缺失时，脚本记录所用的 XML 路径；目标未找到时保留原图和模型理由。当前视觉端公开的是彩色深度预览，米制深度、三维目标和笔尖落点需要独立取证。
 
-### 5.1 识别界面并框选一个目标
+定位成功后打开结果目录中的 `coordinate_flow.png`，可沿箭头查看整条坐标流程。目录中的 `coordinate_walkthrough.md` 按顺序串起本次图片、像素坐标、逆矩阵和三维环节的数据来源。已有结果可用 `python3 scripts/render_screen_trace.py <结果目录>` 离线生成讲稿。组会单图示例见[屏幕坐标演示材料](../presentation_materials/screen_coordinate_demo.md)。
 
-```bash
-python3 scripts/inspect_agent.py \
-  --image /home/ubuntu/RIGOL/datasets/images/000061.jpg \
-  --target CH2
-```
+## 7. 通用闭环规则
 
-### 5.2 同时框选多个目标
+`agent/phase3_loop.py` 对测量、通道控制和其它多步屏幕任务使用同一套闭环。
 
-```bash
-python3 scripts/inspect_agent.py \
-  --image /home/ubuntu/RIGOL/datasets/images/000061.jpg \
-  --target CH2 \
-  --target Measure \
-  --target Vertical
-```
+1. 执行当前步骤前获取新图像。
+2. Qwen3-VL 重新定位当前目标并判断前置状态。
+3. 前置状态不满足时不发送点击。
+4. 发送一次点击并等待 `/vision_srv/movement_status=1`。
+5. 动作完成后再次获取新图像。
+6. 使用 `expected_changes` 验证当前步骤。
+7. 当前步骤未达成时停在当前步骤，不能直接进入下一步。若目标组件已经找到但状态为 `unknown`，先重新获取画面确认，不能立即发送下一次点击。
+8. 当前反馈无法满足计划时，将反馈和原计划交给 DeepSeek 重新规划。
 
-### 5.3 直接使用自然语言目标
+重规划时，非观察任务中的屏幕点击步骤仍保持 `click` 动作。模型如果把这类步骤误写成 `observe`，规划器会恢复为原计划中的可执行点击步骤，避免重规划后出现没有执行步骤的空转。
 
-```bash
-python3 scripts/inspect_agent.py \
-  --image /home/ubuntu/RIGOL/datasets/images/000061.jpg \
-  --query "测量 CH2 的峰峰值"
-```
+已确认的通道状态会在同一轮重规划中作为反馈使用。它用于保留已经完成的步骤，不代表固定保存 CH1 到 CH4 的答案。
 
-主界面上的中文目标也可以直接识别：
+置信度阈值、动作后的状态验证和目标位移范围属于系统内部的闭环与运动安全逻辑，不需要用户为每个任务增加 enable 或 executable 参数。
 
-```bash
-python3 scripts/inspect_agent.py \
-  --image /home/ubuntu/RIGOL/datasets/images/000001.jpg \
-  --query "打开通道2,打开测量界面"
-```
+## 8. 代码入口
 
-作为人工核对参考，当前 `000061.jpg` 画面可以看到测量面板、`Vertical` 分类和高亮的 `Maximum` 测量项，信源显示为 `CH1`；底部通道卡片中 `CH1` 处于高亮状态。该描述只用于检查 VLM 输出，不作为程序内置答案或 Ground Truth。
-
-脚本输出：
-
-- `screen_state`：当前界面状态；
-- `components`：目标组件及 bbox；
-- `observed_state`：目标当前状态；
-- `confidence`：模型置信度；
-- `evidence`：视觉证据；
-- `annotated_image`：带框图片路径。
-
-结果默认保存到：
-
-```text
-data/perception_results/inspect.json
-data/perception_results/inspect_annotated.jpg
-```
-
-已用真实图片做过以下只读验证：
-
-| 图片和目标 | 结果 |
+| 功能 | 文件 |
 | --- | --- |
-| `000061.jpg` / `测量 CH2 的峰峰值` | 识别为 `measurement_vertical`，成功框出 `Measure`、`Vertical`、`Peak-to-Peak`；当前画面无法可靠确认 `CH2`，返回空 bbox 和原因说明 |
-| `000001.jpg` / `打开通道2,打开测量界面` | 识别为 `main_screen`，成功框出底部关闭状态的 `CH2` 和右上角 `Measure` 按钮 |
+| 说明书检索 | `knowledge/manual_repository.py`、`knowledge/retrieval/knowledge_retriever.py` |
+| 目标解析 | `knowledge/retrieval/observation_targets.py` |
+| DeepSeek 规划 | `planning/operation_planner.py`、`agent/llm.py` |
+| Qwen3-VL | `perception/vlm_client.py` |
+| 单步观察 | `perception/knowledge_observer.py` |
+| 坐标转换 | `perception/coordinates.py`、`execution/action_dispatcher.py` |
+| Phase 3 闭环 | `agent/phase3_loop.py` |
+| ROS2 点击执行 | `execution/ros2_click_executor.py` |
+| 交互入口 | `scripts/interactive_agent.py` |
+| 视觉知识 | `data/knowledge/DHO804/visual_knowledge.yaml` |
+| 正式机械臂启动 | `/home/cjailab/grasp_demo/src/grasp/launch/piper_control.launch.py` |
 
-`main_screen` 表示当前图片仍是主界面，`Measure` 框是下一步可以点击的入口，不代表测量面板已经打开。识别命令不会执行这两个动作。
+## 9. 知识文件的使用边界
 
-脚本只做识别，不点击、不接入 ROS2、不移动机械臂。
+`data/knowledge/DHO804/visual_knowledge.yaml` 维护别名、视觉描述、状态规则和界面约束。说明书解析 JSONL 维护操作步骤和证据。两者都不保存当前图片的固定 bbox，也不保存某一次任务的固定答案。
 
-## 6. Observation Schema
+如果同一组件在真实画面中反复误识别，先检查当前帧尺寸、裁切质量和模型坐标模式，再补充视觉知识中的描述或状态规则。只有新增任务类型、动作类型或数据结构时才修改 Python 规划代码。
 
-核心结构位于 `models/observation.py`：
+## 10. 当前状态和检查项
 
-```json
-{
-  "image": "000061.jpg",
-  "screen_state": "measurement_vertical",
-  "coordinate_space": "original_image",
-  "image_size": [1290, 810],
-  "components": [
-    {
-      "target": "CH2",
-      "bbox": {
-        "x_min": 100,
-        "y_min": 600,
-        "x_max": 250,
-        "y_max": 760
-      },
-      "observed_state": "off",
-      "confidence": 0.95,
-      "evidence": ["识别到第二通道卡片"]
-    }
-  ]
-}
-```
+- Phase 3 已接入 DeepSeek、Qwen3-VL、ROS2 图像帧和一次性屏幕点击。
+- `rgb_screen` 需要有持续帧，RGB 屏幕状态需要 `split_success=true`。
+- 机械臂启动入口是 `grasp piper_control.launch.py`。
+- 动作完成反馈是 `/vision_srv/movement_status`。
+- 闭环只有在当前步骤的动作反馈和动作后视觉状态都满足时才进入下一步。若第一步动作完成后状态没有被确认，Agent 会停在当前步骤并重规划，不会直接继续点击后续组件。CH1 到 CH4 的完整连续成功需要在稳定画面下重新验证。
 
-当前支持：
+出现问题时优先查看以下内容。
 
-```text
-main_screen
-measurement_panel
-measurement_vertical
-measurement_horizontal
-measurement_other
-unknown
-```
-
-状态含义按当前图片解释：
-
-- `main_screen`：主波形和通道控制区可见，测量面板尚未展开；
-- `measurement_panel`：测量面板已打开，但当前分类无法可靠确认；
-- `measurement_vertical`：测量面板打开且垂直分类被选中；
-- `measurement_horizontal`：测量面板打开且水平分类被选中；
-- `measurement_other`：测量面板打开且其它分类被选中；
-- `unknown`：图片不足以确认界面状态。
-
-状态判断和目标定位是两次独立的视觉结果。目标组件存在时，`observed_state` 仍可能是 `unknown`；这表示位置可以确认，但开关或选中状态不够清晰。
-
-## 7. 当前设备侧边界
-
-当前机械臂只有触摸笔，支持：
-
-- 屏幕组件点击；
-- 示波器前面板物理按钮点击/按下。
-
-暂不支持：
-
-- 旋钮旋转；
-- 插入或拔出探头、电缆；
-- 接线、连接鳄鱼夹；
-- 其他需要真实机械动作的操作。
-
-遇到这些动作时返回：
-
-```text
-当前机械臂暂不具备该功能，请手动完成后再继续。
-```
-
-设备侧接入通过 `agent.phase3_loop.Phase3Loop` 的两个回调完成：
-
-```text
-image_provider()  → 返回最新图片路径
-click_executor()  → 接收转换后的点击坐标
-```
-
-当前先使用识别命令验证 Agent 的界面理解、状态判断和目标框选能力。
-
-### 7.1 外部视觉端只读接入
-
-视觉工作空间 `/home/ubuntu/RIGOL/ws_siasun-1.3` 已发布裁切后的示波器屏幕话题：
-
-```text
-/vision_srv/camera/rgb_screen   sensor_msgs/msg/Image
-/vision_srv/camera/rgbd_screen  sensor_msgs/msg/Image
-```
-
-当前 Phase 3 先订阅 `rgb_screen`，保存一帧后复用已有识别流程：
-
-```bash
-source /home/ubuntu/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/setup.bash
-
-python3 scripts/inspect_agent.py \
-  --live \
-  --query "打开通道2,打开测量界面"
-```
-
-对应代码为 `integration/vision_frame_source.py`。它只读取 `/vision_srv/camera/rgb_screen`，不会发布点击或机械臂动作。
-
-外部工程接口已确认：视觉端接受 `/vision_srv/click_task`，点击消息包含 `category_id`、`class_id`、`is_used_cord` 和屏幕坐标 `pt`；动作完成后发布 `/vision_srv/subtask_status`。这两个接口暂时不在只读测试命令中使用。
-
-三个外部工程位置：
-
-```text
-/home/ubuntu/RIGOL/RIGOL_AITestClient-deploy   Qt/rosbridge 客户端
-/home/ubuntu/RIGOL/ws_siasun-1.3              视觉端 ROS2 工作空间
-/home/ubuntu/grasp_demo                       机械臂控制和 MoveIt 工作空间
-```
-
-### 7.2 完整运行指令
-
-先启动一个终端，加载 ROS2 和视觉工作空间：
-
-```bash
-source /opt/ros/humble/setup.bash
-source /home/ubuntu/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/setup.bash
-```
-
-检查相机：
-
-```bash
-lsusb
-/tmp/librealsense-2.56.5/build/Release/rs-enumerate-devices
-```
-
-当前视觉二进制需要一组隔离的兼容动态库。若这些文件仍在 `/tmp/rigol_runtime`，设置：
-
-```bash
-export LD_LIBRARY_PATH=/tmp/rigol_runtime:\
-/home/ubuntu/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/vision_test/lib/vision_test:\
-/home/ubuntu/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/vision_test_msgs/lib:\
-/home/ubuntu/RIGOL/ws_siasun-1.3/ws_siasun-1.3/src/vision_test/3rdparty/mindvision/linux/lib/x64:\
-/usr/local/lib:$LD_LIBRARY_PATH
-```
-
-启动视觉端：
-
-```bash
-ros2 run vision_test vision_test_module
-```
-
-另开第二个终端，加载项目环境并确认裁切屏幕话题：
-
-```bash
-source /opt/ros/humble/setup.bash
-source /home/ubuntu/RIGOL/ws_siasun-1.3/ws_siasun-1.3/install/setup.bash
-ros2 topic list | grep '/vision_srv/camera/rgb_screen'
+```zsh
+ros2 topic info /vision_srv/click_task
+ros2 topic echo /vision_srv/movement_status --once
+ros2 topic echo /vision_srv/rgb_screen_status --once
 ros2 topic hz /vision_srv/camera/rgb_screen
 ```
 
-确认话题有数据后，在同一个第二终端运行 Agent，只做识别：
-
-```bash
-cd /home/ubuntu/rigol_agent
-source .venv/bin/activate
-
-python3 scripts/inspect_agent.py \
-  --live \
-  --query "打开通道2,打开测量界面"
-```
-
-也可以指定组件：
-
-```bash
-python3 scripts/inspect_agent.py \
-  --live \
-  --target CH2 \
-  --target Measure \
-  --target Vertical
-```
-
-识别结果默认保存到：
-
-```text
-data/perception_results/inspect.json
-data/perception_results/inspect_annotated.jpg
-data/vision_frames/screen_*.jpg
-```
-
-当前命令不会发布 `/vision_srv/click_task`，不会发布 `/vision_srv/movement_info`，也不会驱动机械臂。停止视觉端时在第一个终端按 `Ctrl+C`；如果进程没有退出，可以使用：
-
-```bash
-pkill -INT vision_test_module
-```
-
-如果启动时出现 `libonnxruntime.so`、RealSense API version、MindVision camera 或 `Couldn't resolve requests` 错误，说明设备或外部运行库尚未就绪。此时可以先使用 `--image` 静态图片模式，不要继续发送动作命令。
-
-## 8. 坐标转换和状态验证
-
-视觉结果最终统一为 `original_image` 坐标。Qwen3-VL 实际可能返回三种坐标形式：
-
-- 原始像素坐标；
-- `0～1` 归一化坐标；
-- 常见的 `0～1000` 归一化坐标。
-
-`perception.vlm_client.Qwen3VLClient` 会根据 `QWEN_VL_COORDINATE_MODE` 自动还原到原图尺寸。默认值是 `auto`，兼容当前 Qwen 服务返回的 `0～1000` 坐标；确认供应商返回原始像素时可以设置：
-
-```env
-QWEN_VL_COORDINATE_MODE=pixel
-```
-
-还原后的 bbox 才能交给后续坐标转换。使用 `CoordinateTransform` 转换到机械臂图像尺寸：
-
-```python
-from perception.coordinates import CoordinateTransform
-
-transform = CoordinateTransform((1290, 810), (852, 540))
-robot_bbox = transform.bbox(vision_bbox)
-robot_point = transform.center(vision_bbox)
-```
-
-例如 `1290×810` 原图中的 Qwen 坐标 `[650, 440, 730, 530]`，按 `0～1000` 规则还原后约为 `[838.5, 356.4, 941.7, 429.3]`。
-
-状态验证流程：
-
-```text
-获取图片 A
-→ 观察组件和状态
-→ 判断前置条件
-→ 定位并点击
-→ 获取图片 B
-→ 重新观察
-→ 验证 expected_changes
-```
-
-## 9. 环境配置
-
-Qwen3-VL：
-
-```env
-QWEN_VL_API_KEY=
-QWEN_VL_BASE_URL=
-QWEN_VL_MODEL=
-# auto（默认，兼容 Qwen 常见的 0~1000 bbox）/pixel
-QWEN_VL_COORDINATE_MODE=auto
-```
-
-DeepSeek：
-
-```env
-RIGOL_API_KEY=
-RIGOL_BASE_URL=
-RIGOL_MODEL=
-```
-
-API Key 不写入仓库。未配置 Qwen 时，识别命令会明确报配置错误，不会生成伪造 bbox。
-
-## 10. 验证命令
-
-```bash
-python3 -m pytest -q \
-  tests/test_knowledge_retrieval.py \
-  tests/test_phase3_operation.py
-
-python3 -m compileall -q \
-  agent execution knowledge models perception planning tools scripts
-```
-
-当前自动测试覆盖知识检索、中文通道和测量目标解析、精简操作摘要、操作计划、人工能力提示、单步闭环条件判断、Qwen `0～1000` bbox 还原和坐标点击准备。最近一次结果为 `9 passed`。真实 Qwen 识别需要配置 API 后执行第 5 节命令。
-
-## 11. 当前实现文件
-
-| 功能 | 主要文件 |
-| --- | --- |
-| 说明书记录和检索 | `knowledge/manual_repository.py`、`knowledge/retrieval/knowledge_retriever.py` |
-| 设备视觉词汇和 prompt 调优 | `data/knowledge/DHO804/visual_knowledge.yaml`、`knowledge/visual_knowledge.py` |
-| 观察目标生成 | `knowledge/retrieval/observation_targets.py` |
-| 操作计划 | `models/operation.py`、`planning/operation_planner.py` |
-| LLM 操作计划输出 | `agent/llm.py` |
-| 界面和组件视觉识别 | `perception/vlm_client.py`、`perception/component_locator.py` |
-| 单步观察 | `perception/knowledge_observer.py` |
-| 识别命令 | `scripts/inspect_agent.py`、`scripts/observe.py` |
-| 外部视觉帧读取 | `integration/vision_frame_source.py` |
-| 操作闭环边界 | `agent/phase3_loop.py` |
-| 坐标转换 | `perception/coordinates.py`、`execution/action_dispatcher.py` |
-| 状态验证 | `execution/state_validator.py` |
-| 人工完成占位 | `execution/capabilities.py` |
-
-## 12. 当前实际验证结果
-
-已使用以下真实图片完成验证：
-
-```text
-/home/ubuntu/RIGOL/datasets/images/000061.jpg
-/home/ubuntu/RIGOL/datasets/images/000001.jpg
-```
-
-实际识别结果：
-
-- `000061.jpg`：`measurement_vertical`；成功框出 `Measure`、`Vertical`、`Peak-to-Peak`；`CH2` 无法可靠确认，返回空 bbox；
-- `000001.jpg`：`main_screen`；成功框出底部关闭状态的 `CH2` 和右上角 `Measure` 入口按钮；
-- `Amplitude`：经过 `0～1000` 坐标还原后，框落在第一行最右侧“幅度值”区域。
-
-结果保存于：
-
-```text
-data/perception_results/inspect_000061_query_v2.json
-data/perception_results/inspect_000061_query_v2_annotated.jpg
-data/perception_results/inspect_000001_channel2_measure_fixed.json
-data/perception_results/inspect_000001_channel2_measure_fixed_annotated.jpg
-data/perception_results/inspect_000061_amplitude_fixed.json
-data/perception_results/inspect_000061_amplitude_fixed_annotated.jpg
-```
-
-这证明当前链路可以完成：
-
-```text
-自然语言目标
-  → 说明书知识检索
-  → 操作/观察目标生成
-  → 当前界面识别
-  → 组件 bbox 和状态输出
-```
-
-## 13. 已知限制和下一步
-
-当前限制：
-
-- 操作记录的 `required_observations` 仍有部分需要从说明书记录中进一步结构化；
-- 界面状态识别依赖 Qwen3-VL，无法确认时应返回 `unknown`；
-- 还没有接入真实相机回调和机械臂点击回调；
-- 还没有 OCR、向量检索、自动重试、取消和失败恢复；
-- 旧的固定 YAML workflow 和旧 taskList 映射不再作为当前知识源。
-- 测量网格中的小中文标签仍可能出现视觉框偏差，不能仅凭 VLM 置信度直接执行点击；后续可增加 OCR、局部裁剪放大或第二次视觉校验；
-- “当前通道”等泛化查询可能检索到多个无关 operation 来源记录，当前不影响 bbox，但需要继续优化检索排序和来源归因。
-
-下一步先使用真实图片验证：
-
-1. 当前界面状态是否识别正确；
-2. 指定组件是否能稳定框选；
-3. `observed_state` 是否能区分 on/off/selected；
-4. 多目标观察是否与操作计划一致；
-5. 再决定是否接入设备侧回调。
-
+如果屏幕没有帧，先在 Qt 中调整裁切并确认 `split_success`。如果点击框偏移，检查 `image_size`、`coordinate_mode` 和带框图片是否来自同一帧。不要启动第二个视觉实例，也不要把固定坐标写入 `visual_knowledge.yaml`。

@@ -27,6 +27,14 @@ class ManualKnowledgeRepository:
                 score += semantic.count(term) * 4 + provenance.count(term)
             name = str(record.get("name", "")).casefold()
             description = str(record.get("description", "")).casefold()
+            if re.search(r"打开|开启|启用|turn\s+on|enable", query_text):
+                score += name.count("打开") * 24 + name.count("开启") * 24
+                score += description.count("开启") * 4
+            if re.search(r"关闭|停用|禁用|turn\s+off|disable", query_text):
+                score += name.count("关闭") * 24 + name.count("停用") * 24
+                score += description.count("关闭") * 4
+            if "模拟通道" in query_text:
+                score += name.count("模拟通道") * 18
             if "测量" in query_text:
                 score += name.count("测量") * 12 + description.count("测量") * 3
                 if any(feature in query_text for feature in ("峰峰值", "最大值", "最小值", "频率", "周期", "延迟", "相位")):

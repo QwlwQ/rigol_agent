@@ -25,6 +25,8 @@ DHO804 PDF
 
 ## 2. 输入和依赖
 
+说明书处理命令位于 `scripts/manual/`。下列示例从项目根目录运行。脚本默认从项目目录定位数据和配置，命令行中显式传入的相对路径以当前工作目录为准。
+
 PDF：
 
 ~~~text
@@ -43,13 +45,13 @@ PyMuPDF 1.28.2
 解析：
 
 ~~~bash
-python3 scripts/parse_manual.py --pdf data/manuals/DHO804/DHO804.pdf --config config/manual.yaml --output data/parsed/DHO804 --docling
+python3 scripts/manual/parse_manual.py --pdf data/manuals/DHO804/DHO804.pdf --config config/manual.yaml --output data/parsed/DHO804 --docling
 ~~~
 
 预处理：
 
 ~~~bash
-python3 scripts/clean_manual.py --input data/parsed/DHO804 --output data/parsed/DHO804_clean --copy-selected-images
+python3 scripts/manual/clean_manual.py --input data/parsed/DHO804 --output data/parsed/DHO804_clean --copy-selected-images
 ~~~
 
 PyMuPDF 结果保存页面、文本块、图片、bbox、哈希和来源。原始解析目录不覆盖。
@@ -62,6 +64,8 @@ PyMuPDF 结果保存页面、文本块、图片、bbox、哈希和来源。原�
 data/index/DHO804/source_chunks.jsonl
 ~~~
 
+`scripts/manual/build_source_chunks.py` 用于旧版归一化输入，需要通过 `--input` 指定 `normalized_document.json`。当前项目使用上面已有的分块文件。
+
 每行一个 JSON chunk，保留文本、页面、source_refs、表格、图片引用和 verification_status。
 
 ## 5. DeepSeek 知识提取
@@ -69,10 +73,10 @@ data/index/DHO804/source_chunks.jsonl
 知识提取脚本：
 
 ~~~text
-scripts/extract_knowledge.py
+scripts/manual/extract_knowledge.py
 ~~~
 
-脚本按 config/manual.yaml 的章节范围分组，每章单独提取，结果保存在：
+脚本按 `config/manual.yaml` 的章节范围分组，将 `knowledge_chapter_*.jsonl` 和汇总写入 `--output-dir`。已有的分章运行档案位于：
 
 ~~~text
 data/knowledge/DHO804/manual_extracted/chapter_results/
@@ -89,17 +93,17 @@ RIGOL_BASE_URL=https://api.deepseek.com
 知识提取命令：
 
 ~~~bash
-python3 scripts/extract_knowledge.py --input data/index/DHO804/source_chunks.jsonl --config config/manual.yaml --output-dir data/knowledge/DHO804/manual_extracted --chunks-per-request 5
+python3 scripts/manual/extract_knowledge.py --input data/index/DHO804/source_chunks.jsonl --config config/manual.yaml --output-dir data/knowledge/DHO804/manual_extracted --chunks-per-request 5
 ~~~
 
 输出记录包含 record_type、id、name、description、data、chapter_id、chapter_title、source_refs、pages、confidence 和 verification_status。
 
 ## 6. 来源补全
 
-说明书提取结果通过 source_refs 关联回原始 Docling JSON：
+对现有分章档案运行以下命令，可通过 source_refs 关联回原始 Docling JSON。对于上一步新提取的平铺章节文件，将 `--input-dir` 指向该次提取的输出目录，并使用 `--pattern 'knowledge_chapter_*.jsonl'`。
 
 ~~~bash
-python3 scripts/enrich_knowledge_records.py --input-dir data/knowledge/DHO804/manual_extracted/chapter_results --pattern 'chapter_*/knowledge_records.jsonl' --docling data/parsed/DHO804/docling_document.json --output data/knowledge/DHO804/manual_extracted/knowledge_records.jsonl
+python3 scripts/manual/enrich_knowledge_records.py --input-dir data/knowledge/DHO804/manual_extracted/chapter_results --pattern 'chapter_*/knowledge_records.jsonl' --docling data/parsed/DHO804/docling_document.json --output data/knowledge/DHO804/manual_extracted/knowledge_records.jsonl
 ~~~
 
 最终知识文件：

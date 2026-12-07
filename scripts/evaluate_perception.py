@@ -35,7 +35,7 @@ def annotate(image_path, result, output_path):
 
 def main():
     parser = argparse.ArgumentParser(description="Qwen3-VL qualitative evaluation")
-    parser.add_argument("--images", default="/home/ubuntu/RIGOL/datasets/images")
+    parser.add_argument("--images", default="/home/cjailab/Desktop/RIGOL/datasets/images")
     parser.add_argument("--targets", nargs="+", default=DEFAULT_TARGETS)
     parser.add_argument("--limit", type=int, default=0, help="0 means all images")
     parser.add_argument("--output-dir", default="data/perception_eval")

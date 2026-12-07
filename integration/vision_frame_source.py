@@ -1,8 +1,8 @@
 """Read-only ROS2 bridge for the external vision workspace.
 
-The vision process already publishes a perspective-corrected oscilloscope
-screen on ``/vision_srv/camera/rgb_screen``.  This bridge captures one frame
-to a local image file so the existing Phase 3 VLM pipeline can consume it.
+The vision process publishes separate processed views for the touch screen and
+the physical front panel.  This bridge captures one frame from a selected
+view so the existing Phase 3 VLM pipeline can consume it.
 It deliberately does not publish click or robot commands.
 """
 from __future__ import annotations
@@ -12,6 +12,20 @@ from datetime import datetime, timezone
 from pathlib import Path
 from threading import Event
 import time
+from PIL import ImageFilter, ImageStat
+
+
+VISION_TOPICS = {
+    "screen": "/vision_srv/camera/rgb_screen",
+    "board": "/vision_srv/camera/board",
+    "rgb_raw": "/vision_srv/camera/rgb_cam_raw",
+}
+
+VISION_SOURCE_DESCRIPTIONS = {
+    "screen": "视觉端透视校正后的触摸屏图像，适合识别屏幕组件和屏幕文字。",
+    "board": "视觉端定位、透视校正并锐化后的整机面板图像，适合识别物理按键和旋钮。",
+    "rgb_raw": "RGB 相机原始整机画面，适合检查相机视角和处理效果。",
+}
 
 
 @dataclass(frozen=True)
@@ -22,17 +36,27 @@ class VisionFrame:
     height: int
     encoding: str
     captured_at: str
+    source: str = "custom"
+    sharpness: float = 0.0
+
+
+def image_sharpness(image) -> float:
+    """Estimate edge detail so a burst can prefer a less blurred frame."""
+    grayscale = image.convert("L")
+    edges = grayscale.filter(ImageFilter.FIND_EDGES)
+    return float(ImageStat.Stat(edges).var[0])
 
 
 class Ros2VisionFrameSource:
-    """Capture one cropped screen image from the existing ROS2 vision node."""
+    """Capture one selected image view from the existing ROS2 vision node."""
 
-    def __init__(self, *, topic: str = "/vision_srv/camera/rgb_screen", output_dir: str | Path = "data/vision_frames", node_name: str = "rigol_agent_frame_source"):
+    def __init__(self, *, topic: str = VISION_TOPICS["screen"], output_dir: str | Path = "data/vision_frames", node_name: str = "rigol_agent_frame_source"):
         self.topic = topic
         self.output_dir = Path(output_dir)
         self.node_name = node_name
+        self.source = next((name for name, value in VISION_TOPICS.items() if value == topic), "custom")
 
-    def capture(self, *, timeout: float = 15.0) -> VisionFrame:
+    def capture(self, *, timeout: float = 15.0, sample_count: int = 4) -> VisionFrame:
         try:
             import rclpy
             from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy
@@ -49,19 +73,21 @@ class Ros2VisionFrameSource:
             rclpy.init(args=None)
         node = rclpy.create_node(self.node_name)
         done = Event()
-        result: dict[str, VisionFrame] = {}
-        qos = QoSProfile(depth=1, history=HistoryPolicy.KEEP_LAST, reliability=ReliabilityPolicy.BEST_EFFORT)
+        result: dict[str, object] = {}
+        samples: list[tuple[object, object, float]] = []
+        required_samples = max(1, int(sample_count))
+        # vision_test publishes the processed camera topics as RELIABLE. Keep
+        # the same reliability here so the one-shot subscriber matches the
+        # existing publisher and can receive every verification frame.
+        qos = QoSProfile(depth=1, history=HistoryPolicy.KEEP_LAST, reliability=ReliabilityPolicy.RELIABLE)
 
         def callback(message: Image) -> None:
             try:
                 pixels = self._message_pixels(message)
                 image = PILImage.frombytes("RGB", (message.width, message.height), pixels)
-                self.output_dir.mkdir(parents=True, exist_ok=True)
-                timestamp = datetime.now(timezone.utc)
-                path = self.output_dir / f"screen_{timestamp.strftime('%Y%m%dT%H%M%S_%fZ')}.jpg"
-                image.save(path, quality=95)
-                result["frame"] = VisionFrame(path, self.topic, message.width, message.height, message.encoding, timestamp.isoformat())
-                done.set()
+                samples.append((image.copy(), message, image_sharpness(image)))
+                if len(samples) >= required_samples:
+                    done.set()
             except Exception as exc:
                 result["error"] = exc
                 done.set()
@@ -73,9 +99,22 @@ class Ros2VisionFrameSource:
                 rclpy.spin_once(node, timeout_sec=0.1)
             if "error" in result:
                 raise RuntimeError(f"视觉帧保存失败：{result['error']}")
-            if "frame" not in result:
+            if not samples:
                 raise TimeoutError(f"等待视觉话题超时：{self.topic}")
-            return result["frame"]
+            image, message, sharpness = max(samples, key=lambda item: item[2])
+            self.output_dir.mkdir(parents=True, exist_ok=True)
+            timestamp = datetime.now(timezone.utc)
+            prefix = {
+                "screen": "screen",
+                "board": "board",
+                "rgb_raw": "rgb_raw",
+            }.get(self.source, "vision")
+            path = self.output_dir / f"{prefix}_{timestamp.strftime('%Y%m%dT%H%M%S_%fZ')}.jpg"
+            image.save(path, quality=95)
+            return VisionFrame(
+                path, self.topic, message.width, message.height,
+                message.encoding, timestamp.isoformat(), self.source, sharpness,
+            )
         finally:
             node.destroy_node()
             if initialized_here and rclpy.ok():

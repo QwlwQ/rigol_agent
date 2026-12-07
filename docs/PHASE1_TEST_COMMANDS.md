@@ -21,7 +21,7 @@ source .venv/bin/activate
 图片目录：
 
 ```text
-/home/ubuntu/RIGOL/datasets/images
+/home/cjailab/Desktop/RIGOL/datasets/images
 ```
 
 当前图片尺寸：
@@ -36,7 +36,7 @@ source .venv/bin/activate
 
 ```bash
 python3 scripts/locate_component.py \
-  --image /home/ubuntu/RIGOL/datasets/images/000001.jpg \
+  --image /home/cjailab/Desktop/RIGOL/datasets/images/000001.jpg \
   --target CH2 \
   --state off
 ```
@@ -49,7 +49,7 @@ python3 scripts/locate_component.py \
 
 ```bash
 python3 scripts/locate_component.py \
-  --image /home/ubuntu/RIGOL/datasets/images/000016.jpg \
+  --image /home/cjailab/Desktop/RIGOL/datasets/images/000016.jpg \
   --target CH2 \
   --state on
 ```
@@ -60,7 +60,7 @@ python3 scripts/locate_component.py \
 
 ```bash
 python3 scripts/locate_component.py \
-  --image /home/ubuntu/RIGOL/datasets/images/000016.jpg \
+  --image /home/cjailab/Desktop/RIGOL/datasets/images/000016.jpg \
   --target Measure
 ```
 
@@ -70,7 +70,7 @@ python3 scripts/locate_component.py \
 
 ```bash
 python3 scripts/locate_component.py \
-  --image /home/ubuntu/RIGOL/datasets/images/000075.jpg \
+  --image /home/cjailab/Desktop/RIGOL/datasets/images/000075.jpg \
   --target Vertical \
   --state on
 ```
@@ -81,7 +81,7 @@ Vertical 对应测量面板顶部的“垂直”分类标签及其下方横线�
 
 ```bash
 python3 scripts/locate_component.py \
-  --image /home/ubuntu/RIGOL/datasets/images/000075.jpg \
+  --image /home/cjailab/Desktop/RIGOL/datasets/images/000075.jpg \
   --target Maximum \
   --state on
 ```
@@ -102,7 +102,7 @@ off    关闭、未选中或未激活状态
 
 ```bash
 python3 scripts/locate_component.py \\
-  --image /home/ubuntu/RIGOL/datasets/images/000001.jpg \\
+  --image /home/cjailab/Desktop/RIGOL/datasets/images/000001.jpg \\
   --target CH2 \\
   --state any
 ```
@@ -132,15 +132,15 @@ python3 scripts/locate_component.py \\
 单图结果默认保存到：
 
 ```text
-data/perception_results/locate_result.json
-data/perception_results/locate_result_annotated.jpg
+data/perception_results/<日期_时间>_locate/locate_result.json
+data/perception_results/<日期_时间>_locate/locate_result_annotated.jpg
 ```
 
 批量定性测试：
 
 ```bash
 python3 scripts/evaluate_perception.py \
-  --images /home/ubuntu/RIGOL/datasets/images \
+  --images /home/cjailab/Desktop/RIGOL/datasets/images \
   --targets CH2 Measure Vertical Maximum \
   --limit 20
 ```

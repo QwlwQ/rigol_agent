@@ -14,6 +14,7 @@ ScreenState = Literal[
     "measurement_vertical",
     "measurement_horizontal",
     "measurement_other",
+    "channel_vertical_menu",
     "unknown",
 ]
 

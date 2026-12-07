@@ -24,6 +24,7 @@ from knowledge.retrieval.knowledge_retriever import KnowledgeRetriever
 from perception.component_locator import ComponentLocator
 from perception.knowledge_observer import KnowledgeDrivenObserver
 from perception.vlm_client import Qwen3VLClient, VisionClientError
+from scripts.perception_output import single_result_path
 
 
 def main():
@@ -31,7 +32,7 @@ def main():
     parser.add_argument("--image", required=True)
     parser.add_argument("--query", required=True, help="用户自然语言目标")
     parser.add_argument("--limit", type=int, default=5)
-    parser.add_argument("--output", default="data/perception_results/observation.json")
+    parser.add_argument("--output", type=Path, help="指定结果 JSON 路径，默认按运行时间创建目录")
     args = parser.parse_args()
     load_dotenv()
     client = None
@@ -45,7 +46,7 @@ def main():
         payload["query"] = args.query
         payload["observation_targets"] = [target.model_dump(mode="json") for target in plan.targets]
         payload["inference_ms"] = round((time.perf_counter() - started) * 1000, 2)
-        output = Path(args.output)
+        output = single_result_path(args.output, "observe", "observation.json")
         output.parent.mkdir(parents=True, exist_ok=True)
         with Image.open(args.image) as source:
             annotated = source.convert("RGB")

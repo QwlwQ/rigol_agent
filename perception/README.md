@@ -47,7 +47,7 @@ python3 scripts/inspect_agent.py \
 
 ```bash
 python3 scripts/evaluate_perception.py \
-  --images /home/ubuntu/RIGOL/datasets/images \
+  --images /home/cjailab/Desktop/RIGOL/datasets/images \
   --targets CH2 Measure Vertical Maximum \
   --limit 20
 ```

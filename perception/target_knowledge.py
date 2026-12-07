@@ -37,7 +37,13 @@ class TargetKnowledge:
         if item and item.get("visual_description"):
             description = item["visual_description"]
             state_rules = item.get("state_rules", {})
-            if state in state_rules:
+            if state == "any":
+                if "any" in state_rules:
+                    description += "\n" + str(state_rules["any"])
+                for state_name in ("on", "off"):
+                    if state_name in state_rules:
+                        description += f"\n{state_name} 状态判定：" + str(state_rules[state_name])
+            elif state in state_rules:
                 description += "\n" + str(state_rules[state])
             elif state in {"on", "off"}:
                 description += f"\n要求目标处于 {state} 状态，并报告 observed_state。"
@@ -57,9 +63,9 @@ class TargetKnowledge:
                     f"channel-control strip and is usually identified by the visible channel number {suffix}. "
                     f"The literal text {target} may not be present; common semantic aliases include {aliases}.")
             if state == "on":
-                description += " The requested state is ON/SELECTED: look for a bright highlighted card and the corresponding colored waveform or channel marker."
+                description += " The requested state is ON/ENABLED. For the DHO804 channel strip, the enabled card colors are CH1 yellow, CH2 light blue/cyan, CH3 purple, and CH4 deep blue. A selected highlight is an additional focus indicator and is not the enabled-state color."
             elif state == "off":
-                description += " The requested state is OFF/UNSELECTED: the card still exists and must be returned even without a waveform. Use the fixed card position and channel number; do not treat absence of a waveform as absence of the card."
+                description += " The requested state is OFF/DISABLED. The card should be gray. An unselected card, dim appearance, or missing waveform is not sufficient by itself to prove OFF."
             else:
                 description += " State is not constrained: locate the card regardless of whether it is selected or unselected, and report observed_state as on, off, or unknown."
             return description
@@ -81,7 +87,6 @@ class TargetKnowledge:
             return (f"Locate the {target} menu or control in the DHO804 interface. "
                     f"It may use a localized label; aliases include {aliases}.")
         return f"Locate the logical component {target}. Visible aliases include {aliases}. Do not invent coordinates."
-
     def screen_prompt(self) -> str:
         """Return YAML-defined screen-state guidance for the VLM prompt."""
         lines = []
