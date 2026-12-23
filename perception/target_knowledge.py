@@ -1,6 +1,6 @@
 from pathlib import Path
 import yaml
-from knowledge.visual_knowledge import load_visual_knowledge
+from knowledge.visual_knowledge import ComponentNames, load_visual_knowledge
 
 class TargetKnowledge:
     def __init__(self, path=None, components_path=None):
@@ -18,18 +18,19 @@ class TargetKnowledge:
         self.channels = data.get("channels", {})
         self.global_prompt_rules = data.get("prompt_rules", [])
         self.screen_states = data.get("screen_states", {})
+        self.grid_items = {label for page in self.screen_states.values() if isinstance(page, dict)
+                           for label in page.get("grid_items", [])}
         self.operation_hints = data.get("operations", {})
         self.components = {item["name"]: item for item in components_data.get("components", [])}
-        self.aliases = {}
-        for name, item in {**self.targets, **self.channels}.items():
-            for alias in [name, *item.get("aliases", [])]:
-                self.aliases[str(alias).casefold()] = name
-        for name, component in self.components.items():
-            for alias in [name, *component.get("aliases", [])]:
-                self.aliases[str(alias).casefold()] = name
+        self.names = ComponentNames(data, self.components)
+        self.aliases = self.names.aliases
 
     def resolve(self, target: str) -> str:
-        return self.aliases.get(str(target).casefold(), target)
+        return self.names.resolve(target)
+
+    def is_measurement_item(self, target: str) -> bool:
+        name = self.resolve(target)
+        return name in self.grid_items or self.targets.get(name, {}).get("kind") == "measurement_item"
 
     def describe(self, target: str, state: str = "any") -> str:
         target = self.resolve(target)
@@ -95,7 +96,10 @@ class TargetKnowledge:
                 description = item.get("description", "")
                 if description:
                     lines.append(f"{name}: {description}")
+                    if item.get("grid_items"):
+                        lines.append("该类网格示例（只抄录实际可见项）：" + "、".join(item["grid_items"]))
             elif item:
                 lines.append(f"{name}: {item}")
-        lines.extend(str(rule) for rule in self.global_prompt_rules)
+        # The global localization rules ask for a bbox and found=false, which
+        # contradict the screen classifier's JSON schema.
         return "\n".join(lines)

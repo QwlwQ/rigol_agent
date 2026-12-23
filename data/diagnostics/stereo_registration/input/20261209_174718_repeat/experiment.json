@@ -1,0 +1,150 @@
+{
+  "source": "ROS vision_srv",
+  "frames": {
+    "rgb_screen": {
+      "topic": "/vision_srv/camera/rgb_screen",
+      "stamp": 1796809903.321095,
+      "delta_ms": 0.0
+    },
+    "rgb_cam_raw": {
+      "topic": "/vision_srv/camera/rgb_cam_raw",
+      "stamp": 1796809903.3785641,
+      "delta_ms": 57.47
+    },
+    "rgbd_screen": {
+      "topic": "/vision_srv/camera/rgbd_screen",
+      "stamp": 1796809903.39797,
+      "delta_ms": 76.87
+    },
+    "rgbd_cam_raw": {
+      "topic": "/vision_srv/camera/rgbd_cam_raw",
+      "stamp": 1796809903.35812,
+      "delta_ms": 37.02
+    }
+  },
+  "robot": {
+    "/end_pose_stamped": {
+      "stamp": 1796809903.319926,
+      "delta_ms": -1.168966293334961,
+      "message": {
+        "header": {
+          "stamp": {
+            "sec": 1796809903,
+            "nanosec": 319926023
+          },
+          "frame_id": ""
+        },
+        "pose": {
+          "position": {
+            "x": 0.056127,
+            "y": 0.0,
+            "z": 0.213266
+          },
+          "orientation": {
+            "x": 0.0,
+            "y": 0.6755837736314219,
+            "z": 0.0,
+            "w": 0.7372832324188091
+          }
+        }
+      }
+    },
+    "/joint_states_feedback": {
+      "stamp": 1796809903.3203022,
+      "delta_ms": -0.7927417755126953,
+      "message": {
+        "header": {
+          "stamp": {
+            "sec": 1796809903,
+            "nanosec": 320302248
+          },
+          "frame_id": ""
+        },
+        "name": [
+          "joint1",
+          "joint2",
+          "joint3",
+          "joint4",
+          "joint5",
+          "joint6",
+          "gripper"
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "velocity": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "effort": [
+          0.0212625,
+          0.72174375,
+          -0.9473625,
+          0.09296868,
+          -0.35462279999999996,
+          0.071883,
+          0.0
+        ]
+      }
+    }
+  },
+  "crop_parameters": {
+    "rgb_screen_param": {
+      "grad_threshold": 51,
+      "grad_blur": 17,
+      "grad_min_area": 96610,
+      "grad_kernel_size": 3
+    },
+    "rgb_screen_reproject_param": {
+      "width": 1290,
+      "height": 810,
+      "left_scale": -0.085,
+      "right_scale": -0.076,
+      "top_scale": -0.025,
+      "bottom_scale": -0.059
+    },
+    "rgbd_screen_param": {
+      "grad_threshold": 50,
+      "grad_blur": 9,
+      "grad_min_area": 40000,
+      "grad_kernel_size": 3
+    },
+    "rgbd_screen_reproject_param": {
+      "width": 1290,
+      "height": 810,
+      "left_scale": -0.085,
+      "right_scale": -0.076,
+      "top_scale": -0.042,
+      "bottom_scale": -0.068
+    }
+  },
+  "warnings": [],
+  "timestamp_basis": "ROS publication; no exposure synchronization",
+  "max_skew_ms": 80,
+  "scope_pose": null,
+  "scope_position": null,
+  "piper_pose_id": null,
+  "stage": null,
+  "raw_corners": null,
+  "warp_corners": null,
+  "raw_to_rect": null,
+  "experiment_id": "20261209_174718_repeat",
+  "sha256": {
+    "rgb_screen.png": "4ac8b8720fde5d00ca84f56400eaba6ffde76a2de7e330c55ebc148d64d0c9ad",
+    "rgbd_screen.png": "fb313251a42692f44d01021499960de8d68142974821bdbbb38b1d6694076562"
+  },
+  "raw_images": [
+    "rgb_cam_raw.png",
+    "rgbd_cam_raw.png"
+  ]
+}

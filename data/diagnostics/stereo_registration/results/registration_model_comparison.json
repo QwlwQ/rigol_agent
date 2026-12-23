@@ -1,0 +1,256 @@
+{
+  "protocol": "Leave one image pair out. Fit only fit-labelled points in the other two groups. Evaluate all 20 landmarks in the held-out group. Aggregate uniformly over 60 point observations. Final candidate refitted on all fit-labelled points.",
+  "units": "rectified pixels",
+  "size": [
+    1290,
+    810
+  ],
+  "direction": "industrial rectified -> D435i color rectified, homogeneous column vectors; input BEFORE y-15",
+  "sources": {
+    "20261202_181809": {
+      "rgb_screen.png": "7b1009d8d07404cb5fb2adaa5613cabd997022fbccb0178b0307fb208a4e7832",
+      "rgbd_screen.png": "a8c74de576a6fe1c9a6930dddb65789ec26386635a33e358e0fb714029e70553"
+    },
+    "20261209_160939": {
+      "rgb_screen.png": "61674b08f67bc774b136920572a8b84bb210573f81c60e465979974755bb50dd",
+      "rgbd_screen.png": "0cac4c8ec3a4dbe79355d2f5ddc3341ed82d3b33198428d9c987bff05ec9b4cf"
+    },
+    "20261209_live_stationary": {
+      "rgb_screen.png": "0d258cca4d08bced6aa906fb546e1e7fe249320d4b0217b94e1b1aeaf83d840f",
+      "rgbd_screen.png": "5ae6c849137a6c07b4774c6cb31eae85fd77e7d03331c686fb1fe08836ba8a77"
+    }
+  },
+  "metrics": {
+    "current_y_minus15": {
+      "all_groups": {
+        "n": 60,
+        "mean_px": 12.515585761554524,
+        "rms_px": 13.713132391981054,
+        "max_px": 26.870057685088806
+      },
+      "per_group": {
+        "20261202_181809": {
+          "n": 20,
+          "mean_px": 10.699770336297544,
+          "rms_px": 11.298229949863828,
+          "max_px": 18.439088914585774
+        },
+        "20261209_160939": {
+          "n": 20,
+          "mean_px": 11.973443243037588,
+          "rms_px": 13.076696830622021,
+          "max_px": 22.20360331117452
+        },
+        "20261209_live_stationary": {
+          "n": 20,
+          "mean_px": 14.87354370532844,
+          "rms_px": 16.294170736800325,
+          "max_px": 26.870057685088806
+        }
+      },
+      "targets": {
+        "Measure": {
+          "n": 3,
+          "mean_px": 12.49056516001717,
+          "rms_px": 12.516655570345725,
+          "max_px": 13.601470508735444
+        },
+        "CH3": {
+          "n": 3,
+          "mean_px": 15.631623063024676,
+          "rms_px": 15.84297951775486,
+          "max_px": 19.235384061671343
+        }
+      }
+    },
+    "translation_xy": {
+      "all_groups": {
+        "n": 60,
+        "mean_px": 11.84617472278995,
+        "rms_px": 12.880601266010316,
+        "max_px": 23.617501760643258
+      },
+      "per_group": {
+        "20261202_181809": {
+          "n": 20,
+          "mean_px": 9.89688683878995,
+          "rms_px": 10.41845189491118,
+          "max_px": 16.264879765913456
+        },
+        "20261209_160939": {
+          "n": 20,
+          "mean_px": 11.966471812223045,
+          "rms_px": 13.210470427869717,
+          "max_px": 21.534711552581673
+        },
+        "20261209_live_stationary": {
+          "n": 20,
+          "mean_px": 13.67516551735685,
+          "rms_px": 14.651586880254333,
+          "max_px": 23.617501760643258
+        }
+      },
+      "targets": {
+        "Measure": {
+          "n": 3,
+          "mean_px": 16.68357718913285,
+          "rms_px": 16.813687086037227,
+          "max_px": 19.423935136793183
+        },
+        "CH3": {
+          "n": 3,
+          "mean_px": 10.694852414293754,
+          "rms_px": 11.27161111098088,
+          "max_px": 15.705284290052818
+        }
+      }
+    },
+    "affine": {
+      "all_groups": {
+        "n": 60,
+        "mean_px": 5.9010993736279485,
+        "rms_px": 6.408848922673587,
+        "max_px": 11.90048302748976
+      },
+      "per_group": {
+        "20261202_181809": {
+          "n": 20,
+          "mean_px": 5.569897819466053,
+          "rms_px": 6.0432228424456635,
+          "max_px": 10.849562698223446
+        },
+        "20261209_160939": {
+          "n": 20,
+          "mean_px": 5.423074780240089,
+          "rms_px": 5.9070647430057885,
+          "max_px": 9.567631055776916
+        },
+        "20261209_live_stationary": {
+          "n": 20,
+          "mean_px": 6.710325521177704,
+          "rms_px": 7.197643874174662,
+          "max_px": 11.90048302748976
+        }
+      },
+      "targets": {
+        "Measure": {
+          "n": 3,
+          "mean_px": 5.538198806233758,
+          "rms_px": 5.755836347217237,
+          "max_px": 7.727988405707145
+        },
+        "CH3": {
+          "n": 3,
+          "mean_px": 7.59902005357872,
+          "rms_px": 7.81514750438025,
+          "max_px": 9.004746411429673
+        }
+      }
+    },
+    "homography_ls": {
+      "all_groups": {
+        "n": 60,
+        "mean_px": 5.966690385431071,
+        "rms_px": 6.479431871398172,
+        "max_px": 11.03322336934216
+      },
+      "per_group": {
+        "20261202_181809": {
+          "n": 20,
+          "mean_px": 5.733027939375484,
+          "rms_px": 6.2364800456023275,
+          "max_px": 10.160208353859375
+        },
+        "20261209_160939": {
+          "n": 20,
+          "mean_px": 5.619804975732594,
+          "rms_px": 6.147282706055086,
+          "max_px": 10.532817168987519
+        },
+        "20261209_live_stationary": {
+          "n": 20,
+          "mean_px": 6.547238241185139,
+          "rms_px": 7.018998796189617,
+          "max_px": 11.03322336934216
+        }
+      },
+      "targets": {
+        "Measure": {
+          "n": 3,
+          "mean_px": 5.660819678078025,
+          "rms_px": 5.865965733301882,
+          "max_px": 7.137615785104677
+        },
+        "CH3": {
+          "n": 3,
+          "mean_px": 7.082467604043964,
+          "rms_px": 7.288631066579425,
+          "max_px": 8.610953469968138
+        }
+      }
+    },
+    "homography_ransac3": {
+      "all_groups": {
+        "n": 60,
+        "mean_px": 8.72479538813911,
+        "rms_px": 9.829045326861412,
+        "max_px": 22.23356315940926
+      },
+      "per_group": {
+        "20261202_181809": {
+          "n": 20,
+          "mean_px": 8.658016025413087,
+          "rms_px": 9.785740339559286,
+          "max_px": 16.663594145538173
+        },
+        "20261209_160939": {
+          "n": 20,
+          "mean_px": 9.788324582089102,
+          "rms_px": 11.389130744731066,
+          "max_px": 22.23356315940926
+        },
+        "20261209_live_stationary": {
+          "n": 20,
+          "mean_px": 7.728045556915147,
+          "rms_px": 8.022305341897185,
+          "max_px": 12.44478309174711
+        }
+      },
+      "targets": {
+        "Measure": {
+          "n": 3,
+          "mean_px": 8.459079164865205,
+          "rms_px": 10.264379563538,
+          "max_px": 16.663594145538173
+        },
+        "CH3": {
+          "n": 3,
+          "mean_px": 6.720816699235073,
+          "rms_px": 7.009556060380928,
+          "max_px": 8.746247914629457
+        }
+      }
+    }
+  },
+  "selection": "minimum pooled held-out RMS",
+  "candidate_method": "affine",
+  "candidate_matrix": [
+    [
+      0.9810350923290478,
+      0.0016757074963353671,
+      16.543452095336324
+    ],
+    [
+      -0.0034368359943494466,
+      1.0225548794993689,
+      -19.781337188281913
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "fit_count": 34,
+  "status": "offline candidate; visually estimated landmarks, no independent fourth group or hardware validation"
+}

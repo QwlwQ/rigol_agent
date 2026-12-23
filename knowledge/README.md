@@ -1,11 +1,9 @@
-# Knowledge
+# Knowledge · 说明书证据与视觉知识
 
-```text
-data/knowledge/DHO804/manual_extracted/
-├── knowledge_records.jsonl
-└── chapter_results/
-```
+`manual_repository.py` 与 `retrieval/knowledge_retriever.py` 提供检索和来源回查入口，`retrieval/rag.py` 管理 LlamaIndex 混合索引。索引同时接收结构化操作记录和手册原文；规划器读取证据，观察器可以从证据推导待观察目标。
 
-当前 DHO804 知识以说明书提取结果为准。旧固定组件、固定 workflow、旧类别 ID 和 taskList 映射已移除。
+`visual_knowledge.py` 加载设备视觉描述，供观察器解释别名、布局和界面状态。当前帧的实际位置和状态由感知模块产生。
 
-说明书解析完成后，来源、组件关系、界面状态和视觉示例应进入 `data/knowledge/DHO804/` 或检索索引，不要直接把整本说明书拼入 Prompt。
+- [手册语料、建库、查询和提示词预览](../docs/PHASE2_MANUAL_KNOWLEDGE.md)
+- [DHO804 设备数据说明](../data/knowledge/DHO804/README.md)
+- [规划与现场执行](../docs/PHASE3_KNOWLEDGE_PERCEPTION.md)

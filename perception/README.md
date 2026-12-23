@@ -1,95 +1,14 @@
-# Perception：Phase 1/3 视觉入口
+# Perception · 组件定位和状态观察
 
-当前入口只读取一张已有的示波器屏幕 ROI 图片，不连接 ROS2 或机械臂：
+`component_locator.py` 接收一张图、一个目标名和可选状态，调用 `vlm_client.py` 请求 Qwen-VL，并返回输入图像坐标系中的候选框。`knowledge_observer.py` 组合界面判断、目标定位和状态证据，生成交互 Agent 使用的观察结果。设备别名和视觉提示由 [visual_knowledge.yaml](../data/knowledge/DHO804/visual_knowledge.yaml) 提供。
 
-```bash
-python3 scripts/locate_component.py \
-  --image /path/to/screen_roi.jpg \
-  --target "CH2" \
-  --state off
-```
+| 输入和目的 | 入口 |
+|---|---|
+| 已知组件名和图片，定位单个组件 | `scripts/vision/locate_component.py` |
+| 自然语言任务，检查一张图片或一帧现场画面 | `scripts/vision/inspect_agent.py` |
+| 在多张现有图片上复核定位结果 | `scripts/vision/evaluate_perception.py` |
+| 对照两路现场相机，追踪某个组件的坐标 | `scripts/trace_screen_point.py` |
 
-配置 `.env`：
+观察字段区分 enabled、selected、expanded、visible，以及 displayed_value、unit、source。不会把可见直接当作选中，也不会按页面硬编码裁去 Measure 可能出现的位置。下拉框只读到标签时会做同帧局部复查；该局部坐标不用于点击，点击保留全图框。逐步观察 JSON 保存 VLM 输出与复查范围，详见 [规划与执行约定](../docs/AGENT_PLANNING.md)。
 
-```env
-QWEN_VL_API_KEY=...
-QWEN_VL_BASE_URL=...
-QWEN_VL_MODEL=...
-```
-
-`QWEN_VL_MODEL` 必须填写百炼控制台实际可调用的 Qwen3-VL 模型 ID；代码不预设版本。输出 JSON 和带框图片默认写入 `data/perception_results/`。
-
-当前已实现：
-
-- Base64 Data URL 图片输入；
-- OpenAI 兼容 Chat Completions 调用；
-- Pydantic Bounding Box 校验；
-- 原图像素坐标范围校验；
-- `found=false` 结果；
-- 推理耗时；
-- 原图框选输出。
-
-尚未实现：OCR Adapter、说明书辅助模式、参考图片模式、实时图像文件桥接和评估 Ground Truth。
-
-Phase 3 的知识驱动识别入口是：
-
-```bash
-python3 scripts/inspect_agent.py \
-  --image /path/to/screen_roi.jpg \
-  --query "测量 CH2 的峰峰值"
-```
-
-它会先识别界面状态，再定位自然语言目标对应的组件。目标别名和视觉描述位于 `data/knowledge/DHO804/visual_knowledge.yaml`。
-
-## 使用既有示波器图片做批量测试
-
-既有示波器图片只作为 Qwen3-VL 输入，外部标注文件不会被读取，也不会修改原数据：
-
-```bash
-python3 scripts/evaluate_perception.py \
-  --images /home/cjailab/Desktop/RIGOL/datasets/images \
-  --targets CH2 Measure Vertical Maximum \
-  --limit 20
-```
-
-结果保存到：
-
-```text
-data/perception_eval/results.jsonl
-data/perception_eval/summary.json
-data/perception_eval/annotated/
-```
-
-这是无 Ground Truth 的定性评估。请人工查看 `annotated/` 中的框，并记录：
-
-- 目标是否确实存在；
-- 框是否落在目标组件上；
-- 是否定位到相似但错误的组件；
-- `found=false` 是否合理；
-- 当前图片是否确实为示波器屏幕 ROI。
-
-脚本不会计算 IoU，也不会把外部标注文件当作 Ground Truth。
-
-
-## 目标状态
-
-`--target` 表示逻辑组件，`--state` 表示可选的期望视觉状态。默认 `any` 时，模型应先定位组件并同时返回 `observed_state`：
-
-```bash
-# 找未选中的 CH2
-python3 scripts/locate_component.py --image test.jpg --target CH2 --state off
-
-# 找已选中的 CH2
-python3 scripts/locate_component.py --image test.jpg --target CH2 --state on
-
-# 不限制状态
-python3 scripts/locate_component.py --image test.jpg --target CH2 --state any
-```
-
-初始观察推荐使用 `any`，不要求调用者事先知道组件状态。`on/off` 主要用于执行前置条件或验证目标。候选结果可以包含：
-
-```json
-{"target": "CH2", "observed_state": "off"}
-```
-
-`off/on` 是当前视觉结果的逻辑状态名称，不是 Qwen 自动产生的类别 ID。操作计划会把点击前置条件和点击后的预期状态写入 `OperationStep`。
+单图测试、通道状态含义和标注结果见 [Phase 1](../docs/PHASE1_TEST_COMMANDS.md)。现场话题、屏幕配准和诊断图例见 [Phase 3](../docs/PHASE3_KNOWLEDGE_PERCEPTION.md)。

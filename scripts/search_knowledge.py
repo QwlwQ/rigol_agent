@@ -1,37 +1,50 @@
 #!/usr/bin/env python3
-import argparse, json, sys
+"""Inspect the same hybrid RAG results used by the interactive Agent."""
+import argparse
+import json
+import sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path: sys.path.insert(0,str(ROOT))
-from knowledge.manual_repository import ManualKnowledgeRepository
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from knowledge.retrieval.knowledge_retriever import KnowledgeRetriever
+from models.operation import KnowledgeSummary
+
 
 def main():
-    p=argparse.ArgumentParser(description="检索 DHO804 说明书提取知识")
-    p.add_argument("query"); p.add_argument("--type",dest="record_type"); p.add_argument("--chapter"); p.add_argument("--limit",type=int,default=10)
-    p.add_argument("--full",action="store_true",help="输出完整原始记录；默认只输出精简摘要")
-    p.add_argument("--plan",action="store_true",help="同时输出供 Agent 使用的观察目标计划")
-    args=p.parse_args()
-    repo=ManualKnowledgeRepository()
-    retriever = KnowledgeRetriever(repo)
-    if args.plan:
-        plan = retriever.observation_plan(args.query, record_type=args.record_type, limit=args.limit)
-        # Do not dump page images/tables here; this command is an inspection
-        # helper and the Agent consumes compact evidence instead.
-        result = {
-            "query": plan.query,
-            "records": [item.model_dump(mode="json") for item in retriever.operation_summaries(args.query, limit=args.limit)] if args.record_type == "operation" else [
-                {key: record.get(key) for key in ("record_type", "id", "name", "description", "data", "source_pages", "confidence", "verification_status")}
-                for record in repo.search(args.query, record_type=args.record_type, chapter_id=args.chapter, limit=args.limit)
-            ],
-            "required_observations": [item.model_dump(mode="json") for item in plan.targets],
-        }
-    elif args.full:
-        result=repo.search(args.query,record_type=args.record_type,chapter_id=args.chapter,limit=args.limit)
+    parser = argparse.ArgumentParser(description="检索手册记录及原文（中文向量 + BM25）")
+    parser.add_argument("query")
+    parser.add_argument("--type", dest="record_type", help="操作类型或原文类型，如 operation、manual_text")
+    parser.add_argument("--chapter", help="筛选带有该章节 ID 的记录")
+    parser.add_argument("--limit", type=int, default=8)
+    parser.add_argument("--full", action="store_true", help="返回命中节点对应的完整来源 JSONL 行及 evidence_id")
+    parser.add_argument("--plan", action="store_true", help="同时显示视觉观察目标")
+    parser.add_argument("--batch", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--records", type=Path, help="使用独立的结构化 JSONL 语料")
+    args = parser.parse_args()
+    retriever = KnowledgeRetriever(records_path=args.records)
+    options = dict(record_type=args.record_type, chapter_id=args.chapter, limit=args.limit)
+    if args.batch:
+        if args.full or args.plan:
+            parser.error("--batch 仅用于批量返回证据")
+        groups = [retriever.retrieve(q, **options) for q in json.loads(args.query)]
+        print(json.dumps([[item.model_dump() for item in group] for group in groups], ensure_ascii=False))
+        return
+    if args.full:
+        result = retriever.search(args.query, **options)
+        if args.plan:
+            evidence = [KnowledgeSummary.model_validate(row["matched_evidence"]) for row in result]
     else:
-        result=[item.model_dump(mode="json") for item in retriever.operation_summaries(args.query,limit=args.limit)] if args.record_type == "operation" else [
-            {key: record.get(key) for key in ("record_type","id","name","description","data","source_pages","confidence","verification_status")}
-            for record in repo.search(args.query,record_type=args.record_type,chapter_id=args.chapter,limit=args.limit)
-        ]
-    print(json.dumps(result,ensure_ascii=False,indent=2))
-if __name__=="__main__": main()
+        evidence = retriever.retrieve(args.query, **options)
+        result = [item.model_dump() for item in evidence]
+    if args.plan:
+        plan = retriever.observation_from_evidence(args.query, evidence)
+        result = {"query": args.query, "records": result,
+                  "required_observations": [item.model_dump() for item in plan.targets]}
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

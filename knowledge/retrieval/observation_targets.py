@@ -74,7 +74,11 @@ def build_observation_plan(query: str, records: Iterable[KnowledgeRecord]) -> Ob
         text,
         flags=re.I,
     )
-    channels = re.findall(r"\bCH\s*([1-4])\b|通道\s*([1-4])|第\s*([一二三四1-4])\s*通道", text, flags=re.I)
+    # Chinese characters are word characters too. A word boundary misses 打开CH3的测量.
+    channels = re.findall(
+        r"(?<![A-Za-z0-9_])CH\s*([1-4])(?![A-Za-z0-9_])|通道\s*([1-4])(?!\d)|第\s*([一二三四1-4])\s*通道",
+        text, flags=re.I,
+    )
     chinese_channels = {"一": "1", "二": "2", "三": "3", "四": "4"}
     if re.search(r"(?:四个|4个|所有|全部)\s*(?:模拟)?通道|所有模拟通道", text, flags=re.I):
         for number in range(1, 5):
@@ -137,6 +141,7 @@ def build_observation_plan(query: str, records: Iterable[KnowledgeRecord]) -> Ob
     # target/name available to the VLM rather than returning no targets.
     if not targets:
         for record in records:
-            add(record.name or record.id, record.description)
+            if record.record_type not in {"manual_text", "manual_table"}:
+                add(record.name or record.id, record.description)
     return ObservationPlan(query=text, records=records, targets=targets)
 

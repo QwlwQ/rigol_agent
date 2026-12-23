@@ -1,101 +1,54 @@
-# Rigol Visual Agent
+# Rigol Agent
 
-面向 Rigol DHO804 的知识驱动视觉操作 Agent。Phase 3 将说明书知识、DeepSeek 操作计划、Qwen3-VL 视觉定位和 ROS2 机械臂点击连接成逐步验证的闭环。
+用自然语言操作 Rigol DHO804 示波器。Agent 检索说明书，请 DeepSeek 生成可验证的步骤，通过 Qwen-VL 在当前画面定位控件，再通过 ROS 2 和 Piper 执行屏幕点击。每步的动作反馈和画面验证都保存在运行记录中或显示在终端。当前已跑通单通道开启实例，多步任务的可靠性仍需现场验证。
 
-## 当前主链路
+## 在设备上启动
 
-```text
-自然语言目标
-  → 说明书知识检索
-  → OperationPlan
-  → 当前图片和单步目标
-  → Qwen3-VL 界面/组件识别
-  → 原图 bbox、observed_state、evidence
-  → ROS2 一次点击
-  → 机械臂执行和动作后状态验证
-```
+在本机 GNOME 桌面打开 zsh，进入项目目录：
 
-屏幕点击任务会通过 `/vision_srv/click_task` 发送一次点击，等待 `/vision_srv/movement_status=1`，再获取新图像验证当前步骤。旋钮旋转、插拔和接线仍返回人工完成提示。读取任务只观察当前图像，不发送机械臂动作。
+~~~zsh
+cd /home/cjailab/Desktop/rigol_agent
+./scripts/start_rigol_agent.sh --execute
+~~~
 
-## 主要入口
+| 想做什么 | 在项目根目录运行 | 接下来怎么用 |
+|---|---|---|
+| 通过 Agent 运行真实任务 | `./scripts/start_rigol_agent.sh --execute` | 终端 6 输入「打开模拟通道3」等任务 |
+| 对照相机画面、追踪单个组件坐标 | `./scripts/start_rigol_agent.sh` | 也启动 Piper，终端 6 输入 `CH3`，诊断脚本只采图和定位 |
+| 只开视觉端和 Qt | `./scripts/start_rigol_agent.sh --vision-only` | 启动终端 1～4，在 Qt 检查两路屏幕裁切 |
 
-```bash
-# 查看知识摘要
-python3 scripts/search_knowledge.py "测量 CH2 的峰峰值" --type operation --limit 5
+完整模式依次打开六个独立窗口：视觉节点 → rosbridge 数据流 → 视频流 → Qt 客户端 → Piper 机械臂 → Agent 或坐标诊断。启动器会沿用已检测到的进程。切换终端 6 的模式时，等当前任务结束，在输入提示处键入 `q`，再运行对应命令。启动器只负责拉起服务；是否已经切出完整屏幕，要在 Qt 中确认。[现场启动、手动命令及故障定位](docs/PHASE3_KNOWLEDGE_PERCEPTION.md)
 
-# 生成操作计划
-python3 scripts/plan_operation.py "测量 CH2 的峰峰值"
+## 环境和手册索引
 
-# 识别界面并框选目标
-python3 scripts/inspect_agent.py \
-  --image /home/cjailab/Desktop/RIGOL/datasets/images/000001.jpg \
-  --query "打开通道2,打开测量界面"
+本机使用 ROS 2 Humble、视觉工作空间 `ws_siasun-1.3` 和 Piper 工作空间 `grasp_demo`。各终端各自加载 zsh 环境。终端 6 优先使用通过 ROS 消息类型检查的项目 Python，否则尝试系统 Python。在新环境中，先用与 ROS 兼容的 Python 创建 `.venv`，再安装项目依赖：
 
-# 从外部视觉端 /vision_srv/camera/rgb_screen 捕获一帧后识别
-python3 scripts/inspect_agent.py \
-  --live \
-  --query "打开通道2,打开测量界面"
+~~~zsh
+.venv/bin/python -m pip install -e '.[rag,trace]'
+.venv/bin/python scripts/manual/build_rag_index.py
+~~~
 
-# 交互式规划、观察并执行屏幕任务
-python3 scripts/interactive_agent.py --source auto
+按 [.env.example](.env.example) 在本地 `.env` 配置 `RIGOL_API_KEY / RIGOL_BASE_URL / RIGOL_MODEL`（DeepSeek）和 `QWEN_VL_API_KEY / QWEN_VL_BASE_URL / QWEN_VL_MODEL`（视觉）。默认搜索和离线预览使用本地索引，首次构建需取得中文 BGE 模型。已有兼容索引和模型缓存时，可直接使用。
 
-# 只观察实时画面，不发送机械臂动作
-python3 scripts/interactive_agent.py --source auto --observe-only
+## 不启动设备时如何检查
 
-# 单目标定位
-python3 scripts/locate_component.py \
-  --image /home/cjailab/Desktop/RIGOL/datasets/images/000001.jpg \
-  --target CH2 \
-  --state any
-```
+~~~zsh
+q='打开模拟通道3，然后测量它的峰峰值'
+.venv/bin/python scripts/search_knowledge.py "$q" --limit 5 --full
+.venv/bin/python scripts/plan_operation.py --groups "$q" --need '打开模拟通道' --need '测量峰峰值'
+.venv/bin/python scripts/plan_operation.py --prompt "$q" --need '打开模拟通道' --need '测量峰峰值'
+.venv/bin/python scripts/plan_operation.py "$q"
+~~~
 
-识别结果保存为 JSON 和带框图片，默认位于 `data/perception_results/`。
+前三条分别查看原句检索、手动分组的证据和离线提示。最后一条会调用 DeepSeek 自动拆分需求、规划及按需补查，只输出计划。预览时也可以把全部 `--need` 参数换成 `--auto-needs`，单独查看模型拆分后的检索效果。详见[分组检索说明](docs/PHASE2_MANUAL_KNOWLEDGE.md)。要检查 Qwen 的框选，可以用已保存的屏幕图片运行 Phase 1 的单图命令。
 
-## 配置
+## 按问题阅读开发文档
 
-`.env` 中配置 Qwen3-VL：
+| 关心的问题 | 对应实现 | 文档 |
+|---|---|---|
+| 规划由什么依据决定，哪些规则仍固定，如何查看日志？ | `planning/`、`agent/`、`execution/` | [Agent 规划与执行约定](docs/AGENT_PLANNING.md) |
+| 给定目标，框在哪里、观察到什么状态？ | `perception/`、`scripts/vision/` | [Phase 1 · 单图定位和评估](docs/PHASE1_TEST_COMMANDS.md) |
+| 操作依据来自手册哪一页，DeepSeek 看到了什么？ | `scripts/manual/`、`knowledge/retrieval/`、`planning/` | [Phase 2 · 手册语料和混合检索](docs/PHASE2_MANUAL_KNOWLEDGE.md) |
+| 怎样启动设备、追踪坐标、逐步点击和验证？ | `integration/`、`agent/`、`execution/`、外部 ROS 工作空间 | [Phase 3 · 现场运行与闭环](docs/PHASE3_KNOWLEDGE_PERCEPTION.md) |
 
-```env
-QWEN_VL_API_KEY=
-QWEN_VL_BASE_URL=
-QWEN_VL_MODEL=
-QWEN_VL_COORDINATE_MODE=normalized_1000
-```
-
-`auto` 兼容当前 Qwen 服务常见的 0～1000 bbox 坐标；供应商明确返回原图像素时可设置为 `pixel`。
-
-## 视觉知识配置
-
-设备相关的别名、中文标签、组件布局、状态规则、界面状态提示和操作 prompt 位于：
-
-```text
-data/knowledge/DHO804/visual_knowledge.yaml
-```
-
-新增组件或调整视觉 prompt 优先修改这个 YAML。`perception/target_knowledge.py` 和 `knowledge/visual_knowledge.py` 负责加载配置。
-
-## 目录
-
-```text
-agent/       LLM 和 Phase 3 闭环编排
-execution/   点击准备、能力边界、状态验证
-knowledge/   说明书知识记录、检索和视觉知识加载
-models/      Observation、OperationPlan、视觉数据模型
-perception/  Qwen3-VL、目标描述、单步观察、坐标转换
-planning/    OperationPlanner
-scripts/        现场启动、知识检索、计划和视觉测试命令
-scripts/manual/ 说明书解析、清洗、分块、知识提取和来源补全
-integration/ 外部 ROS2 视觉帧只读桥接
-data/        PDF、解析结果、知识记录和视觉配置
-docs/        Phase 1、Phase 2、Phase 3 文档
-tests/       当前 Phase 3 自动测试
-```
-
-说明书处理流程见 [docs/PHASE2_MANUAL_KNOWLEDGE.md](docs/PHASE2_MANUAL_KNOWLEDGE.md)，Phase 3 总结见 [docs/PHASE3_KNOWLEDGE_PERCEPTION.md](docs/PHASE3_KNOWLEDGE_PERCEPTION.md)。
-
-## 验证
-
-```bash
-python3 -m pytest -q tests/test_knowledge_retrieval.py tests/test_phase3_operation.py
-python3 -m compileall -q agent execution knowledge models perception planning tools scripts
-```
+数据结构在 `models/`，可调用工具封装在 `tools/`。原始需求见 [new.md](new.md)；历史组会材料按日期保存在 `presentation_materials/`。

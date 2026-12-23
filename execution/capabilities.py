@@ -1,22 +1,12 @@
-"""Capability boundary for the current touch-pen robot.
-
-The adapter can click screen controls and physical buttons.  It cannot rotate
-knobs or connect/disconnect cables.  Unsupported skills remain explicit so a
-future robot can replace this policy without changing planning code.
-"""
-from __future__ import annotations
-
+"""Actual executor contracts. Device operation methods belong to manual evidence."""
 from dataclasses import dataclass
-import re
-
 from models.errors import AgentError
-
 
 MANUAL_COMPLETION_MESSAGE = "当前机械臂暂不具备该功能，请手动完成后再继续。"
 
 
 class UnsupportedCapabilityError(AgentError):
-    """Raised when a planned action needs hardware that is not connected."""
+    pass
 
 
 @dataclass(frozen=True)
@@ -26,36 +16,34 @@ class CapabilityNotice:
     capability: str = ""
 
 
-_ROTATION = re.compile(r"旋钮|转动|旋转|顺时针|逆时针|调节档位|调节时基|调节偏移|垂直档位|垂直偏移|vertical\s*(?:scale|position)", re.I)
-_CONNECT = re.compile(r"插入|插上|拔出|拔掉|接入|接线|连接探头|连接电缆|插头|鳄鱼夹")
+def available_tools():
+    return [
+        {"action": "click", "surface": "screen", "available": True,
+         "description": "触控笔点击一个当前可见目标，等待运动反馈，再观察操作效果。"},
+        {"action": "select", "surface": "screen", "available": True,
+         "description": "通用下拉选择：核对当前值；必要时展开、定位指定选项、选择，再核对收起后的值。"},
+        {"action": "observe", "surface": "screen/physical", "available": True,
+         "description": "读取可见控件或结果的值、单位、信源及状态；可与操作步骤组合。"},
+        {"action": "rotate", "surface": "physical", "available": False,
+         "description": "夹爪旋钮接口预留；机械结构与旋转执行器尚未完成，不可调用。"},
+    ]
 
 
-def capability_for_request(text: str) -> CapabilityNotice:
-    """Return a user-facing notice for unsupported physical operations."""
-    text = str(text or "")
-    screen_method = re.search(r"触摸屏|屏幕|菜单|点击|touch\s*screen|menu", text, flags=re.I)
-    read_only = re.search(r"查看|观察|读取|查询|识别|状态|位置", text, flags=re.I)
-    if _ROTATION.search(text) and not screen_method and not read_only:
-        return CapabilityNotice(False, MANUAL_COMPLETION_MESSAGE, "knob_rotation")
-    if _CONNECT.search(text):
-        return CapabilityNotice(False, MANUAL_COMPLETION_MESSAGE, "cable_connection")
+def capability_for_request(text):
+    # Compatibility API: wording alone cannot rule out a supported alternative.
     return CapabilityNotice(True)
 
 
-def ensure_action_supported(action: str, target: str = "") -> None:
-    text = f"{action} {target}"
-    notice = capability_for_request(text)
-    if not notice.supported:
-        raise UnsupportedCapabilityError(notice.message)
-    if str(action).casefold() not in {"click", "点击", "press", "按下"}:
-        raise UnsupportedCapabilityError(MANUAL_COMPLETION_MESSAGE)
+def ensure_action_supported(action, target="", *, surface="screen"):
+    if action == "observe":
+        return
+    if action in {"click", "点击", "press", "按下", "select"} and surface == "screen":
+        return
+    raise UnsupportedCapabilityError(f"动作 {action}（{surface}）未接入。{MANUAL_COMPLETION_MESSAGE}")
 
 
 class ManualCompletionSkill:
-    """Placeholder skill for future knob/cable robot adapters."""
-
     name = "manual_completion"
 
-    def run(self, *_, **__) -> str:
+    def run(self, *_, **__):
         return MANUAL_COMPLETION_MESSAGE
-

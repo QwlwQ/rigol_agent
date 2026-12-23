@@ -1,0 +1,244 @@
+{
+  "experiment_id": "20261209_175619_fixed_b",
+  "sha256": {
+    "rgb_screen.png": "2ed6041c15e23c1056f51924034e4135e2595a8d285c147aae2269bbe635a150",
+    "rgbd_screen.png": "54b69b87ba90f8e3ada400eb571ad9c9efa95ad42ba30b98131985434c90bccd"
+  },
+  "provenance": "修复裁切后重新采集。当前对话模型逐图目视估读并放大核对同名特征，未经操作者复核。18 点全部用于验证冻结 XML，未拟合。",
+  "points": [
+    {
+      "point_id": "P1",
+      "industrial": [
+        1209,
+        45
+      ],
+      "d435": [
+        1211,
+        24
+      ],
+      "description": "Measure触屏图标矩形中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P2",
+      "industrial": [
+        182,
+        46
+      ],
+      "d435": [
+        201,
+        27
+      ],
+      "description": "AUTO文字中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P3",
+      "industrial": [
+        690,
+        45
+      ],
+      "d435": [
+        697,
+        31
+      ],
+      "description": "D圆章中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P4",
+      "industrial": [
+        847,
+        44
+      ],
+      "d435": [
+        850,
+        30
+      ],
+      "description": "T圆章中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P5",
+      "industrial": [
+        1264,
+        56
+      ],
+      "d435": [
+        1266,
+        33
+      ],
+      "description": "右上翻页箭头尖端",
+      "role": "validation"
+    },
+    {
+      "point_id": "P6",
+      "industrial": [
+        639,
+        179
+      ],
+      "d435": [
+        649,
+        174
+      ],
+      "description": "中央橙色触发标记下尖端",
+      "role": "validation"
+    },
+    {
+      "point_id": "P7",
+      "industrial": [
+        46,
+        406
+      ],
+      "d435": [
+        64,
+        395
+      ],
+      "description": "左侧黄线标记右尖端",
+      "role": "validation"
+    },
+    {
+      "point_id": "P8",
+      "industrial": [
+        639,
+        410
+      ],
+      "d435": [
+        646,
+        401
+      ],
+      "description": "中央竖线与黄线交点",
+      "role": "validation"
+    },
+    {
+      "point_id": "P9",
+      "industrial": [
+        1233,
+        413
+      ],
+      "d435": [
+        1222,
+        405
+      ],
+      "description": "右侧橙色标记左尖端",
+      "role": "validation"
+    },
+    {
+      "point_id": "P10",
+      "industrial": [
+        1230,
+        276
+      ],
+      "d435": [
+        1225,
+        264
+      ],
+      "description": "右侧100mV文字中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P11",
+      "industrial": [
+        1226,
+        555
+      ],
+      "d435": [
+        1220,
+        552
+      ],
+      "description": "右侧负100mV文字中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P12",
+      "industrial": [
+        49,
+        749
+      ],
+      "d435": [
+        64,
+        749
+      ],
+      "description": "左下齿轮中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P13",
+      "industrial": [
+        128,
+        736
+      ],
+      "d435": [
+        146,
+        734
+      ],
+      "description": "CH1编号中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P14",
+      "industrial": [
+        271,
+        740
+      ],
+      "d435": [
+        288,
+        735
+      ],
+      "description": "CH2编号中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P15",
+      "industrial": [
+        417,
+        743
+      ],
+      "d435": [
+        432,
+        734
+      ],
+      "description": "CH3编号中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P16",
+      "industrial": [
+        566,
+        745
+      ],
+      "d435": [
+        575,
+        735
+      ],
+      "description": "CH4编号中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P17",
+      "industrial": [
+        1001,
+        745
+      ],
+      "d435": [
+        994,
+        739
+      ],
+      "description": "M文字中心",
+      "role": "validation"
+    },
+    {
+      "point_id": "P18",
+      "industrial": [
+        1205,
+        757
+      ],
+      "d435": [
+        1197,
+        755
+      ],
+      "description": "底部返回箭头中心",
+      "role": "validation"
+    }
+  ]
+}

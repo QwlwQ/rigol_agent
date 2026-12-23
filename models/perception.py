@@ -1,3 +1,4 @@
+from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 class VisionModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -17,8 +18,17 @@ class BoundingBox(VisionModel):
         return self
 class VisionCandidate(VisionModel):
     target: str = Field(min_length=1); bbox: BoundingBox; confidence: float = Field(ge=0, le=1); evidence: list[str] = Field(default_factory=list); observed_state: str | None = None
+    displayed_value: str | None = None
+    enabled: bool | None = None
+    selected: bool | None = None
+    focused: bool | None = None
+    expanded: bool | None = None
+    visible: bool | None = None
+    unit: str | None = None
+    source: str | None = None
 class LocateResult(VisionModel):
-    found: bool; target: str = Field(min_length=1); image_size: tuple[int, int] = (Field(ge=1), Field(ge=1)); candidates: list[VisionCandidate] = Field(default_factory=list); reason: str | None = None
+    diagnostics: dict = Field(default_factory=dict)
+    found: bool; target: str = Field(min_length=1); image_size: tuple[Annotated[int, Field(ge=1)], Annotated[int, Field(ge=1)]]; candidates: list[VisionCandidate] = Field(default_factory=list); reason: str | None = None
     @model_validator(mode="after")
     def validate_result(self):
         width,height=self.image_size

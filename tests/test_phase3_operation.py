@@ -1,3 +1,7 @@
+import json
+
+import pytest
+from models.errors import AgentError
 from knowledge.retrieval.knowledge_retriever import KnowledgeRetriever
 from models.operation import OperationPlan
 from models.operation import OperationStep, StateExpectation
@@ -13,18 +17,23 @@ from perception.component_locator import ComponentLocator
 from models.perception import LocateResult
 
 
+def _manual_ref(messages):
+    evidence = json.loads(messages[1]["content"])["manual_evidence"]
+    return next(row["id"] for row in evidence if row["record_type"] == "manual_text")
+
+
 def test_channel_activation_ends_on_verified_channel_and_preserves_explicit_page_goals():
     class Model:
         def plan_operation(self, _messages):
             return OperationPlan(goal="打开模拟通道3", operation="device_operation", steps=[
                 OperationStep(
                     step_id="1", target="CH3", action="click", instruction="开启 CH3",
-                    expected_changes=[
-                        StateExpectation(target="CH3", observed_state="on", screen_state="main_screen"),
-                        StateExpectation(target="screen", screen_state="main_screen"),
-                    ],
-                )
-            ])
+                    knowledge_record_ids=[_manual_ref(_messages)],
+                    expected_changes=[StateExpectation(target="CH3", observed_state="on")] + (
+                        [StateExpectation(target="screen", screen_state="main_screen")]
+                        if "返回主界面" in json.loads(_messages[-1]["content"])["goal"] else []),
+                )],
+            )
 
     class Observer:
         states = iter([("main_screen", "off"), ("measurement_vertical", "on")])
@@ -53,10 +62,10 @@ def test_channel_card_description_matches_draft_but_menu_stays_separate():
         def plan_operation(self, _messages):
             return OperationPlan(goal="打开模拟通道3", operation="device_operation", steps=[
                 OperationStep(step_id="1", target="CH3 通道卡片（屏幕底部通道栏）", action="click",
-                              instruction="开启 CH3", expected_changes=[
+                              instruction="开启 CH3", knowledge_record_ids=[_manual_ref(_messages)], expected_changes=[
                                   StateExpectation(target="CH3 通道卡片", observed_state="on")]),
                 OperationStep(step_id="2", target="CH3 垂直菜单", action="click",
-                              instruction="打开菜单", expected_changes=[
+                              instruction="打开菜单", knowledge_record_ids=[_manual_ref(_messages)], expected_changes=[
                                   StateExpectation(target="screen", screen_state="channel_vertical_menu")]),
             ])
 
@@ -88,6 +97,30 @@ def test_invalid_model_plan_gets_one_schema_repair():
     assert "steps" in requests[1]["messages"][-1]["content"][0]["text"]
 
 
+@pytest.mark.parametrize("error,reason", [
+    (httpx.ReadTimeout, "等待服务端响应数据超时"),
+    (httpx.ConnectError, "建立连接失败或超时"),
+])
+def test_planner_reports_transport_failure_and_retry(error, reason, monkeypatch):
+    from agent.llm import LLMClient
+
+    def fail(request):
+        raise error("test failure", request=request)
+
+    monkeypatch.setattr("agent.llm.time.sleep", lambda _: None)
+    progress = []
+    client = LLMClient(model="test", api_key="test", base_url="https://test.invalid",
+                       transport=httpx.MockTransport(fail), retries=1, progress=progress.append)
+    try:
+        with pytest.raises(AgentError, match=reason) as failure:
+            client.plan_operation([{"role": "user", "content": "测试"}])
+        assert "请求 2/2" in str(failure.value)
+        assert error.__name__ in str(failure.value)
+        assert any(reason in line and "即将重试" in line for line in progress)
+    finally:
+        client.close()
+
+
 def test_operation_planner_sends_retrieved_knowledge_to_llm():
     class FakeLLM:
         model = "deepseek-test"
@@ -102,8 +135,9 @@ def test_operation_planner_sends_retrieved_knowledge_to_llm():
     llm = FakeLLM()
     OperationPlanner(llm=llm).plan("测量 CH2 的峰峰值", use_llm=True)
     payload = llm.messages[-1]["content"]
-    assert "select_measurement_parameters" in payload
-    assert "peak_to_peak" in payload
+    evidence = json.loads(payload)["manual_evidence"]
+    assert any(item["id"].endswith(":peak_to_peak") for item in evidence)
+    assert any(item["record_type"] == "manual_text" and item["source_pages"] for item in evidence)
 
 
 def test_observer_can_use_targets_from_final_operation_plan():
@@ -112,7 +146,7 @@ def test_observer_can_use_targets_from_final_operation_plan():
     assert [item.target for item in selected.targets] == ["CH3", "Source", "Frequency"]
 
 
-def test_operation_planner_preserves_explicit_channel_when_llm_omits_it():
+def test_operation_planner_rejects_plan_missing_explicit_channel():
     class FakeLLM:
         def plan_operation(self, _messages):
             return OperationPlan(
@@ -120,32 +154,31 @@ def test_operation_planner_preserves_explicit_channel_when_llm_omits_it():
                 operation="measurement",
                 steps=[OperationStep(
                     step_id="step-1", target="Measure", action="click",
-                    instruction="打开测量面板",
+                    instruction="打开测量面板", knowledge_record_ids=[_manual_ref(_messages)],
                 )],
             )
 
-    plan = OperationPlanner(llm=FakeLLM()).plan("测量通道3的周期", use_llm=True)
-    assert plan.steps[0].target == "CH3"
+    with pytest.raises(AgentError, match="缺少用户指定的 CH3"):
+        OperationPlanner(llm=FakeLLM()).plan("测量通道3的周期", use_llm=True)
 
 
-def test_non_observation_replan_restores_click_action_when_llm_returns_observe():
+def test_activation_plan_cannot_replace_requested_actions_with_observe():
     class FakeLLM:
         def plan_operation(self, _messages):
             return OperationPlan(
                 goal="打开模拟通道 CH1 到 CH4",
                 operation="device_operation",
                 steps=[OperationStep(
-                    step_id="step-1", target="CH3", action="observe",
-                    instruction="观察 CH3 状态",
-                )],
+                    step_id=f"step-{i}", target=f"CH{i}", action="observe",
+                    instruction=f"观察 CH{i} 状态",
+                ) for i in range(1, 5)],
             )
 
-    plan = OperationPlanner(llm=FakeLLM()).plan("打开模拟通道 CH1 到 CH4", use_llm=True)
-    assert plan.operation == "device_operation"
-    assert all(step.action == "click" for step in plan.steps)
+    with pytest.raises(AgentError, match="只返回了观察步骤"):
+        OperationPlanner(llm=FakeLLM()).plan("打开模拟通道 CH1 到 CH4", use_llm=True)
 
 
-def test_llm_plan_discards_natural_language_screen_state_values():
+def test_llm_plan_rejects_unobservable_screen_state_values():
     class FakeLLM:
         def plan_operation(self, _messages):
             return OperationPlan(
@@ -155,7 +188,7 @@ def test_llm_plan_discards_natural_language_screen_state_values():
                     step_id="step-1",
                     target="CH3",
                     action="click",
-                    instruction="点击 CH3",
+                    instruction="点击 CH3", knowledge_record_ids=[_manual_ref(_messages)],
                     preconditions=[StateExpectation(
                         target="CH3",
                         observed_state="off",
@@ -169,12 +202,11 @@ def test_llm_plan_discards_natural_language_screen_state_values():
                 )],
             )
 
-    plan = OperationPlanner(llm=FakeLLM()).plan("打开通道3", use_llm=True)
-    assert plan.steps[0].expected_changes[0].screen_state is None
-    assert plan.steps[0].preconditions[0].screen_state is None
+    with pytest.raises(AgentError, match="无法识别"):
+        OperationPlanner(llm=FakeLLM()).plan("打开通道3", use_llm=True)
 
 
-def test_replan_resumes_after_last_verified_step_without_reobserving_it():
+def test_replan_rechecks_current_state_without_reclicking_completed_goal():
     steps = [
         OperationStep(
             step_id=str(number),
@@ -235,30 +267,29 @@ def test_replan_resumes_after_last_verified_step_without_reobserving_it():
     )
     assert result.status == "success"
     assert result.replans == 1
-    assert observer.target_order.count("CH1") == 2
+    assert observer.target_order.count("CH1") == 3
     assert observer.target_order[-4:] == ["CH2", "CH2", "CH3", "CH3"]
 
 
 def test_llm_planner_does_not_replace_manual_hardware_boundary():
     class FakeLLM:
         def plan_operation(self, _messages):
-            raise AssertionError("manual hardware tasks must not call the text planner")
+            import json
+            payload = json.loads(_messages[1]["content"])
+            assert next(t for t in payload["available_tools"] if t["action"] == "rotate")["available"] is False
+            return OperationPlan(goal=payload["goal"], operation="device_operation", requires_manual_completion=True,
+                                 steps=[OperationStep(step_id="manual", target="旋钮", action="manual", instruction="夹爪尚未接入")])
 
     plan = OperationPlanner(llm=FakeLLM()).plan("旋转水平 SCALE 旋钮", use_llm=True)
     assert plan.requires_manual_completion is True
 
 
-def test_operation_plan_contains_stateful_click_steps():
+def test_local_draft_does_not_enable_a_mentioned_measurement_source():
     plan = OperationPlanner().plan("测量 CH2 的峰峰值", use_llm=False)
     assert isinstance(plan, OperationPlan)
     assert [step.target for step in plan.steps] == ["CH2", "Measure", "Vertical", "Peak-to-Peak"]
-    assert plan.steps[0].condition == "observed_state == off"
-    assert plan.steps[0].expected_changes[0].observed_state == "on"
-    assert plan.steps[1].expected_changes[0].screen_state == "measurement_panel"
-    assert {item.id for item in plan.knowledge} >= {"select_measurement_parameters", "peak_to_peak"}
-    measure_step = plan.steps[1]
-    assert measure_step.preconditions[0].screen_state == "main_screen"
-    assert measure_step.condition == "screen_state != measurement_panel"
+    assert all(step.action == "observe" for step in plan.steps)
+    assert any(item.id.endswith(":peak_to_peak") for item in plan.knowledge)
 
 
 def test_amplitude_is_a_distinct_vertical_measurement_target():
@@ -277,14 +308,13 @@ def test_channel_range_expands_to_four_ordered_channel_steps():
 
     plan = OperationPlanner().plan("先后打开模拟通道 CH1 到 CH4", use_llm=False)
     assert [step.target for step in plan.steps] == ["CH1", "CH2", "CH3", "CH4"]
-    assert [item.target for item in plan.steps[3].preconditions] == ["CH4", "CH1", "CH2", "CH3"]
+    assert all(s.action == "observe" for s in plan.steps)
 
 
-def test_unsupported_physical_operation_becomes_manual_step():
+def test_local_preview_never_generates_physical_steps():
     plan = OperationPlanner().plan("旋转水平 SCALE 旋钮", use_llm=False)
-    assert plan.requires_manual_completion is True
-    assert plan.steps[0].action == "manual"
-    assert "手动完成" in plan.steps[0].instruction
+    assert plan.operation == "observation"
+    assert all(step.action == "observe" for step in plan.steps)
 
 
 def test_vertical_controls_are_not_mapped_to_measurement_vertical():
@@ -292,30 +322,29 @@ def test_vertical_controls_are_not_mapped_to_measurement_vertical():
     assert [item.target for item in observation.targets] == ["CH1", "VerticalScale", "VerticalPosition"]
 
 
-def test_ambiguous_vertical_control_request_requires_method_confirmation():
+def test_local_preview_does_not_inject_a_method_confirmation_template():
     plan = OperationPlanner().plan("设置通道1的垂直档位还有偏移", use_llm=False)
-    assert plan.clarification_required is True
-    assert plan.steps[0].action == "manual"
-    assert "前面板旋钮" in plan.clarification_question
+    assert plan.clarification_required is False
+    assert all(step.action == "observe" for step in plan.steps)
 
 
-def test_touchscreen_vertical_settings_open_channel_menu_before_controls():
+def test_local_preview_includes_vertical_controls_without_actuating_channel():
     plan = OperationPlanner().plan(
         "设置通道1的垂直档位还有偏移，通过触摸屏菜单设置",
         use_llm=False,
     )
     assert [step.target for step in plan.steps] == [
-        "CH1", "CH1", "VerticalScaleControl", "VerticalPositionControl",
+        "CH1", "VerticalScaleControl", "VerticalPositionControl",
     ]
-    assert plan.steps[1].expected_changes[0].screen_state == "channel_vertical_menu"
-    assert plan.steps[2].preconditions[0].screen_state == "channel_vertical_menu"
+    assert all(s.action == "observe" for s in plan.steps)
 
 
 def test_operation_summaries_are_compact():
     summaries = KnowledgeRetriever().operation_summaries("测量 CH2 的峰峰值", limit=5)
     assert len(summaries) <= 5
     assert all(not item.source_pages or isinstance(item.source_pages[0], int) for item in summaries)
-    assert all(len(item.description) <= 320 for item in summaries)
+    assert all(len(item.description) <= 380 for item in summaries)
+    assert all("page_context_images" not in item.data for item in summaries)
 
 
 def test_phase3_loop_skips_already_satisfied_conditional_click():
@@ -385,6 +414,7 @@ def test_vision_cancel_must_follow_matching_point_ack():
 
     executor = Ros2ClickExecutor.__new__(Ros2ClickExecutor)
     executor._point_ack = "[Vision Srv] 已定位屏幕坐标:(464,745),"
+    executor.progress = None
     executor._vision_acknowledged = False
     executor._vision_error = None
     cancel = "[Vision Srv] 屏幕深度平面异常，本次动作已取消：Screen normal exceeds the 45 degree tilt limit."
@@ -394,6 +424,76 @@ def test_vision_cancel_must_follow_matching_point_ack():
     for note in (executor._point_ack + " 等待机械臂移动到指定位置", cancel):
         executor._info_callback(SimpleNamespace(data=note))
     assert executor._vision_error == cancel
+
+
+@pytest.mark.parametrize("cause", ["屏幕深度平面异常", "目标深度无效", "RGBD屏幕图像无效"])
+def test_click_executor_surfaces_depth_rejection_without_resending(cause):
+    from types import SimpleNamespace
+    from execution.ros2_click_executor import Ros2ClickExecutor
+
+    executor = Ros2ClickExecutor.__new__(Ros2ClickExecutor)
+    sent = []
+    cancel = f"[Vision Srv] {cause}，本次动作已取消"
+    messages = iter(["[Vision Srv] 已定位屏幕坐标:(12,34), 等待机械臂移动到指定位置", cancel])
+    executor._ClickTask = lambda: SimpleNamespace(pt=SimpleNamespace())
+    executor._click_topic = executor._CLICK_TOPIC
+    executor._status_topic = "/vision_srv/movement_status"
+    executor._publisher = SimpleNamespace(publish=sent.append, get_subscription_count=lambda: 1)
+    receiver = SimpleNamespace(node_name="command_receiver", topic_type="vision_test_msgs/msg/ClickTask")
+    executor._node = SimpleNamespace(count_publishers=lambda _: 1, get_subscriptions_info_by_topic=lambda _: [receiver])
+    executor._rclpy = SimpleNamespace(
+        spin_once=lambda *args, **kwargs: executor._info_callback(SimpleNamespace(data=next(messages)))
+    )
+    executor.timeout = 45
+    executor.progress = None
+    executor.heartbeat_interval = 5
+    with pytest.raises(RuntimeError, match=cause):
+        executor({"point": {"x": 12, "y": 34}})
+    assert [(msg.pt.x, msg.pt.y) for msg in sent] == [(12, 34)]
+
+
+def test_first_click_waits_for_vision_and_ignores_unrelated_motion_feedback():
+    from types import SimpleNamespace
+    from execution.ros2_click_executor import Ros2ClickExecutor
+
+    executor = Ros2ClickExecutor.__new__(Ros2ClickExecutor)
+    executor._click_topic = executor._CLICK_TOPIC
+    executor._status_topic = "/vision_srv/movement_status"
+    executor._ClickTask = lambda: SimpleNamespace(pt=SimpleNamespace())
+    executor.progress, executor.timeout, executor.heartbeat_interval = None, 1, 5
+    sent, polls = [], []
+    def endpoints(_topic):
+        name = "command_receiver" if len(polls) >= 2 else "topic_monitor"
+        return [SimpleNamespace(node_name=name, topic_type="vision_test_msgs/msg/ClickTask")]
+    executor._node = SimpleNamespace(count_publishers=lambda _: 1, get_subscriptions_info_by_topic=endpoints)
+    executor._publisher = SimpleNamespace(get_subscription_count=lambda: int(bool(polls)),
+                                         publish=lambda msg: sent.append((len(polls), msg.pt.x, msg.pt.y)))
+    def spin(*args, **kwargs):
+        polls.append(1)
+        if len(polls) == 3:
+            executor._status_callback(SimpleNamespace(data=1))
+        elif len(polls) == 4:
+            executor._info_callback(SimpleNamespace(data="[Vision Srv] 已定位屏幕坐标:(639,126), 等待"))
+        elif len(polls) == 5:
+            executor._status_callback(SimpleNamespace(data=1))
+    executor._rclpy = SimpleNamespace(spin_once=spin)
+    executor({"point": {"x": 638.55, "y": 125.55}})
+    assert sent == [(2, 639, 126)] and len(polls) == 5
+
+
+def test_missing_motion_publisher_never_sends_click():
+    from types import SimpleNamespace
+    from execution.ros2_click_executor import Ros2ClickExecutor
+
+    executor = Ros2ClickExecutor.__new__(Ros2ClickExecutor)
+    executor._click_topic, executor._status_topic = "/test/click", "/test/status"
+    executor._ClickTask = lambda: SimpleNamespace(pt=SimpleNamespace())
+    executor._node = SimpleNamespace(count_publishers=lambda topic: int(topic != "/test/status"))
+    executor._publisher = SimpleNamespace(get_subscription_count=lambda: 1,
+                                         publish=lambda msg: pytest.fail("无反馈链路不应下发"))
+    executor.timeout = 0
+    with pytest.raises(TimeoutError, match="未发送点击.*终端 5.*status"):
+        executor({"point": {"x": 639, "y": 126}})
 
 
 def test_qwen_common_1000_bbox_is_mapped_to_original_pixels(tmp_path, monkeypatch):
@@ -415,7 +515,7 @@ def test_qwen_common_1000_bbox_is_mapped_to_original_pixels(tmp_path, monkeypatc
     assert round(box.x_max, 1) == 941.7
 
 
-def test_qwen_does_not_accept_dark_card_as_channel_off(tmp_path):
+def test_qwen_preserves_model_evidence_without_keyword_state_overrides(tmp_path):
     image = tmp_path / "screen.jpg"
     Image.new("RGB", (1290, 810)).save(image)
 
@@ -435,8 +535,9 @@ def test_qwen_does_not_accept_dark_card_as_channel_off(tmp_path):
     )
     result = client.locate(image, "CH2")
     client.close()
-    assert result.candidates[0].observed_state == "unknown"
-    assert "系统校验" in result.candidates[0].evidence[-1]
+    assert result.candidates[0].observed_state == "off"
+    assert "系统校验" not in result.candidates[0].evidence[-1]
+    assert result.diagnostics["model_response"]
 
 
 def test_qwen_measure_bbox_from_reported_1000_coordinates_maps_to_top_right(tmp_path, monkeypatch):
@@ -538,6 +639,20 @@ def test_channel_observation_prompt_includes_on_and_off_rules():
     assert "off 状态判定" in description
 
 
+def test_replanning_keeps_feedback_and_does_not_repeat_a_failed_model_call():
+    calls = []
+
+    class Planner:
+        def plan(self, goal, context=None, use_llm=True):
+            calls.append((goal, context))
+            raise TypeError("模型响应处理失败")
+
+    loop = Phase3Loop(Planner(), None)
+    with pytest.raises(TypeError, match="模型响应处理失败"):
+        loop.plan("打开 CH3", context="点击后仍为 off")
+    assert calls == [("打开 CH3", "点击后仍为 off")]
+
+
 def test_phase3_loop_replans_after_post_action_feedback():
     first_plan = OperationPlan(
         goal="打开 CH2", operation="device_operation", steps=[OperationStep(
@@ -576,7 +691,8 @@ def test_phase3_loop_replans_after_post_action_feedback():
     assert result.status == "success"
     assert result.replans == 1
     assert len(clicks) == 3
-    assert "执行结果" in contexts[1]
+    assert contexts[1]["execution_feedback"]["latest_observation"]
+    assert contexts[1]["execution_feedback"]["failure"]
 
 
 def test_phase3_loop_verifies_each_channel_before_advancing():
@@ -619,3 +735,217 @@ def test_phase3_loop_verifies_each_channel_before_advancing():
     assert len(clicks) == 4
     assert observer.target_order == ["CH1", "CH1", "CH2", "CH2", "CH3", "CH3", "CH4", "CH4"]
 
+
+
+def test_measure_locator_keeps_valid_box_without_a_fixed_toolbar_boundary(tmp_path):
+    frame = tmp_path / "screen.jpg"
+    Image.new("RGB", (1290, 810)).save(frame)
+    class Client:
+        def locate(self, path, target, *, state, context):
+            with Image.open(path) as image:
+                assert image.size == (1290, 810)
+                return LocateResult(target=target, image_size=image.size, found=True,
+                                    candidates=[dict(target="测量", bbox=[200, 400, 260, 450], confidence=.95)])
+    result = ComponentLocator(Client()).locate(frame, "测量")
+    assert result.candidates[0].target == "Measure"
+    assert result.candidates[0].bbox.x_min == 200
+
+
+def test_channel_menu_lookup_uses_target_description_without_recropping(tmp_path):
+    frame = tmp_path / "screen.jpg"
+    Image.new("RGB", (1290, 810)).save(frame)
+    class Client:
+        def locate(self, path, target, *, state, context):
+            with Image.open(path) as image:
+                assert image.size == (1290, 810)
+                assert "菜单" in context
+                return LocateResult(target=target, image_size=image.size, found=False,
+                                    candidates=[], reason="菜单内未见该按钮")
+    result = ComponentLocator(Client()).locate(frame, "垂直菜单测量入口")
+    assert not result.found and result.reason == "菜单内未见该按钮"
+
+
+def test_navigation_retries_three_confirmed_misses_without_treating_channel_on_as_menu_open():
+    step = OperationStep(step_id="1", target="CH3", action="click", instruction="打开通道垂直菜单",
+                         expected_changes=[StateExpectation(target="screen", screen_state="channel_vertical_menu")])
+    plan = OperationPlan(goal="打开通道垂直菜单", operation="device_operation", steps=[step])
+
+    class Planner:
+        def plan(self, goal, context=None):
+            return plan
+
+    class Observer:
+        def observe_step(self, image, step, **kwargs):
+            return Observation(image=image, screen_state="main_screen", image_size=(1290, 810), components=[
+                dict(target="CH3", observed_state="on", bbox=[380, 700, 540, 790], confidence=.95)])
+
+    clicks = []
+    result = Phase3Loop(Planner(), Observer(), max_replans=0).run(
+        plan.goal, initial_plan=plan, image_provider=lambda: "frame.jpg", click_executor=clicks.append,
+        target_size=(1290, 810))
+    assert len(clicks) == 3 and result.status == "failed"
+
+
+@pytest.mark.parametrize(("page", "canonical"), [("main_screen", "Measure"),
+                                                 ("channel_vertical_menu", "Measure")])
+def test_measure_alias_plan_dispatch_and_verify(page, canonical):
+    from models.operation import KnowledgeSummary
+
+    plan = OperationPlan(goal="进入测量菜单", operation="measurement", steps=[
+        OperationStep(step_id="1", target="测量", action="click", instruction="点击测量按钮",
+                      preconditions=[StateExpectation(target="screen", screen_state=page)],
+                      expected_changes=[StateExpectation(target="screen", screen_state="measurement_panel")],
+                      knowledge_record_ids=["ref"])], knowledge=[KnowledgeSummary(id="ref", record_type="manual_text")])
+    planner = OperationPlanner()
+    planner._validate_model_plan(plan, context=None)
+    assert plan.steps[0].target == canonical
+
+    class Observer:
+        pages = iter([page, "measurement_vertical"])
+        def observe_step(self, image, step, **kwargs):
+            return Observation(image=image, screen_state=next(self.pages), image_size=(1290, 810), components=[
+                dict(target=canonical, observed_state="unknown", bbox=[100, 30, 160, 80], confidence=.95)])
+
+    clicks = []
+    result = Phase3Loop(planner, Observer(), max_replans=0).run(plan.goal, initial_plan=plan,
+        image_provider=lambda: "frame.jpg", click_executor=clicks.append, target_size=(1290, 810))
+    assert result.status == "success" and len(clicks) == 1
+
+
+@pytest.mark.parametrize(("frames", "points", "status"), [
+    ([("off", "CH3", None, .95)], [], "success"),
+    ([("off", "CH1", None, .95), ("on", "CH1", "CH3", .95),
+      ("on", "CH1", "CH3", .95), ("off", "CH3", None, .95)], [15, 55], "success"),
+    ([("off", None, None, .95)], [], "needs_observation"),
+    # A false positive 'closed + CH3' after clicking the header is not a selection.
+    ([("off", "CH1", None, .95), ("off", "CH3", None, .95)], [15], "needs_observation"),
+    ([("on", "CH3", "CH3", .95), ("off", "CH3", None, .95)], [55], "success"),
+    ([("off", "CH3", None, .2)], [], "needs_observation"),
+    ([("on", "CH1", "CH2", .95)], [], "needs_observation"),
+    ([("on", "CH1", "CH3", .95), ("off", "CH1", None, .95)], [55], "needs_observation"),
+])
+def test_select_source_uses_fresh_value_and_scoped_option(frames, points, status):
+    from models.operation import KnowledgeSummary
+    step = OperationStep(step_id="select", action="select", target="信源", instruction="选择测量信源",
+                         expected_changes=[StateExpectation(target="信源", displayed_value="CH3")],
+                         knowledge_record_ids=["ref"])
+    plan = OperationPlan(goal="测量 CH3 的峰峰值", operation="measurement", steps=[step],
+                         knowledge=[KnowledgeSummary(id="ref", record_type="manual_text")])
+    planner = OperationPlanner()
+    planner._validate_model_plan(plan, context=None)
+
+    class Observer:
+        count = 0
+
+        def observe_step(self, image, step, **kw):
+            state, value, option, confidence = frames[min(self.count, len(frames) - 1)]
+            self.count += 1
+            components = [dict(target="MeasurementSource", observed_state=state, displayed_value=value,
+                               confidence=confidence, bbox=[10, 10, 20, 20]),
+                          dict(target="CH3", observed_state="on", displayed_value="CH3",
+                               confidence=.99, bbox=[70, 70, 90, 90])]
+            if option:
+                components.append(dict(target="MeasurementSourceOption:CH3", displayed_value=option,
+                                       confidence=.95, bbox=[50, 50, 60, 60]))
+            return Observation(image=image, screen_state="measurement_vertical", image_size=(100, 100),
+                               components=components)
+
+    clicks = []
+    result = Phase3Loop(planner, Observer()).run(plan.goal, initial_plan=plan, image_provider=lambda: "screen.jpg",
+                                                click_executor=clicks.append, target_size=(100, 100))
+    assert [click["point"]["x"] for click in clicks] == points
+    assert result.status == status and result.replans == 0
+
+
+def test_source_observer_requests_option_only_in_open_list(tmp_path):
+    image = tmp_path / "screen.jpg"
+    Image.new("RGB", (100, 100)).save(image)
+    calls = []
+
+    class Locator:
+        def locate(self, path, target, *, state, context):
+            calls.append(target)
+            if target == "MeasurementSource":
+                assert "CH3" not in context
+            return LocateResult(found=True, target=target, image_size=(100, 100), candidates=[
+                dict(target=target, observed_state="on", displayed_value="CH1" if len(calls) == 1 else "CH3",
+                     confidence=.95, bbox=[10, 10, 20, 20])])
+
+    step = OperationStep(step_id="select", target="MeasurementSource", action="select", instruction="选择 CH3",
+                         expected_changes=[StateExpectation(target="MeasurementSource", displayed_value="CH3")])
+    obs = KnowledgeDrivenObserver(Locator()).observe_step(image, step)
+    assert calls == ["MeasurementSource", "MeasurementSourceOption:CH3"]
+    assert [c.displayed_value for c in obs.components] == ["CH1", "CH3"]
+
+
+@pytest.mark.parametrize("frames,clicks_expected,status", [
+    (["main_screen", "main_screen", "main_screen", "measurement_vertical"], [15, 35], "success"),
+    (["main_screen", "main_screen", "measurement_vertical"], [15], "success"),
+    (["main_screen"] * 6, [15, 35, 55], "failed"),
+    (["main_screen"] * 5 + ["measurement_vertical"], [15, 35, 55], "success"),
+    (["main_screen", "unknown", "main_screen"], [15], "needs_observation"),
+])
+def test_navigation_relocalizes_up_to_three_times_after_confirmed_misses(frames, clicks_expected, status):
+    plan = OperationPlan(goal="打开通道3，并且测量峰峰值", operation="measurement", steps=[
+        OperationStep(step_id="1", target="CH3", action="click", instruction="开启通道",
+                      preconditions=[StateExpectation(target="CH3", observed_state="off")],
+                      expected_changes=[StateExpectation(target="CH3", observed_state="on")]),
+        OperationStep(step_id="2", target="Measure", action="click", instruction="打开测量面板",
+                      expected_changes=[StateExpectation(target="screen", screen_state="measurement_panel")])])
+
+    class Observer:
+        frame_index = 0
+
+        def observe_step(self, image, step, **kwargs):
+            if step.target == "CH3":
+                state, page, x = "on", "main_screen", 1
+            else:
+                page = frames[self.frame_index]
+                self.frame_index += 1
+                state, x = "unknown", self.frame_index * 10
+            return Observation(image=image, image_size=(100, 80), screen_state=page,
+                               metadata={"screen_evidence": {"confidence": .95}}, components=[
+                dict(target=step.target, bbox=[x, 1, x + 10, 11], observed_state=state, confidence=.95)])
+
+    clicks = []
+    result = Phase3Loop(None, Observer(), max_replans=0).run(plan.goal, initial_plan=plan, image_provider=lambda: "frame.jpg",
+                                              click_executor=clicks.append, target_size=(100, 80))
+    assert result.replans == 0 and result.status == status
+    assert [event["point"]["x"] for event in clicks] == clicks_expected
+
+
+@pytest.mark.parametrize("frames,status,click_count", [
+    (["none", "none", "none"], "needs_observation", 0),
+    (["selected_marker"] * 3, "needs_observation", 0),
+    (["lighter"], "success", 0),
+    (["normal", "normal", "normal", "lighter"], "success", 2),
+])
+def test_measurement_button_visibility_is_not_selection(frames, status, click_count):
+    from perception.vlm_client import _normalize_payload
+    from models.operation import KnowledgeSummary
+
+    page = StateExpectation(target="screen", screen_state="measurement_vertical")
+    step = OperationStep(step_id="3", target="幅度值", action="click", instruction="点击幅度值",
+                         knowledge_record_ids=["manual"], preconditions=[page],
+                         expected_changes=[StateExpectation(target="Amplitude", observed_state="on")])
+    plan = OperationPlan(goal="点击幅度值按钮", operation="measurement", steps=[step],
+                         knowledge=[KnowledgeSummary(id="manual", record_type="manual_text")])
+    planner = OperationPlanner()
+    planner._validate_model_plan(plan, context=None)
+    assert plan.steps[0].preconditions == [page]
+    indicators = iter(frames)
+
+    class Observer:
+        def observe_step(self, image, step, **kwargs):
+            indicator = next(indicators)
+            candidate = {"bbox": [10, 10, 50, 40], "observed_state": "unknown",
+                         "confidence": 0.95, "item_style": indicator, "focused": indicator == "selected_marker",
+                         "evidence": ["按钮可交互" if indicator == "none" else indicator]}
+            result = _normalize_payload({"candidates": [candidate]}, "Amplitude", 100, 80, measurement_item=True)
+            return Observation(image=image, image_size=(100, 80), screen_state="measurement_vertical",
+                               components=result["candidates"])
+
+    clicks = []
+    result = Phase3Loop(planner, Observer()).run(plan.goal, image_provider=lambda: "frame.jpg",
+                click_executor=clicks.append, target_size=(100, 80), initial_plan=plan)
+    assert (result.status, len(clicks)) == (status, click_count)

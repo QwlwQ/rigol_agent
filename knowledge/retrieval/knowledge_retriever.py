@@ -1,101 +1,116 @@
-"""Keyword retrieval over the extracted manual records.
+"""Shared manual RAG interface for planning, observation, tools and CLI."""
+import json
+import subprocess
+import sys
+import tempfile
+from functools import cached_property
+from pathlib import Path
 
-The repository deliberately stays file based for this phase.  This retriever
-adds Chinese text handling and a small knowledge-to-observation bridge so the
-vision prompt can be driven by retrieved records without inventing fixed
-workflows.
-"""
-from __future__ import annotations
-
-import re
-from typing import Any, Iterable
-
-from knowledge.manual_repository import ManualKnowledgeRepository
 from knowledge.schemas import KnowledgeRecord
+from models.errors import AgentError
 from models.operation import KnowledgeSummary
-from .observation_targets import ObservationPlan, ObservationTarget, build_observation_plan
+from .observation_targets import build_observation_plan
+
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_RECORDS = ROOT / "data/knowledge/DHO804/manual_extracted/knowledge_records.jsonl"
 
 
 class KnowledgeRetriever:
-    def __init__(self, repository=None):
-        self.repository = repository or ManualKnowledgeRepository()
+    def __init__(self, repository=None, *, records_path=None):
+        path = repository.path if repository is not None else records_path
+        self.records_path = Path(path or DEFAULT_RECORDS).resolve()
 
-    def search(self, query, *, record_type=None, chapter_id=None, limit=10):
-        return self.repository.search(query, record_type=record_type, chapter_id=chapter_id, limit=limit)
+    @cached_property
+    def local_index(self):
+        try:
+            from .rag import ManualRag, build_index
+        except ModuleNotFoundError as exc:
+            if exc.name.split(".")[0] not in {"jieba", "fastembed", "llama_index", "bm25s", "Stemmer"}:
+                raise
+            return None
+        if self.records_path == DEFAULT_RECORDS:
+            return ManualRag()
+        # A caller-supplied corpus has no matching manual pages. Keep its index isolated.
+        self._temporary_index = tempfile.TemporaryDirectory()
+        directory = Path(self._temporary_index.name)
+        chunks, index = directory / "chunks.jsonl", directory / "index"
+        chunks.touch()
+        build_index(self.records_path, chunks, index, offline=True)
+        return ManualRag(self.records_path, chunks, index)
 
-    def records(self, query, *, record_type=None, chapter_id=None, limit=10) -> list[KnowledgeRecord]:
-        return [KnowledgeRecord.model_validate(item) for item in self.search(query, record_type=record_type, chapter_id=chapter_id, limit=limit)]
+    def _query(self, query, *, limit, record_type, chapter_id, full):
+        if not query.strip() or limit < 1:
+            return []
+        if self.local_index is not None:
+            run = self.local_index.full_records if full else self.local_index.retrieve
+            return run(query, limit=limit, record_type=record_type, chapter_id=chapter_id)
+        rows = self._subprocess(query, limit=limit, record_type=record_type, chapter_id=chapter_id, full=full)
+        return rows if full else [KnowledgeSummary.model_validate(row) for row in rows]
 
-    def observation_plan(self, query: str, *, record_type: str | None = "operation", limit: int = 5) -> ObservationPlan:
-        records = self.records(query, record_type=record_type, limit=limit)
-        # An operation often refers to a parameter defined by a separate
-        # function record (for example ``峰峰值``).  Add only a few semantic
-        # neighbours so the VLM receives the definition and its provenance.
-        supplements: list[KnowledgeRecord] = []
-        for phrase in re.findall(r"CH\s*[1-4]|峰峰值|最大值|最小值|幅度值|频率|周期|延迟(?:\([^)]*\))?", query, re.I):
-            for record in self._semantic_matches(phrase, limit=2):
-                if record.id not in {item.id for item in records + supplements}:
-                    supplements.append(record)
-        records.extend(supplements[: max(0, limit)])
-        return build_observation_plan(query, records)
+    def retrieve_many(self, queries):
+        """Independent rankings, sharing one model load even from ROS Python."""
+        if self.local_index is not None or len(queries) < 2:
+            return [self.retrieve(query) for query in queries]
+        groups = self._subprocess(json.dumps(queries, ensure_ascii=False), batch=True)
+        return [[KnowledgeSummary.model_validate(row) for row in group] for group in groups]
 
-    def _semantic_matches(self, phrase: str, *, limit: int = 2) -> list[KnowledgeRecord]:
-        phrase = phrase.casefold()
-        priority = {"function": 0, "component": 1, "state": 2, "operation": 3, "workflow": 4, "parameter": 5}
-        matches = []
-        for raw in self.repository.all():
-            semantic = " ".join(str(raw.get(key, "")) for key in ("name", "description", "data")).casefold()
-            if phrase not in semantic:
-                continue
-            record = KnowledgeRecord.model_validate(raw)
-            exact_name = phrase in str(raw.get("name", "")).casefold()
-            matches.append((0 if exact_name else 1, priority.get(record.record_type, 9), -(record.confidence or 0), record))
-        matches.sort(key=lambda item: item[:3])
-        return [item[3] for item in matches[:limit]]
+    def _subprocess(self, query, *, limit=8, record_type=None, chapter_id=None, full=False, batch=False):
+        python = ROOT / ".venv/bin/python"
+        if not python.is_file() or Path(sys.prefix) == python.parents[1]:
+            raise AgentError("缺少 RAG 依赖，请运行 .venv/bin/python -m pip install -e '.[rag]'")
+        # ROS system Python can delegate retrieval to the project environment.
+        cmd = [str(python), str(ROOT / "scripts/search_knowledge.py"), "--limit", str(limit)]
+        if record_type:
+            cmd.extend(["--type", record_type])
+        if chapter_id:
+            cmd.extend(["--chapter", chapter_id])
+        if self.records_path != DEFAULT_RECORDS:
+            cmd.extend(["--records", str(self.records_path)])
+        if full:
+            cmd.append("--full")
+        if batch:
+            cmd.append("--batch")
+        try:
+            result = subprocess.run([*cmd, "--", query], capture_output=True, text=True, timeout=90)
+        except subprocess.TimeoutExpired as exc:
+            raise AgentError("本地手册检索超时") from exc
+        if result.returncode:
+            raise AgentError("本地手册检索失败：" + result.stderr.strip()[-600:])
+        return json.loads(result.stdout)
 
-    def required_observations(self, query: str, *, record_type: str | None = "operation", limit: int = 5) -> list[ObservationTarget]:
-        return self.observation_plan(query, record_type=record_type, limit=limit).targets
+    def retrieve(self, query, *, limit=8, record_type=None, chapter_id=None):
+        return self._query(query, limit=limit, record_type=record_type, chapter_id=chapter_id, full=False)
 
-    def operation_summaries(self, query: str, *, limit: int = 5) -> list[KnowledgeSummary]:
-        """Return compact evidence for an LLM prompt, without page payloads."""
-        plan = self.observation_plan(query, record_type="operation", limit=limit)
-        operations = [record for record in plan.records if record.record_type == "operation"]
-        supplements = [record for record in plan.records if record.record_type != "operation"]
-        query_text = query.casefold()
-        if re.search(r"打开|开启|启用|turn\s+on|enable", query_text):
-            focused = [record for record in operations if re.search(r"打开|开启|启用|turn\s+on|enable", record.name, re.I)]
-            if focused:
-                operations = focused
-                supplements = [record for record in supplements if re.search(r"打开|开启|启用|turn\s+on|enable", record.name, re.I)]
-        elif re.search(r"关闭|停用|禁用|turn\s+off|disable", query_text):
-            focused = [record for record in operations if re.search(r"关闭|停用|禁用|turn\s+off|disable", record.name, re.I)]
-            if focused:
-                operations = focused
-                supplements = [record for record in supplements if re.search(r"关闭|停用|禁用|turn\s+off|disable", record.name, re.I)]
-        # Keep the operation path, then include the most relevant function or
-        # parameter definition instead of unrelated source/channel matches.
-        supplements.sort(key=lambda record: (
-            0 if any(term in f"{record.id} {record.name} {record.description} {record.data}".casefold() for term in re.findall(r"峰峰值|频率|周期|延迟|相位|最大值|最小值|幅度值", query_text)) else 1,
-            -(record.confidence or 0),
-        ))
-        selected = (operations[: max(1, limit - 2)] + supplements[:2])[:limit]
-        return [KnowledgeSummary(
-            id=record.id,
-            record_type=record.record_type,
-            name=record.name,
-            description=record.description[:320],
-            data=self._compact_data(record.data),
-            source_pages=record.source_pages or record.pages,
-            confidence=record.confidence,
-        ) for record in selected]
+    def search(self, query, *, limit=8, record_type=None, chapter_id=None):
+        """Original JSONL payload of each RAG hit, alongside its unambiguous evidence ID."""
+        return self._query(query, limit=limit, record_type=record_type, chapter_id=chapter_id, full=True)
 
     @staticmethod
-    def _compact_data(data: dict) -> dict:
-        """Keep useful operation parameters while dropping source-heavy blobs."""
-        result = {}
-        for key, value in (data or {}).items():
-            if key.casefold() in {"source", "source_text", "source_tables", "source_images", "page_context_images"}:
-                continue
-            text = str(value)
-            result[key] = value if len(text) <= 280 else text[:277] + "..."
-        return result
+    def _observation_record(item):
+        return KnowledgeRecord(
+            **item.model_dump(), chapter_id=item.data.get("chapter_id"),
+            chapter_title=item.data.get("chapter") or "", source_refs=item.data.get("source_refs", []),
+            source_text=item.data.get("excerpts", []), pages=item.source_pages,
+        )
+
+    @classmethod
+    def observation_from_evidence(cls, query, evidence):
+        return build_observation_plan(query, [cls._observation_record(item) for item in evidence])
+
+    def observation_plan(self, query, **options):
+        return self.observation_from_evidence(query, self.retrieve(query, **options))
+
+    def records(self, query, **options):
+        records = []
+        for raw in self.search(query, **options):
+            item = KnowledgeSummary.model_validate(raw.pop("matched_evidence"))
+            if item.record_type in {"manual_text", "manual_table"}:
+                records.append(self._observation_record(item))
+            else:
+                records.append(KnowledgeRecord.model_validate({**raw, "id": item.id}))
+        return records
+
+    def required_observations(self, query, **options):
+        return self.observation_plan(query, **options).targets
+
+    operation_summaries = retrieve

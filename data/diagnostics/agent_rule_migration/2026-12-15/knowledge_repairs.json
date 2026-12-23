@@ -1,0 +1,1309 @@
+[
+  {
+    "file": "data/knowledge/DHO804/manual_extracted/knowledge_records.jsonl",
+    "id": "math_source_selection",
+    "before": {
+      "record_type": "parameter",
+      "id": "math_source_selection",
+      "name": "数学运算信源选择",
+      "description": "点击“信源A”或“信源B”的下拉菜单，可分别选择信源为CH1、CH2、CH3、CH4。选择信源通道后，被选中的模拟通道自动切换至打开状态。",
+      "data": {
+        "source_slots": [
+          "信源A",
+          "信源B"
+        ],
+        "channel_options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ],
+        "effect": "被选中的模拟通道自动切换至打开状态"
+      },
+      "source_refs": [
+        "#/texts/2110",
+        "#/texts/2111"
+      ],
+      "pages": [
+        120
+      ],
+      "confidence": 0.97,
+      "verification_status": "llm_extracted",
+      "chapter_id": "chapter_09",
+      "chapter_title": "数学运算",
+      "source_elements": [
+        {
+          "source_ref": "#/texts/2110",
+          "type": "text",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 126.69292,
+              "t": 245.73996,
+              "r": 436.69292,
+              "b": 232.54995999999994,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "用于设置运算结果显示窗口的垂直偏移，您可通过以下方法设置偏移："
+        },
+        {
+          "source_ref": "#/texts/2111",
+          "type": "text",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 126.69292,
+              "t": 219.93997000000002,
+              "r": 532.53289,
+              "b": 175.55001000000004,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "打开 数学运算 菜单时，旋转前面板对应的多功能旋钮或在菜单中点击 偏移 数值输入框 右侧的图标可增大或减小偏移。您也可以点击数值输入框，通过弹出的数字键盘直接输 入具体数值。"
+        }
+      ],
+      "source_pages": [
+        120
+      ],
+      "source_text": [
+        {
+          "source_ref": "#/texts/2110",
+          "type": "text",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 126.69292,
+              "t": 245.73996,
+              "r": 436.69292,
+              "b": 232.54995999999994,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "用于设置运算结果显示窗口的垂直偏移，您可通过以下方法设置偏移："
+        },
+        {
+          "source_ref": "#/texts/2111",
+          "type": "text",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 126.69292,
+              "t": 219.93997000000002,
+              "r": 532.53289,
+              "b": 175.55001000000004,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "打开 数学运算 菜单时，旋转前面板对应的多功能旋钮或在菜单中点击 偏移 数值输入框 右侧的图标可增大或减小偏移。您也可以点击数值输入框，通过弹出的数字键盘直接输 入具体数值。"
+        }
+      ],
+      "source_tables": [],
+      "source_images": [],
+      "page_context_images": [
+        {
+          "picture_ref": "#/pictures/320",
+          "path": "data/parsed/DHO804/docling_images/figure_0321.png",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 522.785227742412,
+              "t": 841.88977,
+              "r": 538.384958357207,
+              "b": 808.8474654234274,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        },
+        {
+          "picture_ref": "#/pictures/321",
+          "path": "data/parsed/DHO804/docling_images/figure_0322.png",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 147.50672251352705,
+              "t": 706.8719714158988,
+              "r": 516.9254149833075,
+              "b": 479.0763118434574,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        },
+        {
+          "picture_ref": "#/pictures/322",
+          "path": "data/parsed/DHO804/docling_images/figure_0323.png",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 125.64655123217217,
+              "t": 317.7247572014728,
+              "r": 363.2255146189906,
+              "b": 286.86240401671705,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "record_type": "parameter",
+      "id": "math_source_selection",
+      "name": "数学运算信源选择",
+      "description": "点击“信源A”或“信源B”的下拉菜单，可分别选择信源为CH1、CH2、CH3、CH4。选择信源通道后，被选中的模拟通道自动切换至打开状态。",
+      "data": {
+        "source_slots": [
+          "信源A",
+          "信源B"
+        ],
+        "channel_options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ],
+        "effect": "被选中的模拟通道自动切换至打开状态"
+      },
+      "source_refs": [
+        "#/texts/2105",
+        "#/texts/2106"
+      ],
+      "pages": [
+        120
+      ],
+      "confidence": 0.97,
+      "verification_status": "source_refs_reviewed_2026-12-15",
+      "chapter_id": "chapter_09",
+      "chapter_title": "数学运算",
+      "source_elements": [
+        {
+          "source_ref": "#/texts/2105",
+          "type": "text",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 126.69292,
+              "t": 432.54690999999997,
+              "r": 146.69292000000002,
+              "b": 419.35690999999997,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "信源"
+        },
+        {
+          "source_ref": "#/texts/2106",
+          "type": "text",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 126.69292,
+              "t": 408.74692,
+              "r": 531.5329,
+              "b": 379.9569399999999,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "点击 信源A 或 信源B 的下拉菜单，可分别选择信源为CH1、CH2、CH3、CH4。选择信源 通道后，被选中的模拟通道自动切换至打开状态。"
+        }
+      ],
+      "source_pages": [
+        120
+      ],
+      "source_text": [
+        {
+          "source_ref": "#/texts/2105",
+          "type": "text",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 126.69292,
+              "t": 432.54690999999997,
+              "r": 146.69292000000002,
+              "b": 419.35690999999997,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "信源"
+        },
+        {
+          "source_ref": "#/texts/2106",
+          "type": "text",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 126.69292,
+              "t": 408.74692,
+              "r": 531.5329,
+              "b": 379.9569399999999,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "点击 信源A 或 信源B 的下拉菜单，可分别选择信源为CH1、CH2、CH3、CH4。选择信源 通道后，被选中的模拟通道自动切换至打开状态。"
+        }
+      ],
+      "source_tables": [],
+      "source_images": [],
+      "page_context_images": [
+        {
+          "picture_ref": "#/pictures/320",
+          "path": "data/parsed/DHO804/docling_images/figure_0321.png",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 522.785227742412,
+              "t": 841.88977,
+              "r": 538.384958357207,
+              "b": 808.8474654234274,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        },
+        {
+          "picture_ref": "#/pictures/321",
+          "path": "data/parsed/DHO804/docling_images/figure_0322.png",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 147.50672251352705,
+              "t": 706.8719714158988,
+              "r": 516.9254149833075,
+              "b": 479.0763118434574,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        },
+        {
+          "picture_ref": "#/pictures/322",
+          "path": "data/parsed/DHO804/docling_images/figure_0323.png",
+          "pages": [
+            120
+          ],
+          "bbox": [
+            {
+              "l": 125.64655123217217,
+              "t": 317.7247572014728,
+              "r": 363.2255146189906,
+              "b": 286.86240401671705,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "data/knowledge/DHO804/manual_extracted/knowledge_records.jsonl",
+    "id": "measurement_source_selection",
+    "before": {
+      "record_type": "parameter",
+      "id": "measurement_source_selection",
+      "name": "测量信源选择",
+      "description": "通过“信源”项的下拉菜单可选择所需测量的通道，可选范围为CH1~CH4或Math1~Math4。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4",
+          "Math1",
+          "Math2",
+          "Math3",
+          "Math4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/2404"
+      ],
+      "pages": [
+        135
+      ],
+      "confidence": 0.9,
+      "verification_status": "llm_extracted",
+      "chapter_id": "chapter_10",
+      "chapter_title": "测量",
+      "source_elements": [
+        {
+          "source_ref": "#/texts/2404",
+          "type": "text",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 126.69498999999999,
+              "t": 412.65334999999993,
+              "r": 536.6149899999999,
+              "b": 368.2633899999999,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "点击 中值 项的输入框，通过弹出的数字键盘进行设置；也可旋转对应的多功能旋钮设置 此值。中间值受上限值和下限值的限制，默认百分比为 50%，默认绝对值随通道的垂直 设置变化。"
+        }
+      ],
+      "source_pages": [
+        135
+      ],
+      "source_text": [
+        {
+          "source_ref": "#/texts/2404",
+          "type": "text",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 126.69498999999999,
+              "t": 412.65334999999993,
+              "r": 536.6149899999999,
+              "b": 368.2633899999999,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "点击 中值 项的输入框，通过弹出的数字键盘进行设置；也可旋转对应的多功能旋钮设置 此值。中间值受上限值和下限值的限制，默认百分比为 50%，默认绝对值随通道的垂直 设置变化。"
+        }
+      ],
+      "source_tables": [],
+      "source_images": [],
+      "page_context_images": [
+        {
+          "picture_ref": "#/pictures/360",
+          "path": "data/parsed/DHO804/docling_images/figure_0361.png",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 56.47010568645778,
+              "t": 841.8547894587198,
+              "r": 72.87781687371618,
+              "b": 800.5307595434812,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        },
+        {
+          "picture_ref": "#/pictures/361",
+          "path": "data/parsed/DHO804/docling_images/figure_0362.png",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 59.63047884198784,
+              "t": 628.5125259456372,
+              "r": 95.54948541377867,
+              "b": 591.693616236756,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        },
+        {
+          "picture_ref": "#/pictures/362",
+          "path": "data/parsed/DHO804/docling_images/figure_0363.png",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 59.83877868343807,
+              "t": 235.35523191909965,
+              "r": 95.63381730254346,
+              "b": 198.2835476892111,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "record_type": "parameter",
+      "id": "measurement_source_selection",
+      "name": "测量门限的信源选择",
+      "description": "在测量设置的“测量门限”区域，通过“信源”下拉菜单选择设置门限的通道，可选 CH1~CH4 或 Math1~Math4。此段属于门限设置，不能单独证明自动测量参数添加面板的信源选择流程。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4",
+          "Math1",
+          "Math2",
+          "Math3",
+          "Math4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/2400",
+        "#/texts/2402"
+      ],
+      "pages": [
+        135
+      ],
+      "confidence": 0.9,
+      "verification_status": "source_refs_reviewed_2026-12-15",
+      "chapter_id": "chapter_10",
+      "chapter_title": "测量",
+      "source_elements": [
+        {
+          "source_ref": "#/texts/2400",
+          "type": "text",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 126.69495,
+              "t": 571.15321,
+              "r": 166.69495,
+              "b": 557.9632099999999,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "测量门限"
+        },
+        {
+          "source_ref": "#/texts/2402",
+          "type": "text",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 126.69497,
+              "t": 517.6532299999999,
+              "r": 479.6049700000001,
+              "b": 488.86324999999994,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "通过 信源 项的下拉菜单可选择所需测量的通道，可选范围为CH1~CH4或 Math1~Math4。"
+        }
+      ],
+      "source_pages": [
+        135
+      ],
+      "source_text": [
+        {
+          "source_ref": "#/texts/2400",
+          "type": "text",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 126.69495,
+              "t": 571.15321,
+              "r": 166.69495,
+              "b": 557.9632099999999,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "测量门限"
+        },
+        {
+          "source_ref": "#/texts/2402",
+          "type": "text",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 126.69497,
+              "t": 517.6532299999999,
+              "r": 479.6049700000001,
+              "b": 488.86324999999994,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "通过 信源 项的下拉菜单可选择所需测量的通道，可选范围为CH1~CH4或 Math1~Math4。"
+        }
+      ],
+      "source_tables": [],
+      "source_images": [],
+      "page_context_images": [
+        {
+          "picture_ref": "#/pictures/360",
+          "path": "data/parsed/DHO804/docling_images/figure_0361.png",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 56.47010568645778,
+              "t": 841.8547894587198,
+              "r": 72.87781687371618,
+              "b": 800.5307595434812,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        },
+        {
+          "picture_ref": "#/pictures/361",
+          "path": "data/parsed/DHO804/docling_images/figure_0362.png",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 59.63047884198784,
+              "t": 628.5125259456372,
+              "r": 95.54948541377867,
+              "b": 591.693616236756,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        },
+        {
+          "picture_ref": "#/pictures/362",
+          "path": "data/parsed/DHO804/docling_images/figure_0363.png",
+          "pages": [
+            135
+          ],
+          "bbox": [
+            {
+              "l": 59.83877868343807,
+              "t": 235.35523191909965,
+              "r": 95.63381730254346,
+              "b": 198.2835476892111,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "data/knowledge/DHO804/manual_extracted/knowledge_records.jsonl",
+    "id": "select_source_operation",
+    "before": {
+      "record_type": "operation",
+      "id": "select_source_operation",
+      "name": "选择信源通道",
+      "description": "点击信号源项下拉菜单，选择模拟通道 CH1~CH4 作为信源通道。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/3260",
+        "#/texts/3261",
+        "#/texts/3262"
+      ],
+      "pages": [
+        177
+      ],
+      "confidence": 0.95,
+      "verification_status": "llm_extracted",
+      "chapter_id": "chapter_15",
+      "chapter_title": "协议解码",
+      "source_elements": [
+        {
+          "source_ref": "#/texts/3260",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 126.69288,
+              "t": 470.78133999999994,
+              "r": 522.61286,
+              "b": 457.59133999999995,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "点击 复制触发 按钮，可将本仪器触发功能的设置快速应用到当前相应类型的解码功能中。"
+        },
+        {
+          "source_ref": "#/texts/3261",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 59.17707,
+              "t": 442.09615999999994,
+              "r": 181.17706,
+              "b": 423.63015999999993,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "15.5.1 配置信号"
+        },
+        {
+          "source_ref": "#/texts/3262",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 126.69292000000002,
+              "t": 413.48134999999996,
+              "r": 196.69292000000002,
+              "b": 400.29134999999997,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "设置信源及阈值"
+        }
+      ],
+      "source_pages": [
+        177
+      ],
+      "source_text": [
+        {
+          "source_ref": "#/texts/3260",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 126.69288,
+              "t": 470.78133999999994,
+              "r": 522.61286,
+              "b": 457.59133999999995,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "点击 复制触发 按钮，可将本仪器触发功能的设置快速应用到当前相应类型的解码功能中。"
+        },
+        {
+          "source_ref": "#/texts/3261",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 59.17707,
+              "t": 442.09615999999994,
+              "r": 181.17706,
+              "b": 423.63015999999993,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "15.5.1 配置信号"
+        },
+        {
+          "source_ref": "#/texts/3262",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 126.69292000000002,
+              "t": 413.48134999999996,
+              "r": 196.69292000000002,
+              "b": 400.29134999999997,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "设置信源及阈值"
+        }
+      ],
+      "source_tables": [],
+      "source_images": [],
+      "page_context_images": [
+        {
+          "picture_ref": "#/pictures/482",
+          "path": "data/parsed/DHO804/docling_images/figure_0483.png",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 56.40997530476058,
+              "t": 841.7693617926362,
+              "r": 72.90706290146348,
+              "b": 800.5919926760296,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        },
+        {
+          "picture_ref": "#/pictures/483",
+          "path": "data/parsed/DHO804/docling_images/figure_0484.png",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 147.3307586592435,
+              "t": 769.6048694506655,
+              "r": 517.3358042668817,
+              "b": 609.9273586238835,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "record_type": "operation",
+      "id": "select_source_operation",
+      "name": "CAN 解码信源选择",
+      "description": "在 CAN 协议解码的配置信号区域，点击“信号源”下拉菜单，选择 CH1~CH4 作为信源通道。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/3261",
+        "#/texts/3262",
+        "#/texts/3263"
+      ],
+      "pages": [
+        177
+      ],
+      "confidence": 0.95,
+      "verification_status": "source_refs_reviewed_2026-12-15",
+      "chapter_id": "chapter_15",
+      "chapter_title": "协议解码",
+      "source_elements": [
+        {
+          "source_ref": "#/texts/3261",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 59.17707,
+              "t": 442.09615999999994,
+              "r": 181.17706,
+              "b": 423.63015999999993,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "15.5.1 配置信号"
+        },
+        {
+          "source_ref": "#/texts/3262",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 126.69292000000002,
+              "t": 413.48134999999996,
+              "r": 196.69292000000002,
+              "b": 400.29134999999997,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "设置信源及阈值"
+        },
+        {
+          "source_ref": "#/texts/3263",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 126.69292000000002,
+              "t": 385.48134999999996,
+              "r": 449.60292,
+              "b": 372.29134999999997,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "点击 信号源 项下拉菜单，选择模拟通道CH1~CH4作为信源通道。"
+        }
+      ],
+      "source_pages": [
+        177
+      ],
+      "source_text": [
+        {
+          "source_ref": "#/texts/3261",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 59.17707,
+              "t": 442.09615999999994,
+              "r": 181.17706,
+              "b": 423.63015999999993,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "15.5.1 配置信号"
+        },
+        {
+          "source_ref": "#/texts/3262",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 126.69292000000002,
+              "t": 413.48134999999996,
+              "r": 196.69292000000002,
+              "b": 400.29134999999997,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "设置信源及阈值"
+        },
+        {
+          "source_ref": "#/texts/3263",
+          "type": "text",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 126.69292000000002,
+              "t": 385.48134999999996,
+              "r": 449.60292,
+              "b": 372.29134999999997,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ],
+          "text": "点击 信号源 项下拉菜单，选择模拟通道CH1~CH4作为信源通道。"
+        }
+      ],
+      "source_tables": [],
+      "source_images": [],
+      "page_context_images": [
+        {
+          "picture_ref": "#/pictures/482",
+          "path": "data/parsed/DHO804/docling_images/figure_0483.png",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 56.40997530476058,
+              "t": 841.7693617926362,
+              "r": 72.90706290146348,
+              "b": 800.5919926760296,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        },
+        {
+          "picture_ref": "#/pictures/483",
+          "path": "data/parsed/DHO804/docling_images/figure_0484.png",
+          "pages": [
+            177
+          ],
+          "bbox": [
+            {
+              "l": 147.3307586592435,
+              "t": 769.6048694506655,
+              "r": 517.3358042668817,
+              "b": 609.9273586238835,
+              "coord_origin": "BOTTOMLEFT"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "file": "data/knowledge/DHO804/manual_extracted/chapter_results/chapter_09/knowledge_chapter_09.jsonl",
+    "id": "math_source_selection",
+    "before": {
+      "record_type": "parameter",
+      "id": "math_source_selection",
+      "name": "数学运算信源选择",
+      "description": "点击“信源A”或“信源B”的下拉菜单，可分别选择信源为CH1、CH2、CH3、CH4。选择信源通道后，被选中的模拟通道自动切换至打开状态。",
+      "data": {
+        "source_slots": [
+          "信源A",
+          "信源B"
+        ],
+        "channel_options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ],
+        "effect": "被选中的模拟通道自动切换至打开状态"
+      },
+      "source_refs": [
+        "#/texts/2110",
+        "#/texts/2111"
+      ],
+      "pages": [
+        120
+      ],
+      "confidence": 0.97,
+      "verification_status": "llm_extracted",
+      "chapter_id": "chapter_09",
+      "chapter_title": "数学运算"
+    },
+    "after": {
+      "record_type": "parameter",
+      "id": "math_source_selection",
+      "name": "数学运算信源选择",
+      "description": "点击“信源A”或“信源B”的下拉菜单，可分别选择信源为CH1、CH2、CH3、CH4。选择信源通道后，被选中的模拟通道自动切换至打开状态。",
+      "data": {
+        "source_slots": [
+          "信源A",
+          "信源B"
+        ],
+        "channel_options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ],
+        "effect": "被选中的模拟通道自动切换至打开状态"
+      },
+      "source_refs": [
+        "#/texts/2105",
+        "#/texts/2106"
+      ],
+      "pages": [
+        120
+      ],
+      "confidence": 0.97,
+      "verification_status": "source_refs_reviewed_2026-12-15",
+      "chapter_id": "chapter_09",
+      "chapter_title": "数学运算"
+    }
+  },
+  {
+    "file": "data/knowledge/DHO804/manual_extracted/chapter_results/chapter_09/knowledge_records.jsonl",
+    "id": "math_source_selection",
+    "before": {
+      "record_type": "parameter",
+      "id": "math_source_selection",
+      "name": "数学运算信源选择",
+      "description": "点击“信源A”或“信源B”的下拉菜单，可分别选择信源为CH1、CH2、CH3、CH4。选择信源通道后，被选中的模拟通道自动切换至打开状态。",
+      "data": {
+        "source_slots": [
+          "信源A",
+          "信源B"
+        ],
+        "channel_options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ],
+        "effect": "被选中的模拟通道自动切换至打开状态"
+      },
+      "source_refs": [
+        "#/texts/2110",
+        "#/texts/2111"
+      ],
+      "pages": [
+        120
+      ],
+      "confidence": 0.97,
+      "verification_status": "llm_extracted",
+      "chapter_id": "chapter_09",
+      "chapter_title": "数学运算"
+    },
+    "after": {
+      "record_type": "parameter",
+      "id": "math_source_selection",
+      "name": "数学运算信源选择",
+      "description": "点击“信源A”或“信源B”的下拉菜单，可分别选择信源为CH1、CH2、CH3、CH4。选择信源通道后，被选中的模拟通道自动切换至打开状态。",
+      "data": {
+        "source_slots": [
+          "信源A",
+          "信源B"
+        ],
+        "channel_options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ],
+        "effect": "被选中的模拟通道自动切换至打开状态"
+      },
+      "source_refs": [
+        "#/texts/2105",
+        "#/texts/2106"
+      ],
+      "pages": [
+        120
+      ],
+      "confidence": 0.97,
+      "verification_status": "source_refs_reviewed_2026-12-15",
+      "chapter_id": "chapter_09",
+      "chapter_title": "数学运算"
+    }
+  },
+  {
+    "file": "data/knowledge/DHO804/manual_extracted/chapter_results/chapter_10/knowledge_chapter_10.jsonl",
+    "id": "measurement_source_selection",
+    "before": {
+      "record_type": "parameter",
+      "id": "measurement_source_selection",
+      "name": "测量信源选择",
+      "description": "通过“信源”项的下拉菜单可选择所需测量的通道，可选范围为CH1~CH4或Math1~Math4。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4",
+          "Math1",
+          "Math2",
+          "Math3",
+          "Math4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/2404"
+      ],
+      "pages": [
+        135
+      ],
+      "confidence": 0.9,
+      "verification_status": "llm_extracted",
+      "chapter_id": "chapter_10",
+      "chapter_title": "测量"
+    },
+    "after": {
+      "record_type": "parameter",
+      "id": "measurement_source_selection",
+      "name": "测量门限的信源选择",
+      "description": "在测量设置的“测量门限”区域，通过“信源”下拉菜单选择设置门限的通道，可选 CH1~CH4 或 Math1~Math4。此段属于门限设置，不能单独证明自动测量参数添加面板的信源选择流程。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4",
+          "Math1",
+          "Math2",
+          "Math3",
+          "Math4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/2400",
+        "#/texts/2402"
+      ],
+      "pages": [
+        135
+      ],
+      "confidence": 0.9,
+      "verification_status": "source_refs_reviewed_2026-12-15",
+      "chapter_id": "chapter_10",
+      "chapter_title": "测量"
+    }
+  },
+  {
+    "file": "data/knowledge/DHO804/manual_extracted/chapter_results/chapter_10/knowledge_records.jsonl",
+    "id": "measurement_source_selection",
+    "before": {
+      "record_type": "parameter",
+      "id": "measurement_source_selection",
+      "name": "测量信源选择",
+      "description": "通过“信源”项的下拉菜单可选择所需测量的通道，可选范围为CH1~CH4或Math1~Math4。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4",
+          "Math1",
+          "Math2",
+          "Math3",
+          "Math4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/2404"
+      ],
+      "pages": [
+        135
+      ],
+      "confidence": 0.9,
+      "verification_status": "llm_extracted",
+      "chapter_id": "chapter_10",
+      "chapter_title": "测量"
+    },
+    "after": {
+      "record_type": "parameter",
+      "id": "measurement_source_selection",
+      "name": "测量门限的信源选择",
+      "description": "在测量设置的“测量门限”区域，通过“信源”下拉菜单选择设置门限的通道，可选 CH1~CH4 或 Math1~Math4。此段属于门限设置，不能单独证明自动测量参数添加面板的信源选择流程。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4",
+          "Math1",
+          "Math2",
+          "Math3",
+          "Math4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/2400",
+        "#/texts/2402"
+      ],
+      "pages": [
+        135
+      ],
+      "confidence": 0.9,
+      "verification_status": "source_refs_reviewed_2026-12-15",
+      "chapter_id": "chapter_10",
+      "chapter_title": "测量"
+    }
+  },
+  {
+    "file": "data/knowledge/DHO804/manual_extracted/chapter_results/chapter_15/knowledge_chapter_15.jsonl",
+    "id": "select_source_operation",
+    "before": {
+      "record_type": "operation",
+      "id": "select_source_operation",
+      "name": "选择信源通道",
+      "description": "点击信号源项下拉菜单，选择模拟通道 CH1~CH4 作为信源通道。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/3260",
+        "#/texts/3261",
+        "#/texts/3262"
+      ],
+      "pages": [
+        177
+      ],
+      "confidence": 0.95,
+      "verification_status": "llm_extracted",
+      "chapter_id": "chapter_15",
+      "chapter_title": "协议解码"
+    },
+    "after": {
+      "record_type": "operation",
+      "id": "select_source_operation",
+      "name": "CAN 解码信源选择",
+      "description": "在 CAN 协议解码的配置信号区域，点击“信号源”下拉菜单，选择 CH1~CH4 作为信源通道。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/3261",
+        "#/texts/3262",
+        "#/texts/3263"
+      ],
+      "pages": [
+        177
+      ],
+      "confidence": 0.95,
+      "verification_status": "source_refs_reviewed_2026-12-15",
+      "chapter_id": "chapter_15",
+      "chapter_title": "协议解码"
+    }
+  },
+  {
+    "file": "data/knowledge/DHO804/manual_extracted/chapter_results/chapter_15/knowledge_records.jsonl",
+    "id": "select_source_operation",
+    "before": {
+      "record_type": "operation",
+      "id": "select_source_operation",
+      "name": "选择信源通道",
+      "description": "点击信号源项下拉菜单，选择模拟通道 CH1~CH4 作为信源通道。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/3260",
+        "#/texts/3261",
+        "#/texts/3262"
+      ],
+      "pages": [
+        177
+      ],
+      "confidence": 0.95,
+      "verification_status": "llm_extracted",
+      "chapter_id": "chapter_15",
+      "chapter_title": "协议解码"
+    },
+    "after": {
+      "record_type": "operation",
+      "id": "select_source_operation",
+      "name": "CAN 解码信源选择",
+      "description": "在 CAN 协议解码的配置信号区域，点击“信号源”下拉菜单，选择 CH1~CH4 作为信源通道。",
+      "data": {
+        "options": [
+          "CH1",
+          "CH2",
+          "CH3",
+          "CH4"
+        ]
+      },
+      "source_refs": [
+        "#/texts/3261",
+        "#/texts/3262",
+        "#/texts/3263"
+      ],
+      "pages": [
+        177
+      ],
+      "confidence": 0.95,
+      "verification_status": "source_refs_reviewed_2026-12-15",
+      "chapter_id": "chapter_15",
+      "chapter_title": "协议解码"
+    }
+  }
+]

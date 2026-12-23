@@ -8,3 +8,7 @@ data/legacy_tasks/*.json
 data/history/*.jsonl
 data/perception_results/
 data/perception_eval/
+
+.tmp/rag-models/
+data/index/DHO804/manual_rag.sqlite
+data/index/DHO804/manual_rag/

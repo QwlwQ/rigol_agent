@@ -1,0 +1,63 @@
+{
+  "source": "/home/cjailab/grasp_demo/src/grasp/config/hand_eye_transformer.yaml",
+  "backup": "/home/cjailab/grasp_demo/src/grasp/config/hand_eye_transformer.before_z_alignment_2026-12-11_19-20-07.yaml",
+  "original_sha256": "6f34f4f6f81a3d3b7e2a56c602052d9bc9a49bb543874333de8f020338ffcf91",
+  "new_sha256": "66922d51735f9bfc33cf194add316b308734807451b804ce098dfdfd285798e0",
+  "removed_axis_tilt_deg": 3.2953952371236497,
+  "retained_twist_about_flange_z_deg": -89.91770244044639,
+  "old_rotation": [
+    [
+      0.001155538177305012,
+      0.9983941348542741,
+      -0.056637586637377425
+    ],
+    [
+      -0.9999502434233929,
+      0.0017148124833924504,
+      0.009827008478949482
+    ],
+    [
+      0.009908350469141354,
+      0.0566234130614931,
+      0.9983464397113093
+    ]
+  ],
+  "trial_rotation": [
+    [
+      0.0014363628866633782,
+      0.9999989684302969,
+      0.0
+    ],
+    [
+      -0.9999989684302969,
+      0.0014363628866633782,
+      -0.0
+    ],
+    [
+      -0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "translation_unchanged_m": [
+    -0.050001288931165074,
+    0.02905907230423858,
+    0.030047357525254982
+  ],
+  "same_previous_camera_point_old_base_mm": [
+    386.2530873529821,
+    88.22310660203892,
+    223.58434535173814
+  ],
+  "same_previous_camera_point_trial_base_mm": [
+    383.9452921450997,
+    85.29396063716825,
+    206.43586591540708
+  ],
+  "target_shift_base_mm": [
+    -2.3077952078823794,
+    -2.9291459648706777,
+    -17.148479436331048
+  ],
+  "note": "Controlled orientation experiment, not a new calibration. Only camera orientation is altered; flange pose, translation and TCP are unchanged."
+}

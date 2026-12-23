@@ -4,41 +4,17 @@ import json
 import mimetypes
 import os
 import re
+import unicodedata
 from pathlib import Path
 import httpx
 from PIL import Image
+from integration.model_env import load_project_env
 from models.perception import LocateResult
 from models.observation import ScreenRecognition
 
 class VisionClientError(RuntimeError):
     pass
 
-
-def _load_project_env() -> None:
-    """Load a local .env when python-dotenv is not installed.
-
-    The project lists python-dotenv as a dependency, but the current runtime
-    may execute directly from the system interpreter.  Values already present
-    in the process always win.
-    """
-    try:
-        from dotenv import load_dotenv
-        load_dotenv()
-        return
-    except ImportError:
-        pass
-    env_path = Path(__file__).resolve().parents[1] / ".env"
-    if not env_path.is_file():
-        return
-    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        key = key.strip()
-        value = value.strip().strip("\"'")
-        if key and key not in os.environ:
-            os.environ[key] = value
 
 def _content_text(content):
     if isinstance(content, str):
@@ -75,7 +51,30 @@ def _json_payload(text):
                     continue
     raise ValueError("响应中没有 JSON 对象")
 
-def _normalize_payload(raw, target, width, height):
+def _measurement_state(candidate, evidence):
+    """Infer membership from the item's fill and a source-matched result, never focus."""
+    if candidate.get("visible") is False or not any(isinstance(s, str) and s.strip() for s in evidence):
+        return "unknown"
+
+    def source_key(value):
+        if not isinstance(value, str):
+            return ""
+        text = "".join(unicodedata.normalize("NFKC", value).upper().split())
+        return text if re.fullmatch(r"(?:CH[1-4]|MATH\d*|REF\d*)", text) else ""
+
+    style = candidate.get("item_style")
+    if candidate.get("result_entry") is True:
+        panel = source_key(candidate.get("panel_source"))
+        result = source_key(candidate.get("result_source"))
+        if panel and panel == result:
+            return "unknown" if style == "normal" else "on"
+        # A same-name result with an unreadable source cannot justify toggling.
+        if not panel or not result:
+            return "unknown"
+    return {"lighter": "on", "normal": "off"}.get(str(style), "unknown")
+
+
+def _normalize_payload(raw, target, width, height, *, measurement_item=False):
     if not isinstance(raw, dict):
         raise ValueError("定位响应不是 JSON 对象")
     candidates = raw.get("candidates")
@@ -104,12 +103,25 @@ def _normalize_payload(raw, target, width, height):
             continue
         if any(box.get(key) is None for key in ("x_min", "y_min", "x_max", "y_max")):
             continue
+        state = candidate.get("observed_state", candidate.get("state"))
+        evidence = candidate.get("evidence", [])
+        if measurement_item:
+            if not isinstance(evidence, list):
+                evidence = []
+            state = _measurement_state(candidate, evidence)
+            candidate = {**candidate, "selected": {"on": True, "off": False}.get(state)}
+            evidence = [*evidence, f"底色={candidate.get('item_style')}，绿框焦点={candidate.get('focused')}，"
+                        f"同名结果={candidate.get('result_entry')}，面板/结果信源="
+                        f"{candidate.get('panel_source')}/{candidate.get('result_source')}，已加入={candidate['selected']}"]
         normalized.append({
             "target": candidate.get("target", target),
             "bbox": box,
             "confidence": candidate.get("confidence", raw.get("confidence", 0.0)),
-            "evidence": candidate.get("evidence", []),
-            "observed_state": candidate.get("observed_state", candidate.get("state")),
+            "evidence": evidence,
+            "displayed_value": candidate.get("displayed_value"),
+            "observed_state": state,
+            "focused": candidate.get("focused") if measurement_item else None,
+            **{key: candidate.get(key) for key in ("enabled", "selected", "expanded", "visible", "unit", "source")},
         })
     found = bool(raw.get("found", bool(normalized)))
     reason = raw.get("reason")
@@ -129,48 +141,9 @@ def _normalize_payload(raw, target, width, height):
     }
 
 
-def _sanitize_channel_states(payload: dict, target: str) -> None:
-    """Reject weak OFF evidence that confuses a dark card with a gray state."""
-    if target.casefold() not in {"ch1", "ch2", "ch3", "ch4"}:
-        return
-    for candidate in payload.get("candidates", []):
-        if str(candidate.get("observed_state") or "").casefold() != "off":
-            continue
-        evidence = candidate.get("evidence") or []
-        text = " ".join(str(item) for item in evidence).casefold()
-        weak_markers = (
-            "主体呈深灰",
-            "深灰/黑色背景",
-            "整体无",
-            "无浅蓝色",
-            "无青色",
-            "无整块",
-            "没有整块",
-            "卡片较暗",
-            "dark background",
-            "no full",
-            "no fill",
-            "not filled",
-            "dim card",
-        )
-        indicator_names = ("编号", "文字", "边框", "状态标记", "number", "text", "border", "status")
-        gray_names = ("灰", "gray", "grey")
-        explicit_gray_indicators = {
-            name
-            for sentence in re.split(r"[，。；,.;]", text)
-            for name in indicator_names
-            if name in sentence and any(gray in sentence for gray in gray_names)
-        }
-        if any(marker in text for marker in weak_markers) and len(explicit_gray_indicators) < 2:
-            candidate["observed_state"] = "unknown"
-            candidate.setdefault("evidence", []).append(
-                "系统校验：当前 off 结论主要依据卡片背景较暗或缺少整块颜色填充，"
-                "没有足够的通道状态指示为灰色，已降级为 unknown。"
-            )
-
 class Qwen3VLClient:
     def __init__(self, *, api_key=None, base_url=None, model=None, timeout=60, transport=None):
-        _load_project_env()
+        load_project_env()
         self.api_key = api_key or os.getenv("QWEN_VL_API_KEY")
         self.base_url = (base_url or os.getenv("QWEN_VL_BASE_URL", "")).rstrip("/") + "/"
         self.model = model or os.getenv("QWEN_VL_MODEL")
@@ -197,6 +170,8 @@ class Qwen3VLClient:
         *,
         state: str = "any",
         context: str = "",
+        measurement_item: bool = False,
+        overview: str | Path | None = None,
         _retry: bool = True,
     ) -> LocateResult:
         path = Path(image_path)
@@ -204,21 +179,39 @@ class Qwen3VLClient:
             raise VisionClientError(f"图片不存在：{path}")
         with Image.open(path) as image:
             actual_width, actual_height = image.size
-        state_rule = "对于 off 状态，即使没有波形或高亮，也要定位仍然存在的通道卡片；不要因为没有波形、未被选中或卡片较暗就直接判定为 off，优先读取通道自身的状态指示。" if state == "off" else ""
-        if target.casefold() in {"ch1", "ch2", "ch3", "ch4"}:
-            state_rule += (
-                "通道状态必须结合编号和参数文字判断。若目标通道的编号、参数文字和状态标记为灰色或白灰色，"
-                "且没有该通道专属颜色，应判定为 off。底部公共蓝色边线、反光以及其它通道的选中高亮不属于目标通道的开启颜色。"
-            )
-        state_rule += "对于 any 状态，只判断目标组件是否存在；如果状态无法确定，返回 observed_state=unknown，但仍要返回组件框。" if state == "any" else ""
+        state_rule = "根据本帧实际证据独立报告状态，期望结果不是观察结果。状态看不清仍可返回可靠定位框。"
+        extras = ""
+        if measurement_item:
+            extras = ('"item_style": "lighter/normal/unknown", "focused": null, "result_entry": null, '
+                      '"panel_source": null, "result_source": null, ')
+            if overview:
+                extras += '"tile_label": null, '
         instruction = f'''你是示波器图像定位器。请在这张 Rigol DHO804 屏幕 ROI 中定位逻辑目标“{target}”，期望状态为“{state}”。{state_rule}{context}
+displayed_value 只抄录目标的实际当前值，不要把控件名称或标签填作值。分别报告 enabled（启用）、selected（选中）、expanded（列表展开）、visible（可见），值为 true/false/null；不适用或无法判断填 null。unit 和 source 只从目标读数及其标识抄录，不得由任务或底部通道高亮推断。旧 observed_state 只作兼容。可见不代表启用或选中；不确定不等于关闭。
 输入图片的实际像素尺寸是 [{actual_width}, {actual_height}]。
+target 是请求标识，不要求屏幕逐字显示。确认目标后在每个 target 字段原样回传请求标识，可见文字写入证据，不能把相似控件当成目标。
 只返回 JSON，不要 Markdown。格式：
-{{"found": true/false, "target": "{target}", "image_size": [{actual_width}, {actual_height}], "coordinate_mode": "pixel 或 normalized_1000", "candidates": [{{"target": "{target}", "bbox": {{"x_min": 0, "y_min": 0, "x_max": 0, "y_max": 0}}, "confidence": 0.0, "observed_state": "on/off/unknown", "evidence": []}}], "reason": null}}
+{{"found": true/false, "target": "{target}", "image_size": [{actual_width}, {actual_height}], "coordinate_mode": "pixel 或 normalized_1000", "candidates": [{{"target": "{target}", "bbox": {{"x_min": 0, "y_min": 0, "x_max": 0, "y_max": 0}}, "confidence": 0.0, "observed_state": "on/off/unknown", "displayed_value": null, "enabled": null, "selected": null, "expanded": null, "visible": true, "unit": null, "source": null, {extras}"evidence": []}}], "reason": null}}
 坐标统一使用 0 到 1000 的 normalized_1000 格式 [左,上,右,下]，coordinate_mode 必须填写 normalized_1000。客户端会将坐标换算回输入图片的 [{actual_width}, {actual_height}] 原始像素。找不到或无法确认时返回 found=false、空 candidates，并说明 reason。不要编造坐标。'''
+        if measurement_item:
+            instruction += """
+仅框测量面板网格中的目标，不能框右侧结果栏。网格中看不到该按钮时 found=false。
+多项测量可同时开启。关闭面板、切换分类、绿框移到另一项都不会清除已添加项目。每个候选另填以下字段并在 evidence 描述可见依据：
+focused：本项是否有一圈绿色焦点框，true/false/null。绿框只表示焦点，与是否已加入测量分开。
+item_style：比较同一网格各项的整块背景填色。明确较浅的开启底色填 lighter，明确为普通未开启底色填 normal。
+仅亮字、绿色边线、图标轮廓、反光、颜色差异不清或缺少可靠对照均填 unknown，不能因无绿框就填 normal。
+result_entry：右侧结果栏可读到同一测量项目时填 true，明确未见填 false，读不清填 null。没有结果条目不能证明未开启。
+panel_source 和 result_source：分别抄录面板当前信源及右侧该结果的信源。读不清填 null，严禁从请求或通道卡片推断。
+selected 由程序结合上述依据判断，返回 null。observed_state 填 unknown。"""
+        images = [{"type": "image_url", "image_url": {"url": self.data_url(path)}}]
+        if overview:
+            images.append({"type": "image_url", "image_url": {"url": self.data_url(Path(overview))}})
+            instruction += """
+图一是从图二截出的单个测量项。每个候选必须额外输出 tile_label，逐字抄录图一标签。
+只在图一定位，image_size 和 normalized_1000 只相对于图一，图二不返回坐标。
+当右侧同名结果、信源不确定时，不能用其他测量的高亮或数值代替。"""
         payload = {"model": self.model, "messages": [{"role": "user", "content": [
-            {"type": "image_url", "image_url": {"url": self.data_url(path)}},
-            {"type": "text", "text": instruction},
+            *images, {"type": "text", "text": instruction},
         ]}], "response_format": {"type": "json_object"}}
         try:
             response = self.http.post("chat/completions", json=payload)
@@ -227,8 +220,7 @@ class Qwen3VLClient:
             content = _content_text(body["choices"][0]["message"].get("content"))
             raw = _json_payload(content)
             reported_size = raw.get("image_size") or [actual_width, actual_height]
-            raw = _normalize_payload(raw, target, actual_width, actual_height)
-            _sanitize_channel_states(raw, target)
+            raw = _normalize_payload(raw, target, actual_width, actual_height, measurement_item=measurement_item)
             reported_width, reported_height = int(reported_size[0]), int(reported_size[1])
             if reported_width > 0 and reported_height > 0:
                 scale_x = actual_width / reported_width
@@ -273,6 +265,7 @@ class Qwen3VLClient:
                             box[key] = float(box[key]) * scale_y
             raw.pop("coordinate_mode", None)
             raw["image_size"] = [actual_width, actual_height]
+            raw["diagnostics"] = {"model_response": _json_payload(content), "prompt": instruction}
             return LocateResult.model_validate(raw)
         except httpx.HTTPError as exc:
             raise VisionClientError(f"Qwen3-VL 请求失败：{exc}") from None
@@ -287,6 +280,8 @@ class Qwen3VLClient:
                     target,
                     state=state,
                     context=retry_context,
+                    measurement_item=measurement_item,
+                    overview=overview,
                     _retry=False,
                 )
             detail = str(exc)
@@ -308,9 +303,10 @@ class Qwen3VLClient:
             width, height = image.size
         instruction = f'''你是 Rigol DHO804 示波器界面状态识别器。请判断输入图片当前最符合的界面状态。
 可选状态只能是：main_screen、channel_vertical_menu、measurement_panel、measurement_vertical、measurement_horizontal、measurement_other、unknown。
-判断依据包括测量面板、垂直/水平/其它分类标签、结果窗口和明显的主界面布局。若测量面板打开且能看到当前选中的垂直标签及其参数网格，优先返回 measurement_vertical；水平和其它同理。只有测量面板打开但无法确认具体分类时才返回 measurement_panel。无法确认时返回 unknown，不要猜测。本次只判断界面布局，不判断 CH1 到 CH4 的开关状态或选中状态，证据中不要写通道开关结论。{context}
+判断测量面板已展开需要看到面板内的分类标签或测量项目网格。仅看到工具栏的“测量”入口、底部通道卡片或波形刻度不足以判断面板已打开。
+若测量面板打开，只将面板网格内可读的项目逐项抄入 measurement_items，读不清则留空列表。排除右侧结果栏，切换分类后结果仍可保留。观察顶部三个分类标签下方的绿色横线在左、中、右哪一栏，再与网格内容交叉核对。网格子项绿框、普通文字亮度、波形区刻度、底部通道不能区分测量页。证据冲突或无法确定分类时返回 measurement_panel。无法确定面板是否打开时返回 unknown。不要推测底部通道状态。{context}
 只返回 JSON，不要 Markdown：
-{{"screen_state":"unknown","confidence":0.0,"evidence":[],"visible_components":[],"reason":null}}
+{{"measurement_items":[],"screen_state":"unknown","confidence":0.0,"evidence":[],"visible_components":[],"reason":null}}
 图片原始尺寸为 [{width}, {height}]。'''
         payload = {"model": self.model, "messages": [{"role": "user", "content": [
             {"type": "image_url", "image_url": {"url": self.data_url(path)}},

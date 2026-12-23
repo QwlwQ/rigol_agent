@@ -1,176 +1,38 @@
-# Phase 1 Qwen3-VL 视觉定位测试记录
+# Phase 1 · 在屏幕图像中定位组件
 
-本文记录当前 Phase 1 的真实图片定位命令和结果。测试不接入 ROS2、Qt 或机械臂，只调用 Qwen3-VL 返回组件位置和可观察状态。
+这个阶段解决两个可分别检查的问题：目标是否出现在给定图片中，找到后能否判断它的状态。输入是一张已经裁切的屏幕 ROI 和组件名，输出是候选框、状态、模型置信度和标注图。现场闭环复用这项能力。用保存的图片复测只需要视觉模型服务，无需相机、ROS 或机械臂。
 
-## 环境配置
+## 复测一个目标
 
-项目根目录 `.env`：
+在项目根目录配置好 [Qwen 环境变量](../README.md)，用本机数据集的一张图开始：
 
-```env
-QWEN_VL_API_KEY=新的百炼API_Key
-QWEN_VL_BASE_URL=https://ws-yf6bxq3k6up1o5y5.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
-QWEN_VL_MODEL=qwen3-vl-plus
-```
+~~~zsh
+images=/home/cjailab/Desktop/RIGOL/datasets/images
+.venv/bin/python scripts/vision/locate_component.py --image "$images/000001.jpg" --target CH2 --state any
+~~~
 
-启动虚拟环境：
+`--state any` 适合首次观察。`on`、`off` 可用于寻找指定状态的目标。核对 JSON 中实际返回的 `observed_state`，以及同目录的标注图。通道卡片可以在关闭时仍然可见；`found=true` 只表示找到了组件。反光、失焦或色彩不足时可能得到 `unknown`。
 
-```bash
-source .venv/bin/activate
-```
+闭环观察统一使用 `state=any`，独立读取 `enabled`（启用）、`selected`（选中）、`expanded`（展开）、`visible`（可见），以及 `displayed_value`、`unit`、`source`。不确定或不适用填 null，不从模型的期望目标补全答案。旧 on/off 字段仍兼容。测量网格内的绿色框记录为 `focused`。核对 `selected` 时应查看子项底色及右侧同信源的结果。详见[分类与测量项的复核规则](AGENT_PLANNING.md#测量面板切页如何确认)。
 
-图片目录：
+## 哪些例图值得比较
 
-```text
-/home/cjailab/Desktop/RIGOL/datasets/images
-```
+以下是已有测试记录，便于更换模型或提示词后在同图对照。
 
-当前图片尺寸：
+| 本机样例 | 当时找到的目标 | 看图时核对什么 |
+|---|---|---|
+| `000001.jpg` → `000016.jpg` | CH2 从关闭样例到开启样例 | 看编号、读数颜色和波形标记。CH1 黄、CH2 青、CH3 紫、CH4 蓝；关闭显示灰色，当前选中的通道还会额外高亮。 |
+| `000016.jpg` | Measure | 框应落在屏幕右上角测量入口。打开面板后还可能出现同名标题。 |
+| `000075.jpg` | Vertical、Maximum | 垂直分类看顶部绿色下划线，最大值项目看底色与结果栏。绿色外框仅表示焦点。 |
 
-```text
-1290 × 810
-```
+[定位客户端](../perception/vlm_client.py) 默认要求模型返回 0～1000 归一化坐标，按实际输入宽高还原为像素。例如横坐标 500 表示图像宽度的一半。先确认框和原图属于同一次调用，再查状态和坐标。设备的名称、视觉线索见 [visual_knowledge.yaml](../data/knowledge/DHO804/visual_knowledge.yaml)。
 
-## 单图定位命令
+## 查看结果与批量复测
 
-### CH2 关闭状态：`000001.jpg`
+单次结果默认放在 `data/perception_results/<运行时间>_locate/`，包含 `locate_result.json` 及对应标注图。批量测试可在同一批图片上观察漏检和误框：
 
-```bash
-python3 scripts/locate_component.py \
-  --image /home/cjailab/Desktop/RIGOL/datasets/images/000001.jpg \
-  --target CH2 \
-  --state off
-```
+~~~zsh
+.venv/bin/python scripts/vision/evaluate_perception.py --images "$images" --targets CH2 Measure Vertical Maximum --limit 20
+~~~
 
-目标是底部通道控制区中标记为 `2` 的第二张通道卡片。`off` 状态下卡片仍然存在，但颜色较暗、没有高亮边框，主显示区域没有 CH2 活动波形。
-
-已验证：`found=true`，置信度约为 `0.98`。
-
-### CH2 开启状态：`000016.jpg`
-
-```bash
-python3 scripts/locate_component.py \
-  --image /home/cjailab/Desktop/RIGOL/datasets/images/000016.jpg \
-  --target CH2 \
-  --state on
-```
-
-`on` 状态下卡片有青色高亮边框，主波形区域出现 CH2 波形或左侧通道 2 标记。已验证：`found=true`，置信度约为 `0.95～0.98`。
-
-### Measure 测量入口：`000016.jpg`
-
-```bash
-python3 scripts/locate_component.py \
-  --image /home/cjailab/Desktop/RIGOL/datasets/images/000016.jpg \
-  --target Measure
-```
-
-目标是右上角 RUN/STOP 附近的“测量”入口按钮。此时测量面板可能尚未展开，仍然定位入口按钮本身。已验证：`found=true`，置信度约为 `0.95`。
-
-### Vertical 当前选中状态：`000075.jpg`
-
-```bash
-python3 scripts/locate_component.py \
-  --image /home/cjailab/Desktop/RIGOL/datasets/images/000075.jpg \
-  --target Vertical \
-  --state on
-```
-
-Vertical 对应测量面板顶部的“垂直”分类标签及其下方横线。有明亮横线表示当前分类已选中。已验证：`found=true`，置信度约为 `0.98`。
-
-### Maximum 当前选中状态：`000075.jpg`
-
-```bash
-python3 scripts/locate_component.py \
-  --image /home/cjailab/Desktop/RIGOL/datasets/images/000075.jpg \
-  --target Maximum \
-  --state on
-```
-
-Maximum 对应 Vertical 测量面板中的“最大值”选项。选中状态通过测量项颜色变淡/高亮边框，以及旁边的测量状态区域综合判断。已验证：`found=true`，置信度约为 `0.98`。
-
-## 状态参数规则
-
-`--target` 表示逻辑组件，`--state` 表示可选的期望视觉状态：
-
-```text
-any    不限制状态，默认值
-on     开启、选中或激活状态
-off    关闭、未选中或未激活状态
-```
-
-初始观察不应要求调用者提前知道状态，推荐使用：
-
-```bash
-python3 scripts/locate_component.py \\
-  --image /home/cjailab/Desktop/RIGOL/datasets/images/000001.jpg \\
-  --target CH2 \\
-  --state any
-```
-
-此时模型会返回组件位置，并在候选结果中填写 `observed_state`，例如：
-
-```json
-{"target": "CH2", "observed_state": "off"}
-```
-
-`on/off` 更适合执行前置条件和点击后验证：
-
-```text
-点击 CH2：寻找 CH2 + off
-点击后验证：寻找 CH2 + on
-```
-
-| 组件类型 | 状态判断依据 |
-|---|---|
-| CH1～CH4 | 通道卡片颜色、高亮边框、主波形和通道标记 |
-| Vertical/Horizontal/Other | 分类标签下方是否存在横线 |
-| Maximum 等测量项 | 选项颜色、边框和旁边测量状态区域 |
-| Measure | 当前版本主要定位入口按钮，不要求面板已打开 |
-
-## 结果和批量测试
-
-单图结果默认保存到：
-
-```text
-data/perception_results/<日期_时间>_locate/locate_result.json
-data/perception_results/<日期_时间>_locate/locate_result_annotated.jpg
-```
-
-批量定性测试：
-
-```bash
-python3 scripts/evaluate_perception.py \
-  --images /home/cjailab/Desktop/RIGOL/datasets/images \
-  --targets CH2 Measure Vertical Maximum \
-  --limit 20
-```
-
-输出目录：
-
-```text
-data/perception_eval/results.jsonl
-data/perception_eval/summary.json
-data/perception_eval/annotated/
-```
-
-当前没有人工 Ground Truth，因此批量测试只进行人工核对，不计算正式 IoU、Precision 或 Recall。程序会兼容多种 Bounding Box 格式，并统一转换回原始 `1290×810` 图片坐标。
-
-## 当前限制
-
-- `target` 目前由命令行手动指定，`state=any` 时可由模型返回 observed_state；
-- Planner 尚未自动生成带状态的视觉目标请求；
-- Maximum 的旁边状态栏尚未作为独立视觉目标返回；
-- 尚未实现说明书辅助定位和参考图片辅助定位；
-- 尚未接入 OCR、ROS2、Qt 和机械臂；
-- 不使用旧 NanoDet 标签作为 Ground Truth。
-
-后续任务可以扩展为：
-
-```json
-{
-  "component": "CH2",
-  "action": "click",
-  "precondition": {"state": "off"},
-  "expected_state": "on"
-}
-```
+查看 `data/perception_eval/results.jsonl`、`summary.json` 和 `annotated/`。脚本做无真值的定性评估；模型置信度无法直接换算成定位准确率。需要从自然语言找观察目标时用 `scripts/vision/inspect_agent.py --image <图片> --query <任务>`，该入口会用到 [Phase 2 手册检索](PHASE2_MANUAL_KNOWLEDGE.md)。现场屏幕裁切、坐标映射和点击验证见 [Phase 3](PHASE3_KNOWLEDGE_PERCEPTION.md)。

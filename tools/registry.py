@@ -44,13 +44,13 @@ def register_phase3_tools(*, retriever=None, observer=None, operation_planner=No
         registry.register(Tool(
             "search_knowledge", "检索 DHO804 说明书知识摘要",
             {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer", "minimum": 1, "maximum": 20}}, "required": ["query", "limit"]},
-            lambda query, limit=5: retriever.operation_summaries(query, limit=limit),
+            lambda query, limit=8: [item.model_dump(mode="json") for item in retriever.retrieve(query, limit=limit)],
         ))
         if hasattr(retriever, "observation_plan"):
             registry.register(Tool(
                 "plan_observation", "把用户目标转换成视觉观察目标",
                 {"type": "object", "properties": {"query": {"type": "string"}, "limit": {"type": "integer", "minimum": 1, "maximum": 20}}, "required": ["query", "limit"]},
-                lambda query, limit=5: retriever.observation_plan(query, limit=limit).model_dump(mode="json"),
+                lambda query, limit=8: retriever.observation_plan(query, limit=limit).model_dump(mode="json"),
             ))
     if operation_planner is not None:
         registry.register(Tool(

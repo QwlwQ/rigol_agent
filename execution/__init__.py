@@ -1,4 +1,4 @@
-"""Execution adapters; ROS2 remains a later integration boundary."""
+"""Screen-click preparation, hardware capabilities and ROS2 execution."""
 
 from .capabilities import MANUAL_COMPLETION_MESSAGE, ManualCompletionSkill
 from .action_dispatcher import TouchPenActionDispatcher

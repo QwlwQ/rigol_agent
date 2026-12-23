@@ -1,6 +1,16 @@
 # Device-specific visual vocabulary for Phase 3.
 # Add or correct aliases and descriptions here before changing Python code.
 version: 1
+# Operator observations about this instrument's UI, not manual citations or live readings.
+panel_behavior: >-
+  主屏底部通道卡片的编号和档位文字呈本通道专属色即可确认 enabled=true，额外高亮表示 selected。
+  关闭时点卡片一次即开启，仍可停在主屏。已开启但未选中时点一下会激活。
+  已开启且选中时再点才弹出垂直菜单，里面有显示 OFF/ON 开关。仅确认开启无需进入菜单。
+  在本机从右上角打开或重新打开测量面板，默认回到垂直页。已打开时用当前帧确定所在分类。
+  垂直、水平、其它互斥，切页或关闭面板会保留已添加的测量项。测量项可同时开启，绿色焦点框独立于添加状态。
+  切页后不要求上一页的按钮仍可见。可在右侧结果栏核对同一信源的项目。
+  信源A当前值在标签右边的小框中。下拉箭头常驻，只有下方出现多行候选才表示展开。
+  select 会先核对当前值，不同才展开，选中列表内的目标并核对收起后的值。
 prompt_rules:
   - "只返回目标组件的真实 bbox；无法确认坐标时返回 found=false，不要根据语义猜坐标。"
   - "坐标对应输入图片，不要使用模型内部缩放后的坐标。"
@@ -13,13 +23,19 @@ screen_states:
   measurement_panel:
     description: "测量面板已打开，但无法确认当前垂直、水平或其它分类。"
   measurement_vertical:
-    description: "展开的测量面板中能看到选中的垂直分类及测量项目（例如峰峰值、最大值）。底部通道卡片的高亮、档位、偏移和波形区的电压刻度不能单独证明此面板已打开。"
+    description: "左栏‘垂直’下方有绿色横线。"
+    grid_items: [最大值, 最小值, 峰峰值, 顶端值, 底端值, 幅度值, 平均值, 有效值, 周期有效值]
   measurement_horizontal:
-    description: "测量面板打开，水平分类被选中并显示水平测量参数。"
+    description: "中栏‘水平’下方有绿色横线。周期和周期有效值是不同项目。"
+    grid_items: [周期, 频率, 上升时间, 下降时间, 正脉宽, 负脉宽, 正占空比, 负占空比, 上升沿数, 下降沿数]
+    # DHO800 手册图 10.5，见 manual_figures.yaml。仅用于当前图像的局部复核。
+    first_row: [周期, 频率, 上升时间, 下降时间, 正脉宽, 负脉宽]
   measurement_other:
-    description: "测量面板打开，其它分类被选中并显示其它测量参数。"
+    description: "右栏‘其它’下方有绿色横线。"
+    grid_items: [延迟, 相位]
   channel_vertical_menu:
     description: "通道垂直菜单已打开，画面中可见显示、档位、偏移、耦合等通道设置项。"
+    switches: [显示, 微调, 标签, 反相]
   unknown:
     description: "无法从图片可靠确认界面状态。"
 operations:
@@ -49,40 +65,54 @@ targets:
     prompt_rules:
       - "不要把波形的垂直位置或测量面板中的垂直分类标签当作垂直偏移旋钮。"
   Measure:
-    aliases: [测量, 测量键, 测量按钮, 测量入口, 屏幕测量键, measurement]
+    aliases: [测量, 测量键, 测量按钮, 测量入口, 屏幕测量键, 右上角测量按钮, 工具栏测量入口, measurement]
     visual_description: "主界面右上方、RUN/STOP 右侧工具栏中的测量入口图标或按钮。该入口可能显示为图标、按钮轮廓、向右箭头旁的‘测量’文字或菜单入口。main_screen 中的‘测量’文字就是可点击的 Measure 入口，即使没有英文 Measure 文字也要返回真实 bbox。"
     prompt_rules:
-      - "只有当前画面是 main_screen 时，才定位右上方 RUN/STOP 附近的测量入口按钮。"
       - "main_screen 中定位 RUN/STOP 右侧的图标按钮、向右箭头旁的测量文字或展开入口，并返回其真实 bbox。"
-      - "只有测量面板已经打开时，才不要把面板左上方或顶部的‘测量’标题返回为 Measure；此时应返回 found=false，并说明入口已处于打开后的界面。"
+      - "区分可点击入口与面板标题；依据当前画面判断是否存在入口，不能单凭页面类别断定不存在。"
+  MeasurementSource:
+    aliases: [Source, 信源, 信源A, 测量信源, 测量源, 测量信源A]
+    visual_description: "框住信源A标签右侧的当前值和下拉箭头，不含标签。只抄录最上方框内当前值。下方有多行通道或 Math 选项即 expanded=true，即使箭头朝下、列表有绿框。仅见箭头没有列表为收起。看不清填 null。底部通道卡片与候选高亮不能证明当前信源。"
+    state_rules:
+      any: "expanded 表示列表是否展开，不用 enabled 表示展开；displayed_value 只填当前选项，‘信源A’是标签。旧 observed_state 兼容 on=展开、off=收起。"
+  ChannelMenuMeasure:
+    aliases: [通道垂直菜单中的测量按钮, 垂直菜单测量入口]
+    visual_description: "当前通道的垂直设置菜单内部的测量按钮。检查菜单内容区内可点击的测量项；顶部全局工具栏和面板标题均不属于此目标。看不清菜单项时返回 found=false。"
   Vertical:
-    aliases: [垂直, vertical]
-    visual_description: "测量面板中的垂直分类标签，通常位于水平和其它之间；选中时下方有高亮线。"
+    aliases: [垂直, 垂直标签, vertical]
+    visual_description: "仅定位测量面板顶部左栏的垂直分类标签，排除底部翻页按钮。"
   Horizontal:
-    aliases: [水平, horizontal]
-    visual_description: "测量面板中的水平分类标签，通常与垂直、其它并列。"
+    aliases: [水平, 水平标签, horizontal]
+    visual_description: "仅定位测量面板顶部中栏的水平分类标签，排除底部翻页按钮。"
   Other:
-    aliases: [其它, 其他, other]
-    visual_description: "测量面板中的其它分类标签，通常与垂直、水平并列。"
+    aliases: [其它, 其他, 其它标签, 其他标签, other]
+    visual_description: "仅定位测量面板顶部右栏的其它分类标签，排除底部翻页按钮。"
   Maximum:
+    kind: measurement_item
     aliases: [最大值, maximum]
-    visual_description: "垂直测量参数第一行最左侧的最大值项目，通常显示中文‘最大值’。"
+    visual_description: "垂直测量参数中的最大值项目，通常显示中文‘最大值’。"
   Minimum:
+    kind: measurement_item
     aliases: [最小值, minimum]
-    visual_description: "垂直测量参数第一行从左数第二个的最小值项目，通常显示中文‘最小值’。"
+    visual_description: "垂直测量参数中的最小值项目，通常显示中文‘最小值’。"
   Amplitude:
-    aliases: [幅度值, amplitude]
-    visual_description: "垂直测量参数第一行最右侧的幅度值项目，寻找中文‘幅度值’及其图标；不要把第一行中间的最大值、最小值、峰峰值、顶端值或底端值当作幅度值。"
+    kind: measurement_item
+    aliases: [幅度值, 幅度, amplitude]
+    visual_description: "垂直测量参数中的幅度值项目，寻找中文‘幅度值’及其图标；不要把最大值、最小值、峰峰值、顶端值或底端值当作幅度值。"
   Peak-to-Peak:
-    aliases: [峰峰值, 峰-峰值, peak-to-peak, p-p]
-    visual_description: "垂直测量参数第一行从左数第三个的峰峰值项目，优先寻找中文‘峰峰值’；不要把最右侧的‘幅度值’或其它相似项目当作峰峰值。"
+    kind: measurement_item
+    aliases: [峰峰值, 峰-峰值, peak-to-peak, Peak-Peak, p-p]
+    visual_description: "垂直测量参数中的峰峰值项目，优先寻找中文‘峰峰值’；不要把‘幅度值’或其它相似项目当作峰峰值。"
   Frequency:
+    kind: measurement_item
     aliases: [频率, frequency]
     visual_description: "水平测量参数中的频率项目，寻找中文‘频率’标签。"
   Period:
+    kind: measurement_item
     aliases: [周期, period]
-    visual_description: "水平测量参数网格中的周期项目，寻找中文‘周期’标签和对应图标。不要把‘周期有效值’或其它包含‘周期’字样的参数当作 Period。"
+    visual_description: "核对水平网格中独立的‘周期’两字及其图标，右邻是‘频率’。排除频率、上升时间、周期有效值和右侧测量结果。"
   Delay(r-f):
+    kind: measurement_item
     aliases: [延迟(r-f), delay(r-f)]
     visual_description: "其它测量参数中的延迟(r-f)项目，寻找上升沿到下降沿对应的中文标签。"
 channels:

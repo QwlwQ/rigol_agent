@@ -14,6 +14,8 @@ from threading import Event
 import time
 from PIL import ImageFilter, ImageStat
 
+from integration.ros2_runtime import configure_ros_transport
+
 
 VISION_TOPICS = {
     "screen": "/vision_srv/camera/rgb_screen",
@@ -57,6 +59,7 @@ class Ros2VisionFrameSource:
         self.source = next((name for name, value in VISION_TOPICS.items() if value == topic), "custom")
 
     def capture(self, *, timeout: float = 15.0, sample_count: int = 4) -> VisionFrame:
+        configure_ros_transport()
         try:
             import rclpy
             from rclpy.qos import QoSProfile, ReliabilityPolicy, HistoryPolicy

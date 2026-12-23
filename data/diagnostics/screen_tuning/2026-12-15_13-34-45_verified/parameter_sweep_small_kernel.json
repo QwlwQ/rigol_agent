@@ -1,0 +1,10796 @@
+[
+  {
+    "params": {
+      "grad_threshold": 85,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 7,
+    "total": 16,
+    "samples": [
+      {
+        "valid": true,
+        "area": 322441.5,
+        "corners": [
+          [
+            226,
+            293
+          ],
+          [
+            192,
+            708
+          ],
+          [
+            913,
+            766
+          ],
+          [
+            941,
+            327
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 322448.0,
+        "corners": [
+          [
+            227,
+            287
+          ],
+          [
+            195,
+            707
+          ],
+          [
+            914,
+            765
+          ],
+          [
+            935,
+            326
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 322528.0,
+        "corners": [
+          [
+            226,
+            292
+          ],
+          [
+            196,
+            710
+          ],
+          [
+            909,
+            772
+          ],
+          [
+            935,
+            326
+          ]
+        ]
+      },
+      {
+        "valid": true,
+        "area": 322423.0,
+        "corners": [
+          [
+            225,
+            291
+          ],
+          [
+            195,
+            707
+          ],
+          [
+            917,
+            769
+          ],
+          [
+            944,
+            328
+          ]
+        ]
+      },
+      {
+        "valid": true,
+        "area": 322510.0,
+        "corners": [
+          [
+            225,
+            289
+          ],
+          [
+            196,
+            707
+          ],
+          [
+            912,
+            767
+          ],
+          [
+            943,
+            329
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 322568.0,
+        "corners": [
+          [
+            226,
+            293
+          ],
+          [
+            195,
+            709
+          ],
+          [
+            910,
+            772
+          ],
+          [
+            942,
+            328
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 322451.5,
+        "corners": [
+          [
+            225,
+            294
+          ],
+          [
+            196,
+            709
+          ],
+          [
+            914,
+            765
+          ],
+          [
+            937,
+            327
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 80,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 5,
+    "total": 16,
+    "samples": [
+      {
+        "valid": true,
+        "area": 322786.5,
+        "corners": [
+          [
+            228,
+            289
+          ],
+          [
+            192,
+            708
+          ],
+          [
+            913,
+            766
+          ],
+          [
+            941,
+            327
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 322817.0,
+        "corners": [
+          [
+            227,
+            287
+          ],
+          [
+            195,
+            707
+          ],
+          [
+            914,
+            765
+          ],
+          [
+            935,
+            326
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 322901.5,
+        "corners": [
+          [
+            226,
+            292
+          ],
+          [
+            196,
+            710
+          ],
+          [
+            915,
+            781
+          ],
+          [
+            935,
+            326
+          ]
+        ]
+      },
+      {
+        "valid": true,
+        "area": 322919.5,
+        "corners": [
+          [
+            225,
+            291
+          ],
+          [
+            195,
+            707
+          ],
+          [
+            917,
+            769
+          ],
+          [
+            944,
+            327
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 323862.0,
+        "corners": [
+          [
+            941,
+            329
+          ],
+          [
+            229,
+            289
+          ],
+          [
+            194,
+            706
+          ],
+          [
+            905,
+            773
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 90,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 2,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 322072.0,
+        "corners": [
+          [
+            228,
+            289
+          ],
+          [
+            196,
+            707
+          ],
+          [
+            911,
+            768
+          ],
+          [
+            941,
+            327
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 322173.5,
+        "corners": [
+          [
+            227,
+            289
+          ],
+          [
+            195,
+            706
+          ],
+          [
+            912,
+            767
+          ],
+          [
+            943,
+            329
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 100,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 2,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 322700.0,
+        "corners": [
+          [
+            943,
+            328
+          ],
+          [
+            223,
+            289
+          ],
+          [
+            188,
+            693
+          ],
+          [
+            909,
+            781
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 330804.0,
+        "corners": [
+          [
+            1087,
+            321
+          ],
+          [
+            240,
+            282
+          ],
+          [
+            79,
+            834
+          ],
+          [
+            909,
+            771
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 20,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 2,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": true,
+        "area": 323258.5,
+        "corners": [
+          [
+            215,
+            305
+          ],
+          [
+            200,
+            715
+          ],
+          [
+            910,
+            773
+          ],
+          [
+            935,
+            326
+          ]
+        ]
+      },
+      {
+        "valid": true,
+        "area": 325419.5,
+        "corners": [
+          [
+            224,
+            291
+          ],
+          [
+            196,
+            708
+          ],
+          [
+            946,
+            754
+          ],
+          [
+            945,
+            326
+          ]
+        ]
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 95,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 100,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 105,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 110,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 115,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 120,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 125,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 130,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 135,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 140,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 145,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 150,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 155,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 160,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 165,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 170,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 175,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 180,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 185,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 190,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 195,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 200,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 205,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 210,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 215,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 220,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 225,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 230,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 235,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 240,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 245,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 250,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 255,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 80,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 85,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 90,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 95,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 105,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 110,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 115,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 120,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 125,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 130,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 135,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 140,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 145,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 150,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 155,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 160,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 165,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 170,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 175,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 180,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 185,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 190,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 195,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 200,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 205,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 210,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 215,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 220,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 225,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 230,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 235,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 240,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 245,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 250,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 255,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 3
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 24,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 28,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 32,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 36,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 40,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 44,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 48,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 52,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 56,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 60,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 64,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 68,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 72,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 76,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 80,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 84,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 88,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 92,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 96,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 100,
+      "grad_blur": 3,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 20,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 24,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 28,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 32,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 36,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 40,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 44,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 48,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 52,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 56,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 60,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 64,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 68,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 72,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 76,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 80,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 84,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 88,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 92,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 96,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  },
+  {
+    "params": {
+      "grad_threshold": 100,
+      "grad_blur": 1,
+      "grad_min_area": 78814,
+      "grad_kernel_size": 1
+    },
+    "success": 0,
+    "total": 16,
+    "samples": [
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      },
+      {
+        "valid": false,
+        "area": 0,
+        "corners": null
+      }
+    ]
+  }
+]

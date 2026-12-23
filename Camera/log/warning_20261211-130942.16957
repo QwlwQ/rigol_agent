@@ -1,0 +1,5 @@
+Log file created at: 2026/12/11 13:09:42
+Running on machine: RIGOL-DEMO
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+W1211 13:09:42.501268 17024 MVCameraBase.cpp:98] Device:(name:MV-SUA133GC#0 sn:046101023275)Lost
+W1211 13:09:45.262391 17024 MVCameraBase.cpp:118] Device:(name:MV-SUA133GC#0 sn:046101023275)ReConnected, TolCount:1

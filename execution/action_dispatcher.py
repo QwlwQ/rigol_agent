@@ -8,7 +8,10 @@ from __future__ import annotations
 
 from models.perception import BoundingBox
 from perception.coordinates import CoordinateTransform
-from .capabilities import MANUAL_COMPLETION_MESSAGE, UnsupportedCapabilityError, ensure_action_supported
+from .capabilities import ensure_action_supported
+
+
+SCREEN_CLICK_SIZE = (1290, 810)
 
 
 class ActionDispatcher:

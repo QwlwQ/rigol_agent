@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 """Read-only diagnostic of the Phase 3 screen-click coordinate path."""
 import argparse
-from collections import deque
 from contextlib import closing
-from functools import partial
 from importlib.util import find_spec
 import json
 import os
 from pathlib import Path
 import sys
-import time
 from xml.etree import ElementTree
 
 import cv2
@@ -19,16 +16,14 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from execution.action_dispatcher import TouchPenActionDispatcher
+from execution.action_dispatcher import SCREEN_CLICK_SIZE, TouchPenActionDispatcher
 from perception.component_locator import ComponentLocator
 from perception.vlm_client import Qwen3VLClient
-from scripts.perception_output import RESULTS_ROOT, create_run_dir
-from scripts.render_screen_trace import render as render_walkthrough
+from scripts.vision.perception_output import RESULTS_ROOT, create_run_dir
+from scripts.vision.screen_capture import VIEWS, capture
+from scripts.vision.screen_geometry import read_screen_affine, screen_geometry
+from scripts.vision.render_screen_trace import render as render_walkthrough
 
-# interactive_agent.py target_size and vision_test command_handler.hpp CORD_Y_OFFSET.
-CLICK_SIZE = (1290, 810)
-Y_OFFSET = -15
-VIEWS = ("rgb", "rgbd")
 VISION_INSTALL = ROOT.parent / "RIGOL/ws_siasun-1.3/ws_siasun-1.3/install"
 
 
@@ -49,117 +44,10 @@ def load_ros_environment():
                    {**os.environ, "RIGOL_TRACE_ROS_LOADED": "1"})
 
 
-def capture(timeout, warnings):
-    import rclpy
-    from sensor_msgs.msg import Image as RosImage
-    from rosidl_runtime_py.convert import message_to_ordereddict
-    from rclpy.type_support import check_for_type_support
-    from rclpy.exceptions import NoTypeSupportImportedException
-    from rosidl_generator_py.import_type_support_impl import UnsupportedTypeSupport
-
-    param_types = ()
-    try:
-        from vision_test_msgs.msg import ScreenParam, ScreenReprojectParam
-        for cls in (ScreenParam, ScreenReprojectParam):
-            check_for_type_support(cls)
-        param_types = (("param", ScreenParam), ("reproject_param", ScreenReprojectParam))
-    except (ImportError, NoTypeSupportImportedException, UnsupportedTypeSupport) as exc:
-        warning = f"自定义消息不可用，继续采集图像，裁切参数回退到 XML：{exc}"
-        warnings.append(warning)
-        print(warning, flush=True)
-
-    rclpy.init()
-    node = rclpy.create_node("screen_coordinate_trace")
-    buffers = {}
-    params = {}
-    contributors = {}
-
-    def image_cb(key, msg):
-        stamp = msg.header.stamp
-        buffers[key].append((stamp.sec + stamp.nanosec * 1e-9, msg))
-
-    def param_cb(key, msg):
-        params[key] = dict(message_to_ordereddict(msg))
-
-    try:
-        for view in VIEWS:
-            for suffix in ("screen", "cam_raw"):
-                key = f"{view}_{suffix}"
-                buffers[key] = deque(maxlen=5)
-                topic = "/vision_srv/camera/" + key
-                node.create_subscription(RosImage, topic, partial(image_cb, key), 1)
-            for suffix, cls in param_types:
-                key = f"{view}_screen_{suffix}"
-                node.create_subscription(cls, "/vision_srv/" + key, partial(param_cb, key), 1)
-        deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline:
-            rclpy.spin_once(node, timeout_sec=0.1)
-            if all(buffers.values()) and len(params) == len(param_types) * len(VIEWS):
-                break
-        if not buffers["rgb_screen"]:
-            raise RuntimeError("未收到 /vision_srv/camera/rgb_screen。请在 Qt 打开屏幕图像发送并确认屏幕裁切成功。")
-        anchor = buffers["rgb_screen"][-1][0]
-        frames = {}
-        for key, samples in buffers.items():
-            if not samples:
-                continue
-            stamp, msg = min(samples, key=lambda pair: abs(pair[0] - anchor))
-            # Match publisher times, not exposure times (no shared hardware frame ID).
-            contributors[key] = {"topic": "/vision_srv/camera/" + key, "stamp": stamp,
-                                 "delta_ms": round((stamp - anchor) * 1000, 2)}
-            encoding = msg.encoding.lower()
-            raw = Image.frombytes("RGB", (msg.width, msg.height), bytes(msg.data),
-                                  "raw", {"rgb8": "RGB", "bgr8": "BGR"}[encoding], msg.step)
-            frames[key] = raw
-        return frames, params, contributors
-    finally:
-        node.destroy_node()
-        rclpy.shutdown()
-
-
-def quarter_turn(vector):
-    return np.array([-vector[1], vector[0]])
-
-
 def reproduce_warp(raw, detect, warp, view):
-    """Reproduce Screen::findScreenGradient and expandQuadrilateral on saved pixels."""
-    blur = max(1, detect["grad_blur"] | 1)
-    image = cv2.GaussianBlur(np.asarray(raw), (blur, blur), 0)
-    k = detect["grad_kernel_size"]
-    k = k if k in (1, 3, 5, 7) else 3
-    gx = cv2.Sobel(image, cv2.CV_32F, 1, 0, ksize=k)
-    gy = cv2.Sobel(image, cv2.CV_32F, 0, 1, ksize=k)
-    grad = cv2.magnitude(gx, gy).max(axis=2)
-    mask = np.uint8(grad > detect["grad_threshold"]) * 255
-    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    corners = None
-    largest = 0
-    for contour in contours:
-        area = cv2.contourArea(contour)
-        if area < detect["grad_min_area"] or area <= largest:
-            continue
-        quad = cv2.approxPolyDP(contour, cv2.arcLength(contour, True) * 0.02, True)
-        if len(quad) == 4 and cv2.isContourConvex(quad):
-            corners, largest = quad.reshape(4, 2), area
-    method = "gradient"
-    if corners is None:
-        if view != "rgbd":
-            raise ValueError("工业原图未重现屏幕四边形")
-        # Same fallback rectangle as vision_test/src/module/detector/screen.cpp.
-        corners = np.array([(428, 250), (890, 250), (890, 510), (428, 510)])
-        method = "rgbd_fixed_fallback"
-    ordered = sorted(corners, key=lambda p: p[1])
-    tl, tr = sorted(ordered[:2], key=lambda p: p[0])
-    bl, br = sorted(ordered[2:], key=lambda p: p[0])
-    top = -warp["top_scale"] * quarter_turn(tr - tl)
-    bottom = warp["bottom_scale"] * quarter_turn(br - bl)
-    left = warp["left_scale"] * quarter_turn(bl - tl)
-    right = -warp["right_scale"] * quarter_turn(br - tr)
-    src = np.float32([tl + top + left, tr + top + right, br + bottom + right, bl + bottom + left])
-    w, h = warp["width"] - 1, warp["height"] - 1
-    if min(w, h) <= 0:
-        raise ValueError("无效的矫正图尺寸")
-    matrix = cv2.getPerspectiveTransform(src, np.float32([(0, 0), (w, 0), (w, h), (0, h)]))
+    # Preserve this older trace's explicitly labelled fallback only for its own visualisation.
+    fallback = [(428, 250), (890, 250), (890, 510), (428, 510)] if view == "rgbd" else None
+    _, src, matrix, method = screen_geometry(raw, detect, warp, fallback=fallback)
     return src, matrix, method
 
 
@@ -176,7 +64,7 @@ def compare_target(crop, image_kind, locate, click, shifted, report, directory):
     """Compare with an independent detection, with no RGB bbox in the RGB-D prompt."""
     annotated = crop.copy()
     marker(annotated, click, "cyan", "as sent")
-    marker(annotated, shifted, "yellow", "Y -15")
+    marker(annotated, shifted, "yellow", "affine")
     comparison = {"image_kind": image_kind, "units": "rgbd_screen_px", "status": "unavailable"}
     report["comparison"] = comparison
     print("正在独立定位 D435i 上的同一组件（" + image_kind + "）…", flush=True)
@@ -232,12 +120,17 @@ def draw_trace(frames, params, result, report, directory, locate):
     ImageDraw.Draw(screen).rectangle(box, outline="lime", width=3)
     center = [(b.x_min+b.x_max)/2, (b.y_min+b.y_max)/2]
     marker(screen, center, "lime", "VLM center")
-    action = TouchPenActionDispatcher().dispatch("click", b, image_size=screen.size, target_size=CLICK_SIZE)
+    action = TouchPenActionDispatcher().dispatch("click", b, image_size=screen.size, target_size=SCREEN_CLICK_SIZE)
     click = [round(action["point"][key]) for key in ("x", "y")]
-    shifted = [click[0], max(0, click[1] + Y_OFFSET)]
+    affine = read_screen_affine()
+    shifted = (affine @ [*click, 1]).tolist()
+    if screen.size != SCREEN_CLICK_SIZE or ("rgbd_screen" in frames and frames["rgbd_screen"].size != SCREEN_CLICK_SIZE):
+        raise ValueError("正式点击要求两路拉正图尺寸为 1290x810")
+    if not all(0 <= value < limit for value, limit in zip(shifted, SCREEN_CLICK_SIZE)):
+        raise ValueError(f"仿射点 {shifted} 超出 D435i 拉正图，正式点击会取消")
     report.update(selected_candidate=candidate.model_dump(), bbox_center_input_px=center,
-                  click_canvas_size=CLICK_SIZE, click_message_px=click,
-                  vision_y_offset_px=Y_OFFSET, rgbd_screen_after_offset_px=shifted)
+                  click_canvas_size=SCREEN_CLICK_SIZE, click_message_px=click,
+                  screen_affine=affine.tolist(), rgbd_screen_after_offset_px=shifted)
     panels = {"01_rgb_screen": screen}
     for view in VIEWS:
         crop = frames.get(view + "_screen")
@@ -245,8 +138,6 @@ def draw_trace(frames, params, result, report, directory, locate):
         if view == "rgbd" and crop is not None:
             panels["02_rgbd_screen_live"] = compare_target(
                 crop, "live", locate, click, shifted, report, directory)
-            if crop.size != CLICK_SIZE:
-                report["warnings"].append(f"RGB-D 屏幕尺寸 {crop.size} 与 Agent 点击画布不同，沿用实际点击坐标")
         if raw is None:
             report["warnings"].append(f"{view} 缺少原图，无法复算逆矩阵")
             continue
@@ -271,6 +162,8 @@ def draw_trace(frames, params, result, report, directory, locate):
                     warp.update(width=int(xml.findtext("WIDTH")), height=int(xml.findtext("HEIGHT")))
                 report["warnings"].append(f"{view} 缺失的实时参数采用 {path}，可能与 Qt 当前设置不同")
             size = (warp["width"], warp["height"])
+            if size != SCREEN_CLICK_SIZE:
+                raise ValueError("尺寸与正式配准画布不一致")
             if crop is not None and crop.size != size:
                 raise ValueError("裁切参数与收到的屏幕图尺寸不一致")
             src, matrix, method = reproduce_warp(raw, detect, warp, view)
@@ -294,7 +187,7 @@ def draw_trace(frames, params, result, report, directory, locate):
             report[view + "_reconstruction"]["mean_abs_image_difference_0_255"] = float(diff.mean())
         annotated = raw.copy()
         ImageDraw.Draw(annotated).polygon([tuple(pt) for pt in src.tolist()], outline="white", width=2)
-        labels = [("lime", "VLM center")] if view == "rgb" else [("cyan", "as sent"), ("yellow", "Y -15")]
+        labels = [("lime", "VLM center")] if view == "rgb" else [("cyan", "as sent"), ("yellow", "affine")]
         for point, (color, label) in zip(projected, labels):
             marker(annotated, point, color, label)
             if not (0 <= point[0] < raw.width and 0 <= point[1] < raw.height):

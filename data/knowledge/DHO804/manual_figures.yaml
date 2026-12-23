@@ -1,0 +1,22 @@
+# 核对 DHO800 用户手册 PDF 图像后的控件描述。图中示例值不代表现场值。
+# linked_text_refs 包含引用该图的段落、图题和对应类别的说明。
+- figure: "图 5.1 通道垂直菜单"
+  chunk_id: source_00047
+  source_ref: "#/pictures/100"
+  linked_text_refs: ["#/texts/756", "#/texts/757", "#/texts/763"]
+  description: "垂直菜单顶部是通道页签。显示、微调、标签、反相使用并排的 OFF 和 ON 开关。耦合、带宽限制和单位使用带箭头的下拉框。"
+- figure: "图 10.4 垂直测量参数"
+  chunk_id: source_00133
+  source_ref: "#/pictures/352"
+  linked_text_refs: ["#/texts/2362", "#/texts/2365", "#/texts/2370"]
+  description: "测量面板的垂直页中，波形示意图右侧有“信源A”下拉选择框。下方是最大值、最小值、峰峰值、幅度值等测量项。"
+- figure: "图 10.5 水平测量参数"
+  chunk_id: source_00134
+  source_ref: "#/pictures/354"
+  linked_text_refs: ["#/texts/2362", "#/texts/2371", "#/texts/2376"]
+  description: "测量面板的水平页中，波形示意图右侧有“信源A”下拉选择框，框内显示通道和下拉箭头。测量项网格首行为周期、频率、上升时间、下降时间、正脉宽、负脉宽。"
+- figure: "图 10.6 其他测量参数"
+  chunk_id: source_00134
+  source_ref: "#/pictures/355"
+  linked_text_refs: ["#/texts/2362", "#/texts/2377", "#/texts/2378"]
+  description: "测量面板的其它页中有两个下拉选择框，分别标为“信源A”和“信源B”。测量项包含延迟和相位。"
